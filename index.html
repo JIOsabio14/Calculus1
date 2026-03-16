@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Calculus Study</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --blue: #2563eb; --blue-light: #eff6ff; --blue-border: #bfdbfe; --blue-dark: #1d4ed8;
+  --indigo: #4f46e5; --indigo-light: #eef2ff; --indigo-border: #c7d2fe;
+  --red: #ef4444; --red-light: #fef2f2; --red-border: #fecaca; --red-text: #dc2626;
+  --amber: #f59e0b; --amber-light: #fffbeb; --amber-border: #fde68a; --amber-text: #92400e;
+  --green: #22c55e; --green-light: #f0fdf4; --green-border: #bbf7d0; --green-text: #16a34a;
+  --bg: #fff; --bg2: #f8fafc; --bg3: #f1f5f9;
+  --text: #0f172a; --text2: #64748b; --text3: #94a3b8; --border: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07); --shadow-md: 0 4px 14px rgba(0,0,0,.09);
+  --r: 12px; --r-lg: 16px; --r-xl: 20px;
+}
+[data-theme=dark]{
+  --bg:#0f172a; --bg2:#1e293b; --bg3:#0a0f1e;
+  --text:#f1f5f9; --text2:#94a3b8; --text3:#475569; --border:#1e293b;
+  --blue-light:#172554; --blue-border:#1e40af;
+  --indigo-light:#1e1b4b; --indigo-border:#3730a3;
+  --red-light:#1c0a0a; --red-border:#7f1d1d;
+  --green-light:#052e16; --green-border:#166534;
+  --amber-light:#1c1000; --amber-border:#78350f;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.4); --shadow-md:0 4px 12px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg3);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+.app{max-width:680px;margin:0 auto;min-height:100vh;background:var(--bg3)}
+@media(min-width:700px){.app{box-shadow:var(--shadow-md);border-left:1px solid var(--border);border-right:1px solid var(--border)}}
+@media(min-width:1100px){body{padding:24px 0}.app{min-height:calc(100vh - 48px);border-radius:var(--r-xl);border:1px solid var(--border);overflow:hidden}}
+.screen{display:none;flex-direction:column;min-height:100vh}
+.screen.active{display:flex}
+.topbar{background:var(--bg);border-bottom:1px solid var(--border);padding:13px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow-sm)}
+.app-name{font-size:17px;font-weight:600;flex:1;color:var(--text);letter-spacing:-.3px}
+.app-name span{color:var(--blue)}
+.icon-btn{background:none;border:none;border-radius:8px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--text2);transition:background .15s}
+.icon-btn:hover{background:var(--bg2)}
+.sbody{flex:1;overflow-y:auto;padding-bottom:80px}
+.hero{margin:14px;background:linear-gradient(135deg,var(--blue-light),var(--bg));border:1px solid var(--blue-border);border-radius:var(--r-xl);padding:20px}
+.hero-title{font-size:19px;font-weight:700;color:var(--blue);margin-bottom:4px;letter-spacing:-.3px}
+.hero-sub{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:16px}
+.progress-bar{height:5px;background:var(--blue-border);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.progress-fill{height:100%;background:var(--blue);border-radius:3px;transition:width .5s ease}
+.hero-prog{font-size:12px;color:var(--text2);margin-bottom:14px}
+.hero-btns{display:flex;gap:8px}
+.btn-blue{background:var(--blue);color:#fff;border:none;border-radius:var(--r);padding:11px 18px;font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;flex:1;transition:background .15s}
+.btn-blue:hover{background:var(--blue-dark)}
+.btn-outline-blue{background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:var(--r);padding:11px 18px;font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;flex:1;transition:background .15s}
+.btn-outline-blue:hover{background:var(--blue-light)}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 14px 14px}
+.stat-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 10px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat-val{font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.5px}
+.stat-lbl{font-size:10px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.5px;font-weight:500}
+.mode-sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px}
+.mode-card{background:var(--bg);border:2px solid var(--border);border-radius:var(--r-xl);padding:16px 14px;cursor:pointer;text-align:center;transition:all .2s}
+.mode-card:hover{border-color:var(--blue);transform:translateY(-1px)}
+.mode-card.selected{border-color:var(--blue);background:var(--blue-light)}
+.mode-icon{font-size:28px;margin-bottom:7px}
+.mode-title{font-size:14px;font-weight:600;color:var(--text);letter-spacing:-.2px}
+.mode-sub{font-size:11px;color:var(--text2);margin-top:3px;line-height:1.4}
+.mode-card.selected .mode-title{color:var(--blue)}
+.filter-row{padding:0 14px 10px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.fpill{border-radius:20px;padding:6px 14px;font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--text2);white-space:nowrap;transition:all .15s}
+.fpill.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.sec-lbl{margin:16px 16px 8px;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:8px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+.tlist{padding:0 14px;display:flex;flex-direction:column;gap:6px}
+.trow{background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--tc,var(--border));border-radius:var(--r-lg);padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:box-shadow .15s,transform .1s;box-shadow:var(--shadow-sm)}
+.trow:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.trow:active{transform:none;background:var(--bg2)}
+.ticon{font-size:14px;width:34px;height:34px;background:var(--bg2);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text2);border:1px solid var(--border);font-weight:600}
+.tinfo{flex:1;min-width:0}
+.tname{font-size:14px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+.tmeta{font-size:11px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.badge{font-size:9px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px}
+.b-crit{background:var(--red-light);color:var(--red-text);border:1px solid var(--red-border)}
+.b-prereq{background:var(--amber-light);color:var(--amber-text);border:1px solid var(--amber-border)}
+.b-calc{background:var(--blue-light);color:var(--blue);border:1px solid var(--blue-border)}
+.tright{flex-shrink:0;text-align:right}
+.tprog{font-size:11px;color:var(--text2);font-weight:500}
+.tbar{width:44px;height:4px;background:var(--bg3);border-radius:2px;margin-top:4px;overflow:hidden}
+.tfill{height:100%;border-radius:2px;transition:width .4s}
+.done-check{color:var(--blue);font-size:18px}
+.gtopbar{background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px;flex-shrink:0;position:sticky;top:0;z-index:20;box-shadow:var(--shadow-sm)}
+.gtr1{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.back-btn{background:var(--blue-light);border:1px solid var(--blue-border);border-radius:8px;padding:6px 13px;font-size:13px;font-weight:500;color:var(--blue);cursor:pointer;font-family:var(--font);transition:background .15s;display:flex;align-items:center;gap:5px}
+.back-btn:hover{background:var(--blue-border)}
+.gtitle{flex:1;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+.qcounter{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;font-weight:500}
+.hint-btn{background:var(--blue-light);border:1px solid var(--blue-border);color:var(--blue);border-radius:50%;width:26px;height:26px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--font);flex-shrink:0;font-weight:700;transition:background .15s}
+.hint-btn:hover{background:var(--blue-border)}
+.hint-btn:disabled{opacity:.35;cursor:default}
+.qpbar{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.qpfill{height:100%;background:var(--blue);border-radius:2px;transition:width .4s}
+.gscroll{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;padding-bottom:40px}
+.cstrip{background:var(--blue-light);border:1px solid var(--blue-border);border-left:3px solid var(--blue);border-radius:0 9px 9px 0;padding:10px 14px;font-size:12px;color:var(--blue);line-height:1.6}
+.cstrip strong{display:block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px;font-weight:600}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.card-hdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 14px;font-size:11px;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;font-weight:500}
+.fmla{padding:18px 14px;text-align:center;overflow-x:auto}
+.qcard{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-sm)}
+.qlbl{font-size:11px;color:var(--text3);letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase;font-weight:500}
+.qtext{font-size:15px;font-weight:500;line-height:1.6;letter-spacing:-.1px}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.choice{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);padding:12px 14px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:border-color .15s,background .15s;text-align:left;width:100%;font-family:var(--font)}
+.choice:hover:not(:disabled){border-color:var(--blue);background:var(--blue-light)}
+.cl{width:26px;height:26px;border-radius:7px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--text2);flex-shrink:0;margin-top:1px}
+.ct{flex:1;font-size:13px;line-height:1.5;color:var(--text)}
+.choice.correct{border-color:var(--green-border);background:var(--green-light)}
+.choice.correct .cl{background:var(--green);color:#fff}
+.choice.wrong{border-color:var(--red-border);background:var(--red-light)}
+.choice.wrong .cl{background:var(--red);color:#fff}
+.choice:disabled{cursor:default}
+input.win{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--font);font-size:15px;padding:12px 14px;outline:none;margin-top:12px;transition:border-color .2s}
+input.win:focus{border-color:var(--blue)}
+.check-btn{width:100%;margin-top:10px;background:var(--blue);border:none;border-radius:var(--r);padding:13px;font-family:var(--font);font-size:14px;font-weight:500;color:#fff;cursor:pointer;transition:background .15s}
+.check-btn:hover{background:var(--blue-dark)}
+.check-btn:disabled{opacity:.5;cursor:default}
+.fb{border-radius:var(--r);padding:14px 16px;font-size:13px;line-height:1.7;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--green-light);border:1px solid var(--green-border)}
+.fb.no{background:var(--red-light);border:1px solid var(--red-border)}
+.fbt{font-size:14px;font-weight:600;margin-bottom:4px}
+.fb.ok .fbt{color:var(--green-text)}
+.fb.no .fbt{color:var(--red-text)}
+.nxtbtn{width:100%;background:var(--blue);border:none;border-radius:var(--r);padding:14px;font-family:var(--font);font-size:15px;font-weight:500;color:#fff;cursor:pointer;display:none;transition:background .15s}
+.nxtbtn.show{display:block}
+.nxtbtn:hover{background:var(--blue-dark)}
+.stcard{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:none;box-shadow:var(--shadow-sm)}
+.stcard.show{display:block}
+.sthdr{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 14px;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+.step{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:12px}
+.step:last-child{border-bottom:none}
+.sn{width:22px;height:22px;border-radius:6px;background:var(--blue);color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.sc{flex:1;font-size:13px;line-height:1.7}
+.sc strong{display:block;font-size:10px;color:var(--blue);letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px;font-weight:600}
+.sm{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:7px 11px;margin-top:5px;font-size:13px;display:block;overflow-x:auto}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none;opacity:0;transition:opacity .25s}
+.overlay.show{display:block;opacity:1}
+.sheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:680px;background:var(--bg);border-radius:var(--r-xl) var(--r-xl) 0 0;z-index:101;padding-bottom:env(safe-area-inset-bottom,16px);transition:transform .3s cubic-bezier(.4,0,.2,1);max-height:80vh;overflow-y:auto}
+.sheet.show{transform:translateX(-50%) translateY(0)}
+.sheet-drag{width:36px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 0}
+.sheet-title{padding:14px 20px 12px;font-size:16px;font-weight:600;color:var(--text);border-bottom:1px solid var(--border);letter-spacing:-.2px}
+.hint-item{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start}
+.hint-item:last-child{border-bottom:none}
+.hint-num{width:28px;height:28px;border-radius:8px;background:var(--amber-light);border:1px solid var(--amber-border);color:var(--amber-text);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hint-text{flex:1;font-size:13px;line-height:1.7;color:var(--text2)}
+.hint-text.on{color:var(--text)}
+.hint-next{margin:12px 20px;width:calc(100% - 40px);background:var(--blue);color:#fff;border:none;border-radius:var(--r);padding:12px;font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;transition:background .15s}
+.hint-next:hover{background:var(--blue-dark)}
+.hint-next:disabled{background:var(--bg3);color:var(--text3);cursor:default}
+.reftopbar{background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;box-shadow:var(--shadow-sm)}
+.reftabs{display:flex;padding:10px 14px;gap:7px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.reftabs::-webkit-scrollbar{display:none}
+.reftab{border-radius:20px;padding:6px 14px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--text2);white-space:nowrap;font-family:var(--font);transition:all .15s}
+.reftab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.search-wrap{padding:0 14px 10px;position:relative}
+.search-input{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r);padding:10px 14px 10px 38px;font-family:var(--font);font-size:14px;color:var(--text);outline:none;transition:border-color .2s}
+.search-input:focus{border-color:var(--blue)}
+.search-icon{position:absolute;left:25px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px;pointer-events:none}
+.refbody{flex:1;overflow-y:auto;padding:0 14px 30px}
+.rsec{margin-bottom:18px}
+.rsec-t{font-size:11px;font-weight:600;margin-bottom:8px;padding-top:4px;color:var(--text2);display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.6px}
+.rsec-t::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--blue);flex-shrink:0}
+.fblk{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:6px;box-shadow:var(--shadow-sm);cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.fblk:hover{box-shadow:var(--shadow-md);border-color:var(--blue-border)}
+.fbn{background:var(--bg2);padding:8px 14px;font-size:11px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;justify-content:space-between}
+.fbn-arrow{color:var(--blue);font-size:12px}
+.fbf{padding:14px;font-size:14px;color:var(--blue);text-align:center;line-height:1.7;overflow-x:auto}
+.fbnote{padding:0 14px 10px;font-size:12px;color:var(--text2);line-height:1.6}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg);border-radius:var(--r-xl) var(--r-xl) 0 0;width:100%;max-width:680px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-drag{width:36px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 0;flex-shrink:0}
+.modal-hdr{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.modal-title{font-size:17px;font-weight:600;flex:1;color:var(--text);letter-spacing:-.2px}
+.modal-close{background:var(--bg2);border:1px solid var(--border);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text2);flex-shrink:0}
+.modal-body{flex:1;overflow-y:auto;padding:20px}
+.modal-formula{background:var(--blue-light);border:1px solid var(--blue-border);border-radius:var(--r-lg);padding:20px;text-align:center;margin-bottom:20px;overflow-x:auto}
+.modal-section{margin-bottom:20px}
+.modal-section-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:7px}
+.modal-section-title::before{content:'';width:3px;height:14px;background:var(--blue);border-radius:2px}
+.modal-text{font-size:14px;color:var(--text2);line-height:1.7}
+.modal-step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.modal-step:last-child{border-bottom:none}
+.modal-step-n{width:26px;height:26px;border-radius:7px;background:var(--blue);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.modal-step-body{flex:1}
+.modal-step-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.modal-step-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.modal-step-math{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:8px 12px;margin-top:7px;overflow-x:auto;display:block}
+.modal-example{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-top:8px}
+.modal-example-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:12px;line-height:1.5}
+.modal-footer{padding:16px 20px;border-top:1px solid var(--border);flex-shrink:0}
+.practice-btn{width:100%;background:var(--blue);border:none;border-radius:var(--r);padding:14px;font-family:var(--font);font-size:15px;font-weight:600;color:#fff;cursor:pointer;transition:background .15s;letter-spacing:-.1px}
+.practice-btn:hover{background:var(--blue-dark)}
+.comp{background:var(--bg3);flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.compcard{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-xl);padding:32px 24px;text-align:center;max-width:380px;width:100%;box-shadow:var(--shadow-md)}
+.compemoji{font-size:52px;margin-bottom:16px;display:block}
+.comptitle{font-size:22px;font-weight:700;margin-bottom:6px;letter-spacing:-.3px}
+.compsub{font-size:14px;color:var(--text2);margin-bottom:20px;line-height:1.6}
+.compstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.cstat{background:var(--bg2);border-radius:var(--r);padding:14px 8px;text-align:center}
+.csv{font-size:24px;font-weight:700;color:var(--blue);letter-spacing:-.5px}
+.csl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;font-weight:500}
+.donebtn{width:100%;background:var(--blue);border:none;border-radius:var(--r);padding:14px;font-family:var(--font);font-size:15px;font-weight:500;color:#fff;cursor:pointer;transition:background .15s}
+.donebtn:hover{background:var(--blue-dark)}
+.profile-grid{padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.pg-tile{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:10px;text-align:center;box-shadow:var(--shadow-sm)}
+.pg-tile.done{background:var(--blue);border-color:var(--blue)}
+.pg-tile.partial{background:var(--blue-light);border-color:var(--blue-border)}
+.pg-icon{font-size:18px;margin-bottom:4px}
+.pg-name{font-size:9px;color:var(--text2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500}
+.pg-tile.done .pg-name,.pg-tile.done .pg-pct{color:rgba(255,255,255,.9)}
+.pg-pct{font-size:10px;color:var(--text3);margin-top:2px}
+.reset-btn{margin:14px;background:var(--red-light);border:1px solid var(--red-border);color:var(--red-text);border-radius:var(--r);padding:12px;font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;width:calc(100% - 28px)}
+.dialog-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.dialog-bg.show{display:flex}
+.dialog{background:var(--bg);border-radius:var(--r-xl);padding:24px;max-width:340px;width:100%;box-shadow:var(--shadow-md)}
+.dialog h3{font-size:18px;font-weight:700;margin-bottom:8px;letter-spacing:-.3px}
+.dialog p{font-size:14px;color:var(--text2);margin-bottom:20px;line-height:1.6}
+.dialog-btns{display:flex;gap:10px}
+.dialog-cancel{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:12px;font-family:var(--font);font-size:14px;color:var(--text);cursor:pointer;font-weight:500}
+.dialog-confirm{flex:1;background:var(--red);border:none;border-radius:var(--r);padding:12px;font-family:var(--font);font-size:14px;color:#fff;cursor:pointer;font-weight:500}
+.navbar{background:var(--bg);border-top:1px solid var(--border);display:flex;position:sticky;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;cursor:pointer;color:var(--text3);border:none;background:none;font-family:var(--font);transition:color .15s}
+.nav-tab.active{color:var(--blue)}
+.nav-icon{font-size:20px;margin-bottom:2px}
+.nav-lbl{font-size:10px;font-weight:500;letter-spacing:.2px}
+
+/* ── INTERACTIVE GRAPH WIDGETS ── */
+.igraph-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin:14px 0}
+.igraph-header{background:var(--bg);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.igraph-title{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+.igraph-body{display:flex;gap:0;flex-wrap:wrap}
+.igraph-left{flex:1;min-width:200px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.igraph-formula{font-size:14px;color:var(--text);line-height:1.6;overflow-x:auto}
+.igraph-info{font-size:12px;color:var(--text2);line-height:1.7;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 12px}
+.igraph-slider-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
+.igraph-slider-row label{width:16px;font-style:italic;color:var(--blue);font-weight:600}
+.igraph-slider-row input[type=range]{flex:1;accent-color:var(--blue)}
+.igraph-slider-val{font-size:12px;font-weight:600;color:var(--text);min-width:32px;text-align:right}
+.igraph-canvas-wrap{flex:1;min-width:220px;position:relative;min-height:220px}
+canvas.igraph-canvas{display:block;width:100%;height:100%;min-height:220px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<div id="s-home" class="screen active">
+  <div class="topbar">
+    <div class="app-name">Calculus <span>Study</span></div>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+  <div class="sbody">
+    <div class="hero">
+      <div class="hero-title">Welcome back</div>
+      <div class="hero-sub">Build your calculus foundations step by step.</div>
+      <div class="progress-bar"><div class="progress-fill" id="heroFill" style="width:0%"></div></div>
+      <div class="hero-prog" id="heroProg">0 of 0 topics completed</div>
+      <div class="hero-btns">
+        <button class="btn-blue" onclick="continueLast()">Continue</button>
+        <button class="btn-outline-blue" onclick="document.getElementById('tCrit').scrollIntoView({behavior:'smooth'})">Browse Topics</button>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-val" id="sTopic">0</div><div class="stat-lbl">Completed</div></div>
+      <div class="stat-card"><div class="stat-val" id="sAnswered">0</div><div class="stat-lbl">Answered</div></div>
+      <div class="stat-card"><div class="stat-val" id="sAcc">—</div><div class="stat-lbl">Accuracy</div></div>
+    </div>
+    <div class="sec-lbl">Section</div>
+    <div class="mode-sel">
+      <div class="mode-card selected" id="modePrereq" onclick="selectMode('prereq')">
+        <div class="mode-icon">📐</div>
+        <div class="mode-title">Pre-Calculus</div>
+        <div class="mode-sub">Algebra, trig &amp; functions</div>
+      </div>
+      <div class="mode-card" id="modeCalc" onclick="selectMode('calc')">
+        <div class="mode-icon">∫</div>
+        <div class="mode-title">Calculus 1</div>
+        <div class="mode-sub">Limits, derivatives &amp; integrals</div>
+      </div>
+    </div>
+    <div class="filter-row" id="homeFilters">
+      <button class="fpill active" onclick="setFilter('all',this)">All</button>
+      <button class="fpill" onclick="setFilter('critical',this)">Critical</button>
+      <button class="fpill" onclick="setFilter('prereq',this)">Prerequisite</button>
+    </div>
+    <div class="sec-lbl" id="hSec1">Critical</div>
+    <div class="tlist" id="tCrit"></div>
+    <div class="sec-lbl" id="hSec2">Prerequisites</div>
+    <div class="tlist" id="tPrereq"></div>
+    <div class="sec-lbl" id="hSec3" style="display:none">Calculus 1 Core</div>
+    <div class="tlist" id="tCalc"></div>
+  </div>
+  <nav class="navbar">
+    <button class="nav-tab active" onclick="showTab('home')"><span class="nav-icon">⌂</span><span class="nav-lbl">Home</span></button>
+    <button class="nav-tab" onclick="showTab('practice')"><span class="nav-icon">✎</span><span class="nav-lbl">Practice</span></button>
+    <button class="nav-tab" onclick="showTab('ref')"><span class="nav-icon">📖</span><span class="nav-lbl">Reference</span></button>
+    <button class="nav-tab" onclick="showTab('profile')"><span class="nav-icon">◉</span><span class="nav-lbl">Profile</span></button>
+  </nav>
+</div>
+
+<!-- PRACTICE -->
+<div id="s-practice" class="screen">
+  <div class="topbar"><div class="app-name">Practice</div><button class="icon-btn" onclick="toggleTheme()">🌙</button></div>
+  <div class="sbody">
+    <div class="mode-sel">
+      <div class="mode-card selected" id="pmodePrereq" onclick="setPMode('prereq')">
+        <div class="mode-icon">📐</div><div class="mode-title">Pre-Calculus</div><div class="mode-sub">Algebra, trig &amp; functions</div>
+      </div>
+      <div class="mode-card" id="pmodeCalc" onclick="setPMode('calc')">
+        <div class="mode-icon">∫</div><div class="mode-title">Calculus 1</div><div class="mode-sub">Limits, derivatives &amp; integrals</div>
+      </div>
+    </div>
+    <div class="filter-row" id="practiceFilters">
+      <button class="fpill active" onclick="setPFilter('all',this)">All</button>
+      <button class="fpill" onclick="setPFilter('critical',this)">Critical</button>
+      <button class="fpill" onclick="setPFilter('prereq',this)">Prerequisite</button>
+    </div>
+    <div class="sec-lbl" id="pSec1">Critical</div><div class="tlist" id="ptCrit"></div>
+    <div class="sec-lbl" id="pSec2">Prerequisites</div><div class="tlist" id="ptPrereq"></div>
+    <div class="sec-lbl" id="pSec3" style="display:none">Calculus 1 Core</div><div class="tlist" id="ptCalc"></div>
+  </div>
+  <nav class="navbar">
+    <button class="nav-tab" onclick="showTab('home')"><span class="nav-icon">⌂</span><span class="nav-lbl">Home</span></button>
+    <button class="nav-tab active" onclick="showTab('practice')"><span class="nav-icon">✎</span><span class="nav-lbl">Practice</span></button>
+    <button class="nav-tab" onclick="showTab('ref')"><span class="nav-icon">📖</span><span class="nav-lbl">Reference</span></button>
+    <button class="nav-tab" onclick="showTab('profile')"><span class="nav-icon">◉</span><span class="nav-lbl">Profile</span></button>
+  </nav>
+</div>
+
+<!-- GAME -->
+<div id="s-game" class="screen">
+  <div class="gtopbar">
+    <div class="gtr1">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="gtitle" id="gTit">—</div>
+      <div class="qcounter"><span id="gQN">1</span>/<span id="gQT">1</span>
+        <button class="hint-btn" id="hintBtn" onclick="openHints()" title="Hints">?</button>
+      </div>
+    </div>
+    <div class="qpbar"><div class="qpfill" id="gPF" style="width:0%"></div></div>
+  </div>
+  <div class="gscroll" id="gScroll">
+    <div class="cstrip" id="gCon"></div>
+    <div id="fmlaArea"></div>
+    <div class="qcard">
+      <div class="qlbl" id="qLbl">Question</div>
+      <div class="qtext" id="gQTxt">—</div>
+      <div id="ansArea"></div>
+    </div>
+    <div class="fb" id="fb"><div class="fbt" id="fbT"></div><div id="fbB"></div></div>
+    <button class="nxtbtn" id="nxtBtn" onclick="nextQ()">Next question →</button>
+    <div class="stcard" id="stCard"><div class="sthdr">Step-by-step solution</div><div id="stBody"></div></div>
+  </div>
+</div>
+
+<!-- REFERENCE -->
+<div id="s-ref" class="screen">
+  <div class="reftopbar"><div style="font-size:16px;font-weight:600;flex:1;letter-spacing:-.2px">Formula Reference</div><button class="icon-btn" onclick="toggleTheme()">🌙</button></div>
+  <div class="search-wrap"><span class="search-icon">⌕</span><input class="search-input" id="refSearch" placeholder="Search formulas…" oninput="searchRef(this.value)"></div>
+  <div class="reftabs" id="refTabsEl"></div>
+  <div class="refbody" id="refBody"></div>
+  <nav class="navbar">
+    <button class="nav-tab" onclick="showTab('home')"><span class="nav-icon">⌂</span><span class="nav-lbl">Home</span></button>
+    <button class="nav-tab" onclick="showTab('practice')"><span class="nav-icon">✎</span><span class="nav-lbl">Practice</span></button>
+    <button class="nav-tab active" onclick="showTab('ref')"><span class="nav-icon">📖</span><span class="nav-lbl">Reference</span></button>
+    <button class="nav-tab" onclick="showTab('profile')"><span class="nav-icon">◉</span><span class="nav-lbl">Profile</span></button>
+  </nav>
+</div>
+
+<!-- PROFILE -->
+<div id="s-profile" class="screen">
+  <div class="reftopbar"><div style="font-size:16px;font-weight:600;flex:1;letter-spacing:-.2px">My Progress</div><button class="icon-btn" onclick="toggleTheme()">🌙</button></div>
+  <div class="sbody">
+    <div class="sec-lbl">Topic Grid</div>
+    <div class="profile-grid" id="profileGrid"></div>
+    <button class="reset-btn" onclick="confirmReset()">Reset all progress</button>
+  </div>
+  <nav class="navbar">
+    <button class="nav-tab" onclick="showTab('home')"><span class="nav-icon">⌂</span><span class="nav-lbl">Home</span></button>
+    <button class="nav-tab" onclick="showTab('practice')"><span class="nav-icon">✎</span><span class="nav-lbl">Practice</span></button>
+    <button class="nav-tab" onclick="showTab('ref')"><span class="nav-icon">📖</span><span class="nav-lbl">Reference</span></button>
+    <button class="nav-tab active" onclick="showTab('profile')"><span class="nav-icon">◉</span><span class="nav-lbl">Profile</span></button>
+  </nav>
+</div>
+
+<!-- COMPLETION -->
+<div id="s-completion" class="screen">
+  <div class="topbar"><div class="app-name">Calculus <span>Study</span></div></div>
+  <div class="comp">
+    <div class="compcard">
+      <span class="compemoji" id="compE">🎉</span>
+      <div class="comptitle" id="compTit">Done!</div>
+      <div class="compsub" id="compSub">—</div>
+      <div class="compstats">
+        <div class="cstat"><div class="csv" id="cs1">0/0</div><div class="csl">Correct</div></div>
+        <div class="cstat"><div class="csv" id="cs2">0%</div><div class="csl">Accuracy</div></div>
+      </div>
+      <button class="donebtn" onclick="goHome()">Back to topics</button>
+    </div>
+  </div>
+</div>
+
+<!-- HINT SHEET -->
+<div class="overlay" id="hintOverlay" onclick="closeHints()"></div>
+<div class="sheet" id="hintSheet">
+  <div class="sheet-drag"></div>
+  <div class="sheet-title" id="hintSheetTitle">Hints</div>
+  <div id="hintItems"></div>
+  <button class="hint-next" id="hintNext" onclick="revealHint()">Next hint</button>
+</div>
+
+<!-- FORMULA DETAIL MODAL -->
+<div class="modal-overlay" id="formulaModal" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-drag"></div>
+    <div class="modal-hdr">
+      <div class="modal-title" id="modalTitle">—</div>
+      <button class="modal-close" onclick="closeFormulaModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- RESET DIALOG -->
+<div class="dialog-bg" id="resetDialog">
+  <div class="dialog">
+    <h3>Reset Progress?</h3>
+    <p>This clears all topic progress. Cannot be undone.</p>
+    <div class="dialog-btns">
+      <button class="dialog-cancel" onclick="closeDialog()">Cancel</button>
+      <button class="dialog-confirm" onclick="doReset()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// FORMULA REFERENCE DATA
+// ══════════════════════════════════════════
+const FORMULAS = [
+  {label:'Algebra', items:[
+    {section:'Exponent Laws', entries:[
+      {name:'Product rule', f:'x^a \\cdot x^b = x^{a+b}', note:'Same base multiplied → add exponents',topicId:'exponents',
+       explanation:'When you multiply two expressions with the same base, keep the base and add the exponents.',
+       why:'x³·x⁵ = (x·x·x)·(x·x·x·x·x) = x⁸ — you are counting the total x factors.',
+       steps:[{t:'Identify base and exponents',d:'Both terms must have the same base.',m:'x^3 \\cdot x^5'},{t:'Add exponents',d:'',m:'x^{3+5}'},{t:'Simplify',d:'',m:'x^8'}],
+       example:{q:'Simplify: x⁴ · x⁷',steps:[{t:'Same base x, add exponents',d:'',m:'x^{4+7}'},{t:'Answer',d:'',m:'x^{11}'}]}},
+      {name:'Quotient rule', f:'\\frac{x^a}{x^b} = x^{a-b}', note:'Same base divided → subtract exponents',topicId:'exponents',
+       explanation:'When dividing same-base expressions, subtract the bottom exponent from the top.',
+       why:'x⁵/x² = (x·x·x·x·x)/(x·x) — two x\'s cancel, leaving x³.',
+       steps:[{t:'Identify base',d:'',m:'\\frac{x^5}{x^2}'},{t:'Subtract exponents',d:'',m:'x^{5-2}'},{t:'Answer',d:'',m:'x^3'}],
+       example:{q:'Simplify: x⁹/x⁴',steps:[{t:'Subtract exponents',d:'9−4',m:'x^{9-4}'},{t:'Answer',d:'',m:'x^5'}]}},
+      {name:'Negative exponent', f:'x^{-n} = \\dfrac{1}{x^n}', note:'Flip to denominator — exponent becomes positive',topicId:'exponents',
+       explanation:'A negative exponent means the expression belongs in the denominator. The negative does NOT make the answer negative.',
+       why:'Using quotient rule: x⁰/xⁿ = x^(0−n) = x^(−n). Since x⁰=1, x^(−n) = 1/xⁿ.',
+       steps:[{t:'See a negative exponent',d:'Move to denominator.',m:'x^{-4}'},{t:'Write as fraction',d:'',m:'\\frac{1}{x^4}'}],
+       example:{q:'Simplify: 3x⁻²',steps:[{t:'Apply to x⁻² only',d:'',m:'3\\cdot\\frac{1}{x^2}'},{t:'Answer',d:'',m:'\\frac{3}{x^2}'}]}},
+      {name:'Fractional exponent', f:'x^{m/n} = \\sqrt[n]{x^m}', note:'Numerator = power, denominator = root',topicId:'exponents',
+       explanation:'A fractional exponent combines a power and a root. The denominator is the root index, numerator is the power.',
+       why:'(x^(1/n))^n = x¹, so x^(1/n) is the nth root of x.',
+       steps:[{t:'Numerator → power, denominator → root',d:'',m:'x^{2/3}'},{t:'Write as root and power',d:'',m:'\\sqrt[3]{x^2}'}],
+       example:{q:'Evaluate 27^(2/3)',steps:[{t:'Denominator = cube root',d:'',m:'\\sqrt[3]{27^2}'},{t:'∛27=3',d:'',m:'3^2'},{t:'Answer',d:'',m:'9'}]}},
+    ]},
+    {section:'Factoring', entries:[
+      {name:'Difference of squares', f:'a^2 - b^2 = (a+b)(a-b)', note:'Both terms must be perfect squares',topicId:'factoring',
+       explanation:'Any expression a²−b² always factors into (a+b)(a−b).',
+       why:'Check: (a+b)(a−b)=a²−ab+ab−b²=a²−b². Middle terms cancel.',
+       steps:[{t:'Identify both as perfect squares',d:'',m:'x^2-25=x^2-5^2'},{t:'Write two factors',d:'',m:'(x+5)(x-5)'},{t:'Verify',d:'',m:'x^2-5x+5x-25=x^2-25\\;✓'}],
+       example:{q:'Factor 4x²−9',steps:[{t:'Write as squares',d:'',m:'(2x)^2-3^2'},{t:'Apply formula',d:'',m:'(2x+3)(2x-3)'}]}},
+    ]},
+    {section:'Quadratic Formula', entries:[
+      {name:'Quadratic formula', f:'x = \\dfrac{-b \\pm \\sqrt{b^2-4ac}}{2a}', note:'Solves ax²+bx+c=0 — always works',topicId:'solving',
+       explanation:'Solves any quadratic by plugging in a, b, c from ax²+bx+c=0.',
+       why:'Derived by completing the square. The discriminant b²−4ac tells you how many real solutions exist.',
+       steps:[{t:'Standard form',d:'',m:'2x^2+5x-3=0'},{t:'Identify a,b,c',d:'',m:'a=2,\\;b=5,\\;c=-3'},{t:'Plug in',d:'',m:'x=\\frac{-5\\pm\\sqrt{25+24}}{4}'},{t:'Simplify',d:'',m:'x=\\frac{-5\\pm 7}{4}'}],
+       example:{q:'Solve x²−5x+6=0',steps:[{t:'a=1,b=−5,c=6',d:'',m:'x=\\frac{5\\pm\\sqrt{25-24}}{2}'},{t:'Simplify',d:'',m:'x=\\frac{5\\pm 1}{2}'},{t:'Two answers',d:'',m:'x=3\\text{ or }x=2'}]}},
+    ]},
+    {section:'Function Notation', entries:[
+      {name:'Composition', f:'(f \\circ g)(x) = f(g(x))', note:'Apply g first, then apply f to the result',topicId:'funcnotation',
+       explanation:'Function composition feeds one function\'s output into another. Work inside-out.',
+       why:'Think assembly line: raw material goes through machine g first, then machine f.',
+       steps:[{t:'Start with g(x)',d:'',m:'g(x)=x+1,\\;g(3)=4'},{t:'Feed result into f',d:'',m:'f(x)=x^2,\\;f(4)=16'},{t:'Result',d:'',m:'(f\\circ g)(3)=16'}],
+       example:{q:'f(x)=2x, g(x)=x+3. Find (f∘g)(5)',steps:[{t:'g(5)=8',d:'',m:''},{t:'f(8)=16',d:'',m:''}]}},
+      {name:'Difference quotient', f:'\\dfrac{f(x+h)-f(x)}{h}', note:'Foundation of the derivative — memorize this',topicId:'ratechg',
+       explanation:'Calculates the average rate of change over an interval of width h. As h→0 it becomes the derivative.',
+       why:'This is (change in y)/(change in x) — the slope of the secant line between x and x+h.',
+       steps:[{t:'Find f(x+h)',d:'Replace every x with (x+h)',m:'f(x)=x^2\\Rightarrow f(x+h)=(x+h)^2=x^2+2xh+h^2'},{t:'Subtract f(x)',d:'',m:'2xh+h^2'},{t:'Divide by h',d:'',m:'2x+h'}],
+       example:{q:'Find diff. quotient for f(x)=3x',steps:[{t:'f(x+h)=3x+3h',d:'',m:''},{t:'Subtract',d:'',m:'3h'},{t:'Divide by h',d:'',m:'3'}]}},
+    ]},
+  ]},
+  {label:'Trigonometry', items:[
+    {section:'Basic Definitions', entries:[
+      {name:'SOH-CAH-TOA', f:'\\sin\\theta=\\frac{\\text{opp}}{\\text{hyp}},\\quad\\cos\\theta=\\frac{\\text{adj}}{\\text{hyp}},\\quad\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}', note:'Right triangle definitions — the foundation',topicId:'trig',
+       explanation:'SOH-CAH-TOA is the memory tool for three main trig ratios in a right triangle.',
+       why:'These ratios are constant for any given angle regardless of the triangle\'s size.',
+       steps:[{t:'Label triangle sides',d:'Relative to θ: opposite, adjacent, hypotenuse.',m:''},{t:'SOH: sin=Opp/Hyp',d:'',m:'\\sin\\theta=\\frac{\\text{opp}}{\\text{hyp}}'},{t:'CAH: cos=Adj/Hyp',d:'',m:'\\cos\\theta=\\frac{\\text{adj}}{\\text{hyp}}'},{t:'TOA: tan=Opp/Adj',d:'',m:'\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}'}],
+       example:{q:'Right triangle: opp=3, hyp=5. Find sin θ, cos θ.',steps:[{t:'Adjacent',d:'',m:'\\sqrt{25-9}=4'},{t:'sin θ',d:'',m:'\\frac{3}{5}'},{t:'cos θ',d:'',m:'\\frac{4}{5}'}]}},
+    ]},
+    {section:'Pythagorean Identities', entries:[
+      {name:'Main Pythagorean identity', f:'\\sin^2x + \\cos^2x = 1', note:'Most important trig identity — memorize it',topicId:'trig',
+       explanation:'True for every angle x. Comes from the Pythagorean theorem on the unit circle.',
+       why:'On the unit circle, any point is (cos x, sin x). Distance from origin = 1, so cos²x+sin²x=1.',
+       steps:[{t:'Identity',d:'',m:'\\sin^2x+\\cos^2x=1'},{t:'Rearranged',d:'',m:'\\sin^2x=1-\\cos^2x'},{t:'Or',d:'',m:'\\cos^2x=1-\\sin^2x'}],
+       example:{q:'If sin x=3/5, find cos x.',steps:[{t:'Use identity',d:'',m:'(3/5)^2+\\cos^2x=1'},{t:'Solve',d:'',m:'\\cos^2x=\\frac{16}{25}'},{t:'Answer',d:'',m:'\\cos x=\\frac{4}{5}'}]}},
+      {name:'Tan-Sec identity', f:'\\tan^2x + 1 = \\sec^2x', note:'Divide sin²+cos²=1 by cos²x',topicId:'trig',
+       explanation:'Derived by dividing sin²x+cos²x=1 by cos²x on both sides.',
+       why:'sin²x/cos²x = tan²x, and 1/cos²x = sec²x.',
+       steps:[{t:'Start with',d:'',m:'\\sin^2x+\\cos^2x=1'},{t:'Divide by cos²x',d:'',m:'\\frac{\\sin^2x}{\\cos^2x}+1=\\frac{1}{\\cos^2x}'},{t:'Simplify',d:'',m:'\\tan^2x+1=\\sec^2x'}],
+       example:{q:'',steps:[]}},
+      {name:'Cot-Csc identity', f:'\\cot^2x + 1 = \\csc^2x', note:'Divide sin²+cos²=1 by sin²x',topicId:'trig',
+       explanation:'Derived by dividing sin²x+cos²x=1 by sin²x.',
+       why:'cos²x/sin²x = cot²x, and 1/sin²x = csc²x.',
+       steps:[{t:'Divide by sin²x',d:'',m:'1+\\frac{\\cos^2x}{\\sin^2x}=\\frac{1}{\\sin^2x}'},{t:'Simplify',d:'',m:'1+\\cot^2x=\\csc^2x'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Reciprocal Identities', entries:[
+      {name:'Reciprocal identities', f:'\\csc\\theta=\\frac{1}{\\sin\\theta},\\quad\\sec\\theta=\\frac{1}{\\cos\\theta},\\quad\\cot\\theta=\\frac{1}{\\tan\\theta}', note:'Each trig function has a reciprocal pair',topicId:'trig',
+       explanation:'The reciprocal functions are cosecant (csc), secant (sec), and cotangent (cot). Each is the reciprocal of sin, cos, or tan.',
+       why:'These are defined as inverses of the primary trig ratios.',
+       steps:[{t:'csc = 1/sin',d:'',m:'\\csc\\theta=\\frac{\\text{hyp}}{\\text{opp}}'},{t:'sec = 1/cos',d:'',m:'\\sec\\theta=\\frac{\\text{hyp}}{\\text{adj}}'},{t:'cot = 1/tan',d:'',m:'\\cot\\theta=\\frac{\\text{adj}}{\\text{opp}}'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Quotient Identities', entries:[
+      {name:'Quotient identities', f:'\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta},\\quad\\cot\\theta=\\frac{\\cos\\theta}{\\sin\\theta}', note:'Tangent and cotangent as ratios of sin and cos',topicId:'trig',
+       explanation:'Tangent equals sine over cosine; cotangent equals cosine over sine.',
+       why:'From SOH-CAH-TOA: tan = opp/adj = (opp/hyp)/(adj/hyp) = sin/cos.',
+       steps:[{t:'tan=sin/cos',d:'',m:'\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}'},{t:'cot=cos/sin',d:'',m:'\\cot\\theta=\\frac{\\cos\\theta}{\\sin\\theta}'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Even/Odd Identities', entries:[
+      {name:'Even/Odd identities', f:'\\sin(-\\theta)=-\\sin\\theta,\\quad\\cos(-\\theta)=\\cos\\theta,\\quad\\tan(-\\theta)=-\\tan\\theta', note:'sin and tan are odd; cos is even',topicId:'trig',
+       explanation:'Sine and tangent are odd functions (f(−x)=−f(x)); cosine is an even function (f(−x)=f(x)).',
+       why:'From the unit circle: (cos(−θ), sin(−θ)) reflects across x-axis, keeping cos the same but negating sin.',
+       steps:[{t:'sin is odd',d:'',m:'\\sin(-\\theta)=-\\sin\\theta'},{t:'cos is even',d:'',m:'\\cos(-\\theta)=\\cos\\theta'},{t:'tan is odd',d:'',m:'\\tan(-\\theta)=-\\tan\\theta'},{t:'csc is odd',d:'',m:'\\csc(-\\theta)=-\\csc\\theta'},{t:'sec is even',d:'',m:'\\sec(-\\theta)=\\sec\\theta'},{t:'cot is odd',d:'',m:'\\cot(-\\theta)=-\\cot\\theta'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Sum & Difference Formulas', entries:[
+      {name:'Sum/difference for sin', f:'\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta', note:'Expanding sin of a sum or difference',topicId:'trig',
+       explanation:'Used to find exact values of non-standard angles, or to simplify trigonometric expressions.',
+       why:'These are fundamental identities proven geometrically using the unit circle.',
+       steps:[{t:'Sin of sum',d:'',m:'\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta'},{t:'Sin of difference',d:'',m:'\\sin(\\alpha-\\beta)=\\sin\\alpha\\cos\\beta-\\cos\\alpha\\sin\\beta'}],
+       example:{q:'Find sin(75°)=sin(45°+30°)',steps:[{t:'Apply formula',d:'',m:'\\sin45°\\cos30°+\\cos45°\\sin30°'},{t:'Substitute values',d:'',m:'\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2}+\\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2}'},{t:'Answer',d:'',m:'\\frac{\\sqrt{6}+\\sqrt{2}}{4}'}]}},
+      {name:'Sum/difference for cos', f:'\\cos(\\alpha\\pm\\beta)=\\cos\\alpha\\cos\\beta\\mp\\sin\\alpha\\sin\\beta', note:'Note the ∓ (signs are reversed from sin formula)',topicId:'trig',
+       explanation:'For cosine, the signs are REVERSED from the sum/difference rule for sine.',
+       why:'cos(α+β)=cosα cosβ − sinα sinβ; the minus in the middle is key.',
+       steps:[{t:'Cos of sum',d:'',m:'\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta'},{t:'Cos of difference',d:'',m:'\\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta'}],
+       example:{q:'Find cos(15°)=cos(45°−30°)',steps:[{t:'Apply formula',d:'',m:'\\cos45°\\cos30°+\\sin45°\\sin30°'},{t:'Substitute',d:'',m:'\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2}+\\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2}'},{t:'Answer',d:'',m:'\\frac{\\sqrt{6}+\\sqrt{2}}{4}'}]}},
+      {name:'Sum/difference for tan', f:'\\tan(\\alpha\\pm\\beta)=\\dfrac{\\tan\\alpha\\pm\\tan\\beta}{1\\mp\\tan\\alpha\\tan\\beta}', note:'Denominator signs are opposite to numerator',topicId:'trig',
+       explanation:'Derived from sin/cos sum formulas divided together.',
+       why:'tan(α+β) = sin(α+β)/cos(α+β). After dividing numerator and denominator by cosα cosβ, we get the tan formula.',
+       steps:[{t:'Tan of sum',d:'',m:'\\tan(\\alpha+\\beta)=\\frac{\\tan\\alpha+\\tan\\beta}{1-\\tan\\alpha\\tan\\beta}'},{t:'Tan of difference',d:'',m:'\\tan(\\alpha-\\beta)=\\frac{\\tan\\alpha-\\tan\\beta}{1+\\tan\\alpha\\tan\\beta}'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Double Angle Identities', entries:[
+      {name:'Double angle: sin', f:'\\sin(2\\theta)=2\\sin\\theta\\cos\\theta', note:'Use the sum formula with α=β=θ',topicId:'trig',
+       explanation:'Set α=β=θ in the sum formula: sin(θ+θ)=sin θ cos θ+cos θ sin θ=2sin θ cos θ.',
+       why:'This is a direct consequence of the sum formula.',
+       steps:[{t:'From sum formula',d:'sin(θ+θ)',m:'\\sin\\theta\\cos\\theta+\\cos\\theta\\sin\\theta'},{t:'Simplify',d:'',m:'2\\sin\\theta\\cos\\theta'}],
+       example:{q:'Find sin(2θ) if sin θ=3/5 (first quadrant).',steps:[{t:'Find cos θ',d:'Use Pythagorean identity',m:'\\cos\\theta=\\frac{4}{5}'},{t:'Apply formula',d:'',m:'2\\cdot\\frac{3}{5}\\cdot\\frac{4}{5}=\\frac{24}{25}'}]}},
+      {name:'Double angle: cos (3 forms)', f:'\\cos(2\\theta)=\\cos^2\\theta-\\sin^2\\theta=2\\cos^2\\theta-1=1-2\\sin^2\\theta', note:'Three equivalent forms — all memorize-worthy',topicId:'trig',
+       explanation:'Three equivalent forms of the cosine double angle formula, derived from the sum formula and Pythagorean identity.',
+       why:'From cos(α+β)=cosα cosβ−sinα sinβ with α=β=θ, then substituting sin²θ=1−cos²θ or cos²θ=1−sin²θ gives the other forms.',
+       steps:[{t:'Form 1 (from sum formula)',d:'',m:'\\cos(2\\theta)=\\cos^2\\theta-\\sin^2\\theta'},{t:'Form 2 (substitute sin²=1−cos²)',d:'',m:'=2\\cos^2\\theta-1'},{t:'Form 3 (substitute cos²=1−sin²)',d:'',m:'=1-2\\sin^2\\theta'}],
+       example:{q:'',steps:[]}},
+      {name:'Double angle: tan', f:'\\tan(2\\theta)=\\dfrac{2\\tan\\theta}{1-\\tan^2\\theta}', note:'From the tan sum formula with α=β=θ',topicId:'trig',
+       explanation:'Derived by applying the tangent sum formula with both angles equal to θ.',
+       why:'tan(θ+θ)=(tanθ+tanθ)/(1−tanθ tanθ)=2tanθ/(1−tan²θ).',
+       steps:[{t:'Apply tan sum formula',d:'',m:'\\frac{\\tan\\theta+\\tan\\theta}{1-\\tan\\theta\\cdot\\tan\\theta}'},{t:'Simplify',d:'',m:'\\frac{2\\tan\\theta}{1-\\tan^2\\theta}'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Half Angle Identities', entries:[
+      {name:'Half angle: sin', f:'\\sin\\left(\\frac{\\theta}{2}\\right)=\\pm\\sqrt{\\dfrac{1-\\cos\\theta}{2}}', note:'Sign depends on which quadrant θ/2 is in',topicId:'trig',
+       explanation:'Derived from the double angle formula cos(2α)=1−2sin²α, letting α=θ/2.',
+       why:'1−2sin²(θ/2)=cos θ → 2sin²(θ/2)=1−cos θ → sin(θ/2)=±√((1−cosθ)/2).',
+       steps:[{t:'From double angle',d:'cos θ=1−2sin²(θ/2)',m:'2\\sin^2(\\theta/2)=1-\\cos\\theta'},{t:'Solve',d:'',m:'\\sin(\\theta/2)=\\pm\\sqrt{\\frac{1-\\cos\\theta}{2}}'}],
+       example:{q:'',steps:[]}},
+      {name:'Half angle: cos', f:'\\cos\\left(\\frac{\\theta}{2}\\right)=\\pm\\sqrt{\\dfrac{1+\\cos\\theta}{2}}', note:'Sign depends on quadrant of θ/2',topicId:'trig',
+       explanation:'Derived from cos(2α)=2cos²α−1 with α=θ/2.',
+       why:'2cos²(θ/2)−1=cosθ → cos(θ/2)=±√((1+cosθ)/2).',
+       steps:[{t:'From double angle',d:'',m:'2\\cos^2(\\theta/2)=1+\\cos\\theta'},{t:'Solve',d:'',m:'\\cos(\\theta/2)=\\pm\\sqrt{\\frac{1+\\cos\\theta}{2}}'}],
+       example:{q:'',steps:[]}},
+      {name:'Half angle: tan', f:'\\tan\\left(\\frac{\\theta}{2}\\right)=\\pm\\sqrt{\\dfrac{1-\\cos\\theta}{1+\\cos\\theta}}=\\dfrac{\\sin\\theta}{1+\\cos\\theta}=\\dfrac{1-\\cos\\theta}{\\sin\\theta}', note:'Three equivalent forms',topicId:'trig',
+       explanation:'The tangent half-angle formula has three equivalent forms. The last two are often more convenient.',
+       why:'Derived by dividing the sin and cos half-angle formulas, or using alternative manipulations.',
+       steps:[{t:'Form 1',d:'',m:'\\tan(\\theta/2)=\\pm\\sqrt{\\frac{1-\\cos\\theta}{1+\\cos\\theta}}'},{t:'Form 2',d:'',m:'\\tan(\\theta/2)=\\frac{\\sin\\theta}{1+\\cos\\theta}'},{t:'Form 3',d:'',m:'\\tan(\\theta/2)=\\frac{1-\\cos\\theta}{\\sin\\theta}'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Periodic Identities', entries:[
+      {name:'Periodic identities', f:'\\sin(\\theta+2\\pi n)=\\sin\\theta,\\quad\\cos(\\theta+2\\pi n)=\\cos\\theta', note:'Trig functions repeat every 2π (360°)',topicId:'trig',
+       explanation:'Sin and cos have period 2π; tan and cot have period π.',
+       why:'The unit circle repeats every full revolution (2π radians).',
+       steps:[{t:'sin period 2π',d:'',m:'\\sin(\\theta+2\\pi n)=\\sin\\theta'},{t:'cos period 2π',d:'',m:'\\cos(\\theta+2\\pi n)=\\cos\\theta'},{t:'tan period π',d:'',m:'\\tan(\\theta+\\pi n)=\\tan\\theta'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Cofunction Identities', entries:[
+      {name:'Cofunction identities', f:'\\sin\\left(\\frac{\\pi}{2}-\\theta\\right)=\\cos\\theta,\\quad\\cos\\left(\\frac{\\pi}{2}-\\theta\\right)=\\sin\\theta', note:'Complementary angles swap sin and cos',topicId:'trig',
+       explanation:'Cofunction identities show that sin and cos are cofunctions — the sin of an angle equals the cos of its complement.',
+       why:'The sine of an angle equals the cosine of its complement (90°−θ) because in a right triangle they share the same sides.',
+       steps:[{t:'sin/cos swap',d:'',m:'\\sin(\\pi/2-\\theta)=\\cos\\theta'},{t:'tan/cot swap',d:'',m:'\\tan(\\pi/2-\\theta)=\\cot\\theta'},{t:'sec/csc swap',d:'',m:'\\sec(\\pi/2-\\theta)=\\csc\\theta'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Product-to-Sum Identities', entries:[
+      {name:'Product-to-sum formulas', f:'\\sin\\alpha\\sin\\beta=\\tfrac{1}{2}[\\cos(\\alpha{-}\\beta)-\\cos(\\alpha{+}\\beta)]', note:'Converts products of trig to sums',topicId:'trig',
+       explanation:'Product-to-sum formulas convert products of trig functions into sums or differences.',
+       why:'Derived by adding/subtracting the sum and difference formulas for cos and sin.',
+       steps:[{t:'sin·sin',d:'',m:'\\sin\\alpha\\sin\\beta=\\tfrac{1}{2}[\\cos(\\alpha-\\beta)-\\cos(\\alpha+\\beta)]'},{t:'cos·cos',d:'',m:'\\cos\\alpha\\cos\\beta=\\tfrac{1}{2}[\\cos(\\alpha-\\beta)+\\cos(\\alpha+\\beta)]'},{t:'sin·cos',d:'',m:'\\sin\\alpha\\cos\\beta=\\tfrac{1}{2}[\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)]'},{t:'cos·sin',d:'',m:'\\cos\\alpha\\sin\\beta=\\tfrac{1}{2}[\\sin(\\alpha+\\beta)-\\sin(\\alpha-\\beta)]'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Sum-to-Product Identities', entries:[
+      {name:'Sum-to-product formulas', f:'\\sin\\alpha+\\sin\\beta=2\\sin\\!\\left(\\frac{\\alpha+\\beta}{2}\\right)\\cos\\!\\left(\\frac{\\alpha-\\beta}{2}\\right)', note:'Converts sums/differences of trig to products',topicId:'trig',
+       explanation:'Sum-to-product formulas convert sums or differences of trig functions into products.',
+       why:'These are algebraic rearrangements of the product-to-sum formulas.',
+       steps:[{t:'sin+sin',d:'',m:'\\sin\\alpha+\\sin\\beta=2\\sin\\!\\left(\\frac{\\alpha+\\beta}{2}\\right)\\cos\\!\\left(\\frac{\\alpha-\\beta}{2}\\right)'},{t:'sin−sin',d:'',m:'\\sin\\alpha-\\sin\\beta=2\\cos\\!\\left(\\frac{\\alpha+\\beta}{2}\\right)\\sin\\!\\left(\\frac{\\alpha-\\beta}{2}\\right)'},{t:'cos+cos',d:'',m:'\\cos\\alpha+\\cos\\beta=2\\cos\\!\\left(\\frac{\\alpha+\\beta}{2}\\right)\\cos\\!\\left(\\frac{\\alpha-\\beta}{2}\\right)'},{t:'cos−cos',d:'',m:'\\cos\\alpha-\\cos\\beta=-2\\sin\\!\\left(\\frac{\\alpha+\\beta}{2}\\right)\\sin\\!\\left(\\frac{\\alpha-\\beta}{2}\\right)'}],
+       example:{q:'',steps:[]}},
+    ]},
+    {section:'Law of Sines & Cosines', entries:[
+      {name:'Law of Sines', f:'\\dfrac{\\sin A}{a}=\\dfrac{\\sin B}{b}=\\dfrac{\\sin C}{c}', note:'For any triangle — use when you have angle-side pairs (AAS, ASA, SSA)',topicId:'trig',
+       explanation:'In any triangle, the ratio of the sine of an angle to the opposite side is constant for all three angle-side pairs.',
+       why:'Derived by constructing a perpendicular height in the triangle and expressing the area in two ways.',
+       steps:[{t:'Any triangle ABC',d:'a,b,c are sides opposite angles A,B,C',m:'\\frac{\\sin A}{a}=\\frac{\\sin B}{b}=\\frac{\\sin C}{c}'},{t:'Use when you know',d:'AAS, ASA, or SSA',m:''},{t:'Solving for a side',d:'',m:'a=\\frac{b\\sin A}{\\sin B}'}],
+       example:{q:'In △ABC, A=30°, B=45°, a=8. Find b.',steps:[{t:'Use law of sines',d:'',m:'\\frac{b}{\\sin 45°}=\\frac{8}{\\sin 30°}'},{t:'Solve',d:'',m:'b=\\frac{8\\sin 45°}{\\sin 30°}=\\frac{8\\cdot\\frac{\\sqrt{2}}{2}}{\\frac{1}{2}}=8\\sqrt{2}'}]}},
+      {name:'Law of Cosines', f:'a^2=b^2+c^2-2bc\\cos A', note:'Generalizes Pythagorean theorem — use for SAS or SSS',topicId:'trig',
+       explanation:'For any triangle, the square of one side equals the sum of squares of the other two sides minus twice their product times the cosine of the included angle.',
+       why:'When A=90°, cos A=0 and it reduces to the Pythagorean theorem a²=b²+c².',
+       steps:[{t:'For side a',d:'',m:'a^2=b^2+c^2-2bc\\cos A'},{t:'For side b',d:'',m:'b^2=a^2+c^2-2ac\\cos B'},{t:'For side c',d:'',m:'c^2=a^2+b^2-2ab\\cos C'},{t:'Solving for an angle',d:'',m:'\\cos A=\\frac{b^2+c^2-a^2}{2bc}'}],
+       example:{q:'Find side a if b=5, c=7, A=60°.',steps:[{t:'Plug in',d:'',m:'a^2=25+49-2(5)(7)\\cos60°'},{t:'cos 60°=1/2',d:'',m:'a^2=74-35=39'},{t:'Answer',d:'',m:'a=\\sqrt{39}'}]}},
+      {name:'Law of Tangents', f:'\\dfrac{a-b}{a+b}=\\dfrac{\\tan\\!\\left[\\tfrac{1}{2}(A-B)\\right]}{\\tan\\!\\left[\\tfrac{1}{2}(A+B)\\right]}', note:'Useful alternative when given two sides and included angle',topicId:'trig',
+       explanation:'The Law of Tangents relates the difference and sum of two sides of a triangle to the half-angle tangents of the opposite angles.',
+       why:'Derived from the sum-to-product and product-to-sum identities applied to the Law of Sines.',
+       steps:[{t:'Main form',d:'For sides a,b and opposite angles A,B',m:'\\frac{a-b}{a+b}=\\frac{\\tan\\frac{A-B}{2}}{\\tan\\frac{A+B}{2}}'},{t:'Also valid for b,c',d:'',m:'\\frac{b-c}{b+c}=\\frac{\\tan\\frac{B-C}{2}}{\\tan\\frac{B+C}{2}}'}],
+       example:{q:'',steps:[]}},
+      {name:"Mollweide's Formula", f:'\\dfrac{a+b}{c}=\\dfrac{\\cos\\!\\left[\\tfrac{1}{2}(A-B)\\right]}{\\sin\\!\\left(\\tfrac{C}{2}\\right)}', note:'Used to verify triangle solutions — checks all six parts at once',topicId:'trig',
+       explanation:"Mollweide's formula (also called the Law of Tangents variant) connects all six parts of a triangle and is used to verify solutions.",
+       why:'Derived by combining the Law of Sines and the sum-to-product formulas.',
+       steps:[{t:'First form',d:'',m:'\\frac{a+b}{c}=\\frac{\\cos\\frac{A-B}{2}}{\\sin\\frac{C}{2}}'},{t:'Second form',d:'',m:'\\frac{a-b}{c}=\\frac{\\sin\\frac{A-B}{2}}{\\cos\\frac{C}{2}}'}],
+       example:{q:'',steps:[]}},
+    ]},
+  ]},
+  {label:'Limits', items:[
+    {section:'Limit Rules', entries:[
+      {name:'Direct substitution', f:'\\lim_{x \\to a} f(x) = f(a)', note:'First thing to try — works when f is continuous at a',topicId:'limits',
+       explanation:'If a function is continuous at a point, just plug in the value.',
+       why:'A function is continuous at a if the limit equals the function value.',
+       steps:[{t:'Try x=a',d:'',m:'\\lim_{x\\to 3}(x^2+1)'},{t:'Substitute',d:'',m:'9+1=10'},{t:'Done',d:'',m:'=10'}],
+       example:{q:'lim(x→2) of x³−4',steps:[{t:'Substitute x=2',d:'',m:'8-4=4'}]}},
+      {name:'Factoring for 0/0', f:'\\text{Factor, cancel, then substitute}', note:'When direct substitution gives 0/0',topicId:'limits',
+       explanation:'When substitution gives 0/0, factor to cancel the problematic factor.',
+       why:'0/0 is indeterminate — factoring reveals the true limit.',
+       steps:[{t:'Try substitution',d:'',m:'\\lim_{x\\to 2}\\frac{x^2-4}{x-2}\\to\\frac{0}{0}'},{t:'Factor',d:'',m:'(x+2)(x-2)'},{t:'Cancel',d:'',m:'x+2'},{t:'Substitute',d:'',m:'4'}],
+       example:{q:'lim(x→3) of (x²−9)/(x−3)',steps:[{t:'Factor',d:'',m:'\\frac{(x+3)(x-3)}{x-3}'},{t:'Cancel, sub x=3',d:'',m:'6'}]}},
+      {name:'Key sine limit', f:'\\lim_{x\\to 0}\\dfrac{\\sin x}{x} = 1', note:'Memorize — appears constantly',topicId:'limits',
+       explanation:'Cannot be evaluated by substitution but its value is exactly 1.',
+       why:'Geometrically, sin x ≈ x for small angles (in radians).',
+       steps:[{t:'Direct substitution fails',d:'0/0',m:''},{t:'Fundamental limit',d:'',m:'\\lim_{x\\to 0}\\frac{\\sin x}{x}=1'},{t:'With scaling',d:'',m:'\\lim_{x\\to 0}\\frac{\\sin(5x)}{x}=5'}],
+       example:{q:'lim(x→0) of sin(3x)/x',steps:[{t:'Rewrite',d:'',m:'3\\cdot\\frac{\\sin(3x)}{3x}'},{t:'Apply key limit',d:'',m:'3\\cdot 1=3'}]}},
+    ]},
+  ]},
+  {label:'Derivatives', items:[
+    {section:'Definition', entries:[
+      {name:'Limit definition', f:"f'(x) = \\lim_{h\\to 0}\\dfrac{f(x+h)-f(x)}{h}", note:'The formal definition',topicId:'limitdef',
+       explanation:'The derivative is defined as the limit of the difference quotient as h→0.',
+       why:'As h shrinks toward 0, the secant line becomes the tangent line.',
+       steps:[{t:'f(x+h)',d:'',m:'(x+h)^2=x^2+2xh+h^2'},{t:'Difference quotient',d:'',m:'\\frac{2xh+h^2}{h}'},{t:'Simplify',d:'',m:'2x+h'},{t:'Take limit',d:'',m:'f\'(x)=2x'}],
+       example:{q:"f'(x) for f(x)=3x",steps:[{t:'Quotient: 3h/h=3',d:'',m:''},{t:'Limit',d:'',m:"f'(x)=3"}]}},
+    ]},
+    {section:'Basic Rules', entries:[
+      {name:'Power rule', f:"\\dfrac{d}{dx}[x^n] = nx^{n-1}", note:'Most-used derivative rule',topicId:'derivrules',
+       explanation:'Multiply by the exponent, then reduce the exponent by 1.',
+       why:'Works for any real exponent — positive, negative, or fractional.',
+       steps:[{t:'Identify n',d:'',m:'f(x)=x^5,\\;n=5'},{t:'Multiply by n',d:'',m:'5x^{5-1}'},{t:'Reduce exponent',d:'',m:"f'(x)=5x^4"}],
+       example:{q:"f(x)=4x³",steps:[{t:'Power rule',d:'',m:'4\\cdot 3x^2'},{t:'Answer',d:'',m:"12x^2"}]}},
+      {name:'Product rule', f:"(fg)' = f'g + fg'", note:'"first d-second plus second d-first"',topicId:'derivrules',
+       explanation:'When two functions multiply, you cannot just differentiate each separately.',
+       why:'Both functions are changing, so both contributions must be counted.',
+       steps:[{t:'Label f and g',d:'',m:'f=x^2,\\;g=\\sin x'},{t:'Find derivatives',d:'',m:"f'=2x,\\;g'=\\cos x"},{t:'Apply',d:'',m:"2x\\sin x+x^2\\cos x"}],
+       example:{q:"x³·eˣ",steps:[{t:"f'=3x², g'=eˣ",d:'',m:''},{t:'Apply',d:'',m:'3x^2e^x+x^3e^x'}]}},
+      {name:'Chain rule', f:"[f(g(x))]' = f'(g(x)) \\cdot g'(x)", note:'Outside times inside derivative',topicId:'derivrules',
+       explanation:'Handles composite functions — work from outside in, multiplying by each inner derivative.',
+       why:'Rate of change through composition: dy/dx = dy/du · du/dx.',
+       steps:[{t:'Identify outer/inner',d:'',m:'(3x+1)^4'},{t:'Differentiate outer',d:'',m:'4(3x+1)^3'},{t:'Multiply by inner\'',d:'',m:'\\cdot 3=12(3x+1)^3'}],
+       example:{q:"sin(x²)",steps:[{t:'Outer: cos(x²)',d:'',m:''},{t:'Multiply 2x',d:'',m:'2x\\cos(x^2)'}]}},
+      {name:'Quotient rule', f:"\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}", note:'"lo d-hi minus hi d-lo over lo squared"',topicId:'derivrules',
+       explanation:'Used when one function is divided by another.',
+       why:'Follows from the product rule applied to f·g⁻¹.',
+       steps:[{t:'Label f and g',d:'',m:'\\frac{x^2}{\\sin x}'},{t:'Find derivatives',d:'',m:"f'=2x,\\;g'=\\cos x"},{t:'Apply',d:'',m:'\\frac{2x\\sin x-x^2\\cos x}{\\sin^2x}'}],
+       example:{q:"(x+1)/(x−1)",steps:[{t:"f'=1, g'=1",d:'',m:''},{t:'Apply',d:'',m:'\\frac{-2}{(x-1)^2}'}]}},
+    ]},
+    {section:'Trig & Exp Derivatives', entries:[
+      {name:'sin, cos, tan derivatives', f:"\\frac{d}{dx}[\\sin x]=\\cos x,\\quad\\frac{d}{dx}[\\cos x]=-\\sin x,\\quad\\frac{d}{dx}[\\tan x]=\\sec^2 x", note:'Note the NEGATIVE on cos',topicId:'trigderiv',
+       explanation:'sin→cos→−sin→−cos repeats every 4 derivatives. cos derivative has a critical negative.',
+       why:'These follow from the limit definition and the fundamental sine limit.',
+       steps:[{t:'d/dx[sin x]',d:'positive',m:'\\cos x'},{t:'d/dx[cos x]',d:'NEGATIVE',m:'-\\sin x'},{t:'d/dx[tan x]',d:'',m:'\\sec^2 x'}],
+       example:{q:"3sin x − 2cos x",steps:[{t:'Differentiate',d:'',m:'3\\cos x+2\\sin x'}]}},
+      {name:'eˣ and ln x derivatives', f:"\\frac{d}{dx}[e^x]=e^x,\\quad\\frac{d}{dx}[\\ln x]=\\frac{1}{x}", note:'eˣ is its own derivative',topicId:'explogderiv',
+       explanation:'eˣ is the only function equal to its own derivative. d/dx[ln x]=1/x.',
+       why:'e is defined so that eˣ is its own derivative.',
+       steps:[{t:'d/dx[eˣ]',d:'',m:'e^x'},{t:'Chain rule: d/dx[e^g(x)]',d:'',m:"e^{g(x)}\\cdot g'(x)"},{t:'d/dx[ln x]',d:'',m:'\\frac{1}{x}'}],
+       example:{q:"e^(3x) and ln(x²)",steps:[{t:'e^(3x): chain',d:'',m:'3e^{3x}'},{t:'ln(x²): chain',d:'',m:'\\frac{2}{x}'}]}},
+    ]},
+    {section:'Implicit Differentiation', entries:[
+      {name:'Implicit differentiation method', f:'\\frac{d}{dx}[F(x,y)=0]\\Rightarrow\\text{differentiate, then solve for }\\frac{dy}{dx}', note:'Differentiate both sides w.r.t. x, treating y as a function of x',topicId:'implicit',
+       explanation:'When y cannot be isolated, differentiate both sides with respect to x. Every y term requires the chain rule — multiply by dy/dx.',
+       why:'By the chain rule: d/dx[f(y)] = f\'(y)·dy/dx since y depends on x.',
+       steps:[{t:'Differentiate both sides',d:'Every y gets ×dy/dx via chain rule',m:'\\frac{d}{dx}[x^2+y^2=25]\\Rightarrow 2x+2y\\frac{dy}{dx}=0'},{t:'Collect dy/dx terms',d:'',m:'2y\\frac{dy}{dx}=-2x'},{t:'Solve',d:'',m:'\\frac{dy}{dx}=-\\frac{x}{y}'}],
+       example:{q:'Find dy/dx for x³+y³=6xy (Folium of Descartes)',steps:[{t:'Differentiate',d:'product rule on 6xy',m:'3x^2+3y^2\\frac{dy}{dx}=6y+6x\\frac{dy}{dx}'},{t:'Collect',d:'',m:'(3y^2-6x)\\frac{dy}{dx}=6y-3x^2'},{t:'Solve',d:'',m:'\\frac{dy}{dx}=\\frac{2y-x^2}{y^2-2x}'}]}},
+      {name:'Second implicit derivative', f:'\\frac{d^2y}{dx^2}=\\frac{d}{dx}\\!\\left[\\frac{dy}{dx}\\right]', note:'Differentiate dy/dx again, substitute dy/dx back to eliminate it',topicId:'implicit',
+       explanation:'After finding dy/dx, differentiate it again w.r.t. x using quotient rule, then substitute the expression for dy/dx to get d²y/dx² in terms of x and y only.',
+       why:'The second derivative measures the rate at which the slope changes — concavity of the implicit curve.',
+       steps:[{t:'For x²+y²=r², dy/dx=-x/y',d:'',m:''},{t:'Differentiate -x/y by quotient rule',d:'',m:'\\frac{-y-(-x)\\frac{dy}{dx}}{y^2}'},{t:'Substitute dy/dx=-x/y',d:'',m:'\\frac{-y-x(-x/y)}{y^2}=\\frac{-y^2-x^2}{y^3}=-\\frac{r^2}{y^3}'}],
+       example:{q:'y+sin(y)=x. Find d²y/dx².',steps:[{t:'dy/dx=1/(1+cosy)',d:'',m:''},{t:'Differentiate',d:'',m:'\\frac{\\sin y\\cdot(dy/dx)}{(1+\\cos y)^2}'},{t:'Substitute dy/dx',d:'',m:'\\frac{\\sin y}{(1+\\cos y)^3}'}]}},
+    ]},
+    {section:'Inverse Trig Derivatives', entries:[
+      {name:'arcsin and arccos', f:'\\frac{d}{dx}[\\arcsin x]=\\frac{1}{\\sqrt{1-x^2}},\\quad\\frac{d}{dx}[\\arccos x]=-\\frac{1}{\\sqrt{1-x^2}}', note:'arccos is the negative of arcsin',topicId:'invtrigderiv',
+       explanation:'arcsin and arccos have the same magnitude derivative but opposite signs. Both require |x|<1.',
+       why:'Derived by implicit differentiation: if y=arcsin(x) then sin(y)=x, so cos(y)dy/dx=1, giving dy/dx=1/cos(y)=1/√(1−x²).',
+       steps:[{t:'arcsin proof',d:'Let y=arcsin x, so sin y=x',m:''},{t:'Differentiate',d:'',m:'\\cos y\\frac{dy}{dx}=1'},{t:'cos y=√(1−sin²y)=√(1−x²)',d:'',m:'\\frac{dy}{dx}=\\frac{1}{\\sqrt{1-x^2}}'}],
+       example:{q:'d/dx[arcsin(x/2)]',steps:[{t:'Chain rule: u=x/2, u\'=1/2',d:'',m:''},{t:'',d:'',m:'\\frac{1/2}{\\sqrt{1-x^2/4}}=\\frac{1}{\\sqrt{4-x^2}}'}]}},
+      {name:'arctan and arccot', f:'\\frac{d}{dx}[\\arctan x]=\\frac{1}{1+x^2},\\quad\\frac{d}{dx}[\\text{arccot}\\,x]=-\\frac{1}{1+x^2}', note:'arctan is the most common in calculus — memorize it',topicId:'invtrigderiv',
+       explanation:'arctan is unbounded (no domain restriction needed) and its derivative 1/(1+x²) appears frequently in integration.',
+       why:'If y=arctan(x), then tan(y)=x. Differentiate: sec²(y)dy/dx=1. Since sec²y=1+tan²y=1+x², dy/dx=1/(1+x²).',
+       steps:[{t:'tan y=x, differentiate',d:'',m:'\\sec^2 y\\cdot\\frac{dy}{dx}=1'},{t:'sec²y=1+tan²y=1+x²',d:'',m:'\\frac{dy}{dx}=\\frac{1}{1+x^2}'}],
+       example:{q:'d/dx[arctan(x/a)]',steps:[{t:'Chain rule: u=x/a, u\'=1/a',d:'',m:''},{t:'',d:'',m:'\\frac{1/a}{1+x^2/a^2}=\\frac{a}{a^2+x^2}'}]}},
+      {name:'arcsec and arccsc', f:'\\frac{d}{dx}[\\text{arcsec}\\,x]=\\frac{1}{|x|\\sqrt{x^2-1}},\\quad\\frac{d}{dx}[\\text{arccsc}\\,x]=-\\frac{1}{|x|\\sqrt{x^2-1}}', note:'Requires |x|>1',topicId:'invtrigderiv',
+       explanation:'Arcsecant and arccosecant derivatives require |x|>1. The |x| in the denominator ensures the derivative is always positive for arcsec.',
+       why:'Derived by implicit differentiation of sec(y)=x.',
+       steps:[{t:'All six inverse trig',d:'',m:'\\begin{array}{ll}\\frac{d}{dx}[\\arcsin x]=\\frac{1}{\\sqrt{1-x^2}} & \\frac{d}{dx}[\\arccos x]=\\frac{-1}{\\sqrt{1-x^2}}\\\\\\frac{d}{dx}[\\arctan x]=\\frac{1}{1+x^2} & \\frac{d}{dx}[\\text{arccot}]=\\frac{-1}{1+x^2}\\\\\\frac{d}{dx}[\\text{arcsec}]=\\frac{1}{|x|\\sqrt{x^2-1}} & \\frac{d}{dx}[\\text{arccsc}]=\\frac{-1}{|x|\\sqrt{x^2-1}}\\end{array}'}],
+       example:{q:'Pattern: arccos, arccot, arccsc all have NEGATIVE derivatives.',steps:[{t:'Each is the negative of its co-function pair',d:'',m:''}]}},
+    ]},
+  ]},
+  {label:'Integrals', items:[
+    {section:'Basic Rules', entries:[
+      {name:'Power rule for integrals', f:'\\int x^n\\,dx = \\dfrac{x^{n+1}}{n+1} + C', note:'Raise exponent by 1, divide, add C',topicId:'integration',
+       explanation:'The integral power rule is the reverse of the derivative power rule.',
+       why:'+C exists because constants disappear when differentiated.',
+       steps:[{t:'Identify n',d:'',m:'\\int x^4\\,dx'},{t:'Raise exponent',d:'',m:'x^5'},{t:'Divide by 5',d:'',m:'\\frac{x^5}{5}'},{t:'Add C',d:'',m:'\\frac{x^5}{5}+C'}],
+       example:{q:'∫ 3x² dx',steps:[{t:'Power rule',d:'',m:'x^3'},{t:'Add C',d:'',m:'x^3+C'}]}},
+      {name:'u-Substitution', f:"\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du", note:'Reverse of chain rule',topicId:'integration',
+       explanation:'Simplifies integrals by substituting a complicated inner expression with u.',
+       why:'If u=g(x), then du=g\'(x)dx, transforming the integral.',
+       steps:[{t:'Choose u',d:'',m:'\\int 2x(x^2+1)^3dx\\Rightarrow u=x^2+1'},{t:'du=2x dx',d:'',m:''},{t:'Substitute',d:'',m:'\\int u^3du=\\frac{u^4}{4}+C'},{t:'Back-sub',d:'',m:'\\frac{(x^2+1)^4}{4}+C'}],
+       example:{q:'∫cos(x)e^(sin x) dx',steps:[{t:'u=sin x',d:'',m:''},{t:'∫eᵘ du = eᵘ+C',d:'',m:'e^{\\sin x}+C'}]}},
+    ]},
+    {section:'Fundamental Theorem', entries:[
+      {name:'FTC Part 2', f:'\\int_a^b f(x)\\,dx = F(b) - F(a)', note:'Find antiderivative, evaluate at bounds, subtract',topicId:'ftc',
+       explanation:'Connects the definite integral to the antiderivative.',
+       why:'Most important theorem in calculus — shows differentiation and integration are inverses.',
+       steps:[{t:'Find F(x)',d:'',m:'\\int_1^3 x^2\\,dx\\Rightarrow F=\\frac{x^3}{3}'},{t:'F(3)',d:'',m:'9'},{t:'F(1)',d:'',m:'\\frac{1}{3}'},{t:'Answer',d:'',m:'\\frac{26}{3}'}],
+       example:{q:'∫₀² 2x dx',steps:[{t:'F(x)=x²',d:'',m:''},{t:'F(2)−F(0)',d:'',m:'4'}]}},
+    ]},
+  ]},
+  {label:'Theorems', items:[
+    {section:'Mean Value & Rolle\'s', entries:[
+      {name:'Mean Value Theorem', f:"f'(c) = \\dfrac{f(b)-f(a)}{b-a}", note:'Guarantees instantaneous rate = average rate at some interior point',topicId:'mvt',
+       explanation:'If f is continuous on [a,b] and differentiable on (a,b), there exists c in (a,b) where the tangent slope equals the secant slope.',
+       why:'If you drive from A to B averaging 60 mph, at some exact moment your speedometer must read exactly 60 mph.',
+       steps:[{t:'Conditions',d:'',m:'f\\text{ continuous on }[a,b],\\text{ differentiable on }(a,b)'},{t:'Conclusion',d:'',m:'\\exists\\, c\\in(a,b): f\'(c)=\\frac{f(b)-f(a)}{b-a}'}],
+       example:{q:"f(x)=x² on [1,3], find c.",steps:[{t:'Avg rate=(9−1)/2=4',d:'',m:''},{t:"f'(c)=2c=4",d:'',m:'c=2'}]}},
+      {name:"Rolle's Theorem", f:"f(a)=f(b)\\Rightarrow\\exists\\,c:\\;f'(c)=0", note:"Special case of MVT when endpoints have equal values",topicId:'mvt',
+       explanation:"If f is continuous on [a,b], differentiable on (a,b), and f(a)=f(b), then there exists at least one c in (a,b) where f'(c)=0.",
+       why:"Equal endpoints mean average rate of change is 0, so MVT guarantees f'(c)=0.",
+       steps:[{t:'Conditions',d:'same as MVT plus f(a)=f(b)',m:''},{t:'Conclusion',d:'',m:"f'(c)=0\\text{ for some }c\\in(a,b)"}],
+       example:{q:'f(x)=x²-4x+3 on [1,3]. Verify Rolle\'s.',steps:[{t:'f(1)=0, f(3)=0 ✓',d:'',m:''},{t:"f'(x)=2x-4=0 → c=2",d:'',m:'c=2\\in(1,3)\\;✓'}]}},
+    ]},
+    {section:'Derivative Tests', entries:[
+      {name:'1st Derivative Test', f:"f': +\\to-\\Rightarrow\\text{local MAX},\\quad -\\to+\\Rightarrow\\text{local MIN}", note:'Check sign change of f\' around each critical point',topicId:'curveanalysis',
+       explanation:'After finding critical points, test the sign of f\'(x) on each side.',
+       why:'If f\' goes from + to −, the function was rising then falling — a local maximum.',
+       steps:[{t:'Find critical points',d:'',m:"f'=x^2-4=0\\Rightarrow x=\\pm 2"},{t:'Test signs in each interval',d:'',m:"f'(-3)>0,\\;f'(0)<0,\\;f'(3)>0"},{t:'Classify',d:'',m:'x=-2:\\text{MAX},\\;x=2:\\text{MIN}'}],
+       example:{q:"f(x)=x³−3x",steps:[{t:"f'=3x²−3=0 → x=±1",d:'',m:''},{t:'Sign test: −,+,−,+',d:'',m:'x=-1:\\text{MAX},\\;x=1:\\text{MIN}'}]}},
+      {name:'2nd Derivative Test', f:"f'(c)=0\\text{ and }f''(c)>0\\Rightarrow\\text{MIN};\\quad f''(c)<0\\Rightarrow\\text{MAX}", note:'Faster than 1st test — fails if f\'\'(c)=0',topicId:'curveanalysis',
+       explanation:'At a critical point, if the second derivative is positive the curve is concave up (bowl) = minimum; if negative, concave down = maximum.',
+       why:'Concave up at a critical point means the function curves away from the tangent line upward — a local min.',
+       steps:[{t:'Find critical point c',d:'',m:"f'(c)=0"},{t:'Test f\'\'(c)',d:'',m:"f''(c)>0\\Rightarrow\\text{MIN},\\quad f''(c)<0\\Rightarrow\\text{MAX}"},{t:'If f\'\'(c)=0',d:'Test is inconclusive — use 1st derivative test',m:''}],
+       example:{q:"f(x)=x⁴−4x², find local extrema.",steps:[{t:"f'=4x³-8x=4x(x²-2)=0",d:'',m:'x=0,\\pm\\sqrt{2}'},{t:"f''=12x²-8",d:'',m:"f''(0)=-8<0\\Rightarrow x=0:\\text{MAX}"},{t:'',d:'',m:"f''(\\pm\\sqrt{2})=24-8=16>0\\Rightarrow\\text{MIN}"}]}},
+      {name:'Concavity & Inflection', f:"f''(x)>0\\Rightarrow\\text{concave up};\\quad f''\\text{ changes sign}\\Rightarrow\\text{inflection}", note:'Inflection requires f\'\' to change sign, not just equal zero',topicId:'curveanalysis',
+       explanation:'f\'\'(x)>0 means the slope is increasing (concave up, like a cup). f\'\'(x)<0 means the slope is decreasing (concave down, like a cap). Inflection points are where the concavity changes.',
+       why:'f\'\' measures how fast the slope changes. If f\'\'=0 but does not change sign, there is no inflection.',
+       steps:[{t:'Find where f\'\'=0 or undefined',d:'',m:''},{t:'Test sign of f\'\' in each interval',d:'',m:''},{t:'Inflection where sign changes',d:'',m:''}],
+       example:{q:'f(x)=x³: inflection at x=0?',steps:[{t:"f''=6x. At x=0: f''=0",d:'',m:''},{t:'f\'\'<0 for x<0, f\'\'>0 for x>0',d:'',m:''},{t:'Sign changes → inflection at x=0 ✓',d:'',m:''}]}},
+    ]},
+    {section:"L'Hôpital's Rule", entries:[
+      {name:"L'Hôpital's rule", f:"\\lim\\frac{f}{g}=\\frac{0}{0}\\text{ or }\\frac{\\infty}{\\infty}\\Rightarrow\\lim\\frac{f'}{g'}", note:'Differentiate numerator and denominator SEPARATELY — not the quotient rule',topicId:'lhopital',
+       explanation:"When a limit gives an indeterminate form 0/0 or ∞/∞, replace f/g with f'/g' and take the limit again.",
+       why:'Proven using the Cauchy Mean Value Theorem. Works only for 0/0 or ∞/∞ forms.',
+       steps:[{t:'Check for 0/0 or ∞/∞',d:'',m:''},{t:'Differentiate top and bottom separately',d:'NOT the quotient rule',m:'\\lim_{x\\to a}\\frac{f(x)}{g(x)}=\\lim_{x\\to a}\\frac{f\'(x)}{g\'(x)}'},{t:'Evaluate the new limit',d:'',m:''}],
+       example:{q:'lim(x→0)(eˣ−1)/x',steps:[{t:'0/0 form ✓',d:'',m:''},{t:'Apply L\'H',d:'',m:'\\frac{e^x}{1}\\to 1'}]}},
+    ]},
+    {section:'Optimization', entries:[
+      {name:'Closed Interval Method', f:'\\text{Check: critical points in }(a,b)\\text{ and endpoints }a,b', note:'For absolute max/min on closed interval [a,b]',topicId:'appderiv',
+       explanation:'The Extreme Value Theorem guarantees both absolute max and min on a closed interval. Check all critical points inside AND both endpoints.',
+       why:'The absolute extrema must occur either at a critical point (where f\'=0 or undefined) or at a boundary endpoint.',
+       steps:[{t:'Find all critical points in (a,b)',d:"Set f'=0, check where f' undefined",m:''},{t:'Evaluate f at each critical point and both endpoints',d:'',m:''},{t:'Largest value = absolute MAX, smallest = absolute MIN',d:'',m:''}],
+       example:{q:'f(x)=x³-3x on [0,2]. Find absolute max/min.',steps:[{t:"f'=3x²-3=0 → x=1",d:'x=1 is in (0,2)',m:''},{t:'Evaluate: f(0)=0, f(1)=-2, f(2)=2',d:'',m:''},{t:'Abs MAX=2 at x=2; Abs MIN=-2 at x=1',d:'',m:''}]}},
+    ]},
+  ]},
+];
+// ══════════════════════════════════════════
+// TOPICS DATA
+// ══════════════════════════════════════════
+const TOPICS = [
+  // ─── PREREQ CRITICAL ───
+  {id:'dist',name:'Distributive property',icon:'·',pr:'critical',mode:'prereq',tc:'var(--red)',
+   cl:'Used every time you expand an expression before differentiating.',
+   qs:[
+    {type:'mc',text:'Expand: 3(x + 5)',math:'3(x + 5)',ch:['3x + 5','3x + 15','3x + 8','x + 15'],ans:1,hints:['Rule: a(b+c) = ab + ac','Multiply 3 by EACH term inside','3·x = 3x and 3·5 = 15'],wf:{0:'You got 3x but forgot 3·5 = 15.',2:'That adds 3+5=8, but distribution means multiply.',3:'Only multiplied the second term.'},steps:[{t:'Rule',b:'a(b+c) = ab + ac',m:''},{t:'Multiply each term',b:'',m:'3\\cdot x=3x,\\quad 3\\cdot 5=15'},{t:'Answer',b:'',m:'3x+15'}]},
+    {type:'mc',text:'Expand: -2(4x - 3)',math:'-2(4x - 3)',ch:['-8x - 6','-8x + 6','8x - 6','-6x - 6'],ans:1,hints:['Distribute -2 to EACH term','Neg × Neg = Positive','-2 × -3 = +6'],wf:{0:'-2×(-3)=+6, not -6.',2:'-2×4x=-8x, not +8x.',3:'-2×4x=-8x, not -6x.'},steps:[{t:'-2·4x',b:'Neg×Pos=Neg',m:'-8x'},{t:'-2·(-3)',b:'Neg×Neg=Pos',m:'+6'},{t:'Answer',b:'',m:'-8x+6'}]},
+    {type:'mc',text:'Expand and simplify: 2(3x + 1) + 4x',math:'2(3x + 1) + 4x',ch:['6x + 2','10x + 2','6x + 4x + 2','14x'],ans:1,hints:['First distribute 2(3x+1)','You get 6x + 2 + 4x','6x + 4x = 10x'],wf:{0:'Distributed right but forgot 4x.',2:'Combine like terms.',3:'Forgot the +2.'},steps:[{t:'Distribute',b:'',m:'6x+2'},{t:'Add 4x',b:'',m:'6x+2+4x'},{t:'Combine',b:'',m:'10x+2'}]},
+    {type:'mc',text:'Expand: 5(2x - 4)',math:'5(2x - 4)',ch:['10x - 4','10x - 20','7x - 9','10x + 20'],ans:1,hints:['5 × 2x = 10x','5 × (-4) = -20'],wf:{0:'5×(-4)=-20, not -4.',2:'Not how distribution works.',3:'5×(-4)=-20, not +20.'},steps:[{t:'5·2x',b:'',m:'10x'},{t:'5·(-4)',b:'',m:'-20'},{t:'Answer',b:'',m:'10x-20'}]},
+    {type:'mc',text:'Expand: x(x + 4)',math:'x(x + 4)',ch:['x + 4','x² + 4','x² + 4x','2x + 4'],ans:2,hints:['x·x = x²','x·4 = 4x'],wf:{0:'Distribute x.',1:'x·4=4x.',3:'x·x=x².'},steps:[{t:'x·x',b:'',m:'x^2'},{t:'x·4',b:'',m:'4x'},{t:'Answer',b:'',m:'x^2+4x'}]},
+    {type:'write',text:'Expand 6(2x - 3). What is the coefficient of x?',math:'6(2x - 3)',ans:'12',altAns:['twelve'],wh:'Type just the number (coefficient of x)',hints:['6 × 2x = ?','6 × 2 = 12'],steps:[{t:'6·2x = 12x',b:'',m:''},{t:'6·(-3) = -18',b:'',m:''},{t:'Result: 12x − 18',b:'coefficient of x is 12',m:''}]},
+    {type:'mc',text:'Distribute and simplify: 3(x + 2) - (x - 1)',math:'3(x + 2) - (x - 1)',ch:['2x + 5','2x + 7','4x + 7','2x + 6'],ans:1,hints:['3(x+2) = 3x+6','-(x-1) = -x+1','Combine: 3x+6-x+1'],wf:{0:'-(−1)=+1, so 6+1=7.',2:'Wrong coefficient.',3:'Distribute -(x-1) carefully.'},steps:[{t:'3(x+2)',b:'',m:'3x+6'},{t:'-(x-1)',b:'',m:'-x+1'},{t:'Combine',b:'',m:'2x+7'}]},
+    {type:'mc',text:'Expand: 4(x² + 3x - 2)',math:'4(x^2 + 3x - 2)',ch:['4x² + 3x - 2','4x² + 12x - 8','4x² + 12x - 2','x² + 12x - 8'],ans:1,hints:['Multiply 4 by every term','4·x²=4x², 4·3x=12x, 4·(-2)=-8'],wf:{0:'Forgot to multiply 3x and -2 by 4.',2:'4×(-2)=-8.',3:'4×x²=4x².'},steps:[{t:'4·x²',b:'',m:'4x^2'},{t:'4·3x',b:'',m:'12x'},{t:'4·(-2)',b:'',m:'-8'},{t:'Answer',b:'',m:'4x^2+12x-8'}]},
+   ]},
+  {id:'foil',name:'FOIL — multiplying binomials',icon:'×',pr:'critical',mode:'prereq',tc:'var(--red)',
+   cl:'Needed to expand products before applying the Product Rule in calculus.',
+   qs:[
+    {type:'mc',text:'Multiply: (x + 3)(x + 2)',math:'(x+3)(x+2)',ch:['x² + 6','x² + 5x + 6','x² + 5x + 5','x² + 6x + 6'],ans:1,hints:['FOIL: First, Outer, Inner, Last','F:x² O:2x I:3x L:6','O+I = 5x'],wf:{0:'Missed middle terms.',2:'L=3×2=6.',3:'O+I=5x.'},steps:[{t:'F: x²',b:'',m:''},{t:'O+I: 2x+3x',b:'',m:'5x'},{t:'L: 6',b:'',m:''},{t:'Answer',b:'',m:'x^2+5x+6'}]},
+    {type:'mc',text:'Multiply: (x - 4)(x + 1)',math:'(x-4)(x+1)',ch:['x²-3x-4','x²+3x-4','x²-5x-4','x²-4'],ans:0,hints:['O=+x, I=-4x','O+I=-3x','Last=-4'],wf:{1:'O+I=x−4x=−3x.',2:'O+I=−3x.',3:'Forgot middle terms.'},steps:[{t:'F: x²',b:'',m:''},{t:'O+I: x-4x',b:'',m:'-3x'},{t:'L: -4',b:'',m:''},{t:'Answer',b:'',m:'x^2-3x-4'}]},
+    {type:'mc',text:'Expand: (x + 5)²',math:'(x+5)^2',ch:['x²+25','x²+10x+25','x²+5x+25','2x+10'],ans:1,hints:['(x+5)²=(x+5)(x+5)','O+I=5x+5x=10x','L=25'],wf:{0:'Most common algebra error — must FOIL.',2:'Middle term = 2·5·x = 10x.',3:'That is 2(x+5).'},steps:[{t:'(x+5)(x+5)',b:'',m:''},{t:'FOIL',b:'',m:'x^2+5x+5x+25'},{t:'Combine',b:'',m:'x^2+10x+25'}]},
+    {type:'mc',text:'Multiply: (2x + 1)(x - 3)',math:'(2x+1)(x-3)',ch:['2x²-5x-3','2x²+5x-3','2x²-6x-3','2x²-5x+3'],ans:0,hints:['F:2x², O:-6x, I:+x, L:-3','O+I=-5x'],wf:{1:'O+I=-6x+x=-5x.',2:'O+I=-5x.',3:'L=1×(-3)=-3.'},steps:[{t:'F: 2x²',b:'',m:''},{t:'O+I: -6x+x',b:'',m:'-5x'},{t:'L: -3',b:'',m:''},{t:'Answer',b:'',m:'2x^2-5x-3'}]},
+    {type:'mc',text:'Which is correct for (a + b)²?',math:'(a+b)^2',ch:['a²+b²','a²+ab+b²','a²+2ab+b²','2a+2b'],ans:2,hints:['FOIL: a²+ab+ab+b²','Combine middle: 2ab'],wf:{0:'This is the most common algebra error.',1:'Middle term is 2ab.',3:'That is 2(a+b).'},steps:[{t:'(a+b)(a+b)',b:'',m:''},{t:'FOIL',b:'',m:'a^2+ab+ab+b^2'},{t:'Combine',b:'',m:'a^2+2ab+b^2'}]},
+    {type:'mc',text:'Expand: (x + 4)(x - 4)',math:'(x+4)(x-4)',ch:['x²-8x+16','x²+16','x²-16','x²-8x-16'],ans:2,hints:['Difference of squares: (a+b)(a-b)=a²-b²','Middle terms cancel: +4x-4x=0'],wf:{0:'(x-4)² would give that.',1:'Middle terms cancel.',3:'L=4×(-4)=-16, middle terms cancel.'},steps:[{t:'Difference of squares',b:'',m:'(x+4)(x-4)=x^2-16'}]},
+    {type:'mc',text:'Multiply: (3x - 2)(2x + 5)',math:'(3x-2)(2x+5)',ch:['6x²+11x-10','6x²-11x-10','6x²+11x+10','5x²+11x-10'],ans:0,hints:['F:6x², O:15x, I:-4x, L:-10','O+I=11x'],wf:{1:'O+I=15x-4x=+11x.',2:'L=-2·5=-10.',3:'F=6x².'},steps:[{t:'F: 6x²',b:'',m:''},{t:'O+I: 15x-4x',b:'',m:'11x'},{t:'L: -10',b:'',m:''},{t:'Answer',b:'',m:'6x^2+11x-10'}]},
+    {type:'write',text:'Expand (x+3)(x+7). What is the coefficient of x?',math:'(x+3)(x+7)',ans:'10',altAns:['ten'],wh:'Type just the number',hints:['Use FOIL','Outer: 7x, Inner: 3x','Add the outer and inner terms'],steps:[{t:'FOIL',b:'',m:'x^2+7x+3x+21'},{t:'Coefficient of x',b:'7+3=10',m:''}]},
+   ]},
+  {id:'exponents',name:'Laws of exponents',icon:'xⁿ',pr:'critical',mode:'prereq',tc:'var(--red)',
+   cl:'The power rule d/dx[xⁿ]=nxⁿ⁻¹ requires exponent laws to be automatic.',
+   qs:[
+    {type:'mc',text:'Simplify: x³ · x⁵',math:'x^3 \\cdot x^5',ch:['x¹⁵','x⁸','x²','x³⁵'],ans:1,hints:['Same base, ADD exponents','3+5=8'],wf:{0:'Power of power multiplies.',2:'Division subtracts.',3:'Not concatenation.'},steps:[{t:'Product rule',b:'add exponents',m:'x^{3+5}=x^8'}]},
+    {type:'mc',text:'Simplify: x⁷ ÷ x²',math:'\\frac{x^7}{x^2}',ch:['x⁹','x¹⁴','x⁵','x³·⁵'],ans:2,hints:['Same base, SUBTRACT exponents','7-2=5'],wf:{0:'Division subtracts.',1:'Power rule is for (xᵃ)ᵇ.',3:'Not how exponents work.'},steps:[{t:'Quotient rule',b:'subtract',m:'x^{7-2}=x^5'}]},
+    {type:'mc',text:'Simplify: (x⁴)³',math:'(x^4)^3',ch:['x⁷','x¹²','x⁴³','x⁶⁴'],ans:1,hints:['Power of power, MULTIPLY','4×3=12'],wf:{0:'Multiply, not add.',2:'Concatenation not valid.',3:'4×3=12.'},steps:[{t:'Power rule',b:'multiply',m:'x^{4\\cdot 3}=x^{12}'}]},
+    {type:'mc',text:'Simplify: x⁻³',math:'x^{-3}',ch:['-x³','\\frac{1}{x^3}','-\\frac{1}{x^3}','x^3'],ans:1,hints:['Negative exponent → denominator','x⁻ⁿ = 1/xⁿ'],wf:{0:'Does not make x negative.',2:'Result is positive.',3:'Still need denominator.'},steps:[{t:'x⁻³=1/x³',b:'',m:'\\frac{1}{x^3}'}]},
+    {type:'mc',text:'Evaluate: 8^(2/3)',math:'8^{2/3}',ch:['\\frac{16}{3}','4','\\frac{2}{3}','16'],ans:1,hints:['Denominator=root, numerator=power','8^(2/3)=(∛8)²','∛8=2, then 2²=4'],wf:{0:'Not 16/3.',2:'Just the exponent fraction.',3:'2²=4, not 16.'},steps:[{t:'∛8=2',b:'',m:''},{t:'2²=4',b:'',m:''}]},
+    {type:'mc',text:'Simplify: x⁰ (x ≠ 0)',math:'x^0',ch:['0','x','1','undefined'],ans:2,hints:['Any nonzero number to power 0 = 1','xⁿ/xⁿ=x^(n-n)=x⁰=1'],wf:{0:'x⁰=1.',1:'x⁰=1.',3:'It equals 1.'},steps:[{t:'x⁰=1',b:'from quotient rule',m:''}]},
+    {type:'mc',text:'Simplify: (2x)³',math:'(2x)^3',ch:['2x³','6x³','8x³','2³x'],ans:2,hints:['Apply exponent to BOTH factors','2³=8'],wf:{0:'Must apply to 2 as well.',1:'2³=8.',3:'Applies to x too.'},steps:[{t:'2³·x³',b:'',m:'8x^3'}]},
+    {type:'write',text:'Simplify x⁴·x⁶. Type the exponent.',math:'x^4 \\cdot x^6 = x^{?}',ans:'10',altAns:['ten'],wh:'Type the exponent only',hints:['Add the exponents','4+6=?'],steps:[{t:'Product rule: add exponents',b:'4+6=10',m:''}]},
+   ]},
+  {id:'fractions',name:'Fraction operations',icon:'½',pr:'critical',mode:'prereq',tc:'var(--red)',
+   cl:'Fraction skills are needed for the Quotient Rule and simplifying derivatives.',
+   qs:[
+    {type:'mc',text:'Add: \\frac{1}{3} + \\frac{1}{4}',math:'\\frac{1}{3}+\\frac{1}{4}',ch:['\\frac{2}{7}','\\frac{7}{12}','\\frac{1}{12}','\\frac{5}{12}'],ans:1,hints:['LCD of 3 and 4 is 12','1/3=4/12, 1/4=3/12','4/12+3/12=7/12'],wf:{0:'Cannot add numerators and denominators directly.',2:'You subtracted.',3:'Check: 4/12+3/12=7/12.'},steps:[{t:'LCD=12',b:'',m:'\\frac{4}{12}+\\frac{3}{12}'},{t:'Add',b:'',m:'\\frac{7}{12}'}]},
+    {type:'mc',text:'Multiply: \\frac{2}{3} \\times \\frac{3}{5}',math:'\\frac{2}{3}\\times\\frac{3}{5}',ch:['\\frac{5}{8}','\\frac{6}{15}','\\frac{2}{5}','\\frac{3}{5}'],ans:2,hints:['Multiply numerators, multiply denominators','6/15 simplifies to 2/5'],wf:{0:'Add numerators — wrong.',1:'Correct but unsimplified.',3:'Missing numerator multiplication.'},steps:[{t:'Multiply across',b:'',m:'\\frac{6}{15}'},{t:'Simplify',b:'÷3',m:'\\frac{2}{5}'}]},
+    {type:'mc',text:'Divide: \\frac{3}{4} \\div \\frac{1}{2}',math:'\\frac{3}{4}\\div\\frac{1}{2}',ch:['\\frac{3}{8}','\\frac{6}{4}','\\frac{3}{2}','\\frac{1}{8}'],ans:2,hints:['Flip the second fraction and multiply','(3/4)×(2/1)','6/4=3/2'],wf:{0:'Multiply without flipping.',1:'Correct unsimplified: 6/4=3/2.',3:'Wrong operation.'},steps:[{t:'Keep-Change-Flip',b:'',m:'\\frac{3}{4}\\times\\frac{2}{1}'},{t:'Multiply',b:'',m:'\\frac{6}{4}=\\frac{3}{2}'}]},
+    {type:'mc',text:'Simplify: \\frac{6x^2}{9x}',math:'\\frac{6x^2}{9x}',ch:['\\frac{6x}{9}','\\frac{2x}{3}','\\frac{3x}{2}','2x'],ans:1,hints:['6/9=2/3','x²/x=x'],wf:{0:'Numbers not simplified.',2:'Inverted.',3:'Forgot denominator.'},steps:[{t:'Numbers: 6/9=2/3',b:'',m:''},{t:'Variables: x²/x=x',b:'',m:''},{t:'Answer',b:'',m:'\\frac{2x}{3}'}]},
+    {type:'mc',text:'Subtract: \\frac{5}{6} - \\frac{1}{4}',math:'\\frac{5}{6}-\\frac{1}{4}',ch:['\\frac{4}{2}','\\frac{7}{12}','\\frac{7}{6}','\\frac{3}{6}'],ans:1,hints:['LCD=12','5/6=10/12, 1/4=3/12','10-3=7'],wf:{0:'LCD is 12.',2:'10/12-3/12=7/12.',3:'Wrong conversion.'},steps:[{t:'LCD=12',b:'',m:'\\frac{10}{12}-\\frac{3}{12}'},{t:'Subtract',b:'',m:'\\frac{7}{12}'}]},
+    {type:'mc',text:'Simplify: \\frac{x+2}{x^2-4}',math:'\\frac{x+2}{x^2-4}',ch:['\\frac{1}{x-2}','\\frac{x+2}{x-2}','\\frac{1}{x+2}','\\frac{x}{x-2}'],ans:0,hints:['Factor denominator: x²-4=(x+2)(x-2)','Cancel (x+2)'],wf:{1:'The (x+2) cancels.',2:'Wrong factor.',3:'x+2 does not become x.'},steps:[{t:'Factor',b:'',m:'\\frac{x+2}{(x+2)(x-2)}'},{t:'Cancel',b:'',m:'\\frac{1}{x-2}'}]},
+    {type:'mc',text:'Evaluate: \\frac{3}{4} + \\frac{5}{6}',math:'\\frac{3}{4}+\\frac{5}{6}',ch:['\\frac{8}{10}','\\frac{19}{12}','\\frac{7}{6}','\\frac{15}{24}'],ans:1,hints:['LCD=12','3/4=9/12, 5/6=10/12','9+10=19'],wf:{0:'Cannot add directly.',2:'10/12 not 7.',3:'Forgot to add.'},steps:[{t:'LCD=12',b:'',m:'\\frac{9}{12}+\\frac{10}{12}'},{t:'Add',b:'',m:'\\frac{19}{12}'}]},
+    {type:'mc',text:'What is \\frac{a}{b} \\div \\frac{c}{d}?',math:'\\frac{a}{b}\\div\\frac{c}{d}',ch:['\\frac{ac}{bd}','\\frac{ad}{bc}','\\frac{a}{bc}','\\frac{bd}{ac}'],ans:1,hints:['Flip c/d to d/c','(a/b)×(d/c)=ad/bc'],wf:{0:'That is multiplication.',2:'Forgot b.',3:'Reciprocal of answer.'},steps:[{t:'Flip and multiply',b:'',m:'\\frac{ad}{bc}'}]},
+   ]},
+  {id:'solving',name:'Solving equations',icon:'=',pr:'critical',mode:'prereq',tc:'var(--red)',
+   cl:"Setting f'(x)=0 to find critical points requires fast equation solving.",
+   qs:[
+    {type:'mc',text:'Solve: 3x + 7 = 22',math:'3x+7=22',ch:['x=4','x=5','x=15/3','x=29/3'],ans:1,hints:['Subtract 7','3x=15','Divide by 3'],wf:{0:'3(4)+7=19≠22.',2:'15/3=5.',3:'Added 7 instead of subtracting.'},steps:[{t:'Subtract 7',b:'',m:'3x=15'},{t:'Divide by 3',b:'',m:'x=5'}]},
+    {type:'mc',text:'Solve: x² - 9 = 0',math:'x^2-9=0',ch:['x=9','x=3 only','x=±3','x=±9'],ans:2,hints:['x²=9','Take square root','±3'],wf:{0:'x²=9.',1:'Square root gives ±3.',3:'√9=3.'},steps:[{t:'x²=9',b:'',m:''},{t:'x=±3',b:'',m:''}]},
+    {type:'mc',text:'Solve: 2x - 5 = x + 3',math:'2x-5=x+3',ch:['x=1','x=8','x=-8','x=2'],ans:1,hints:['Subtract x from both sides','x-5=3','Add 5'],wf:{0:'x=8.',2:'Sign error.',3:'x-5=3 means x=8.'},steps:[{t:'Subtract x',b:'',m:'x-5=3'},{t:'Add 5',b:'',m:'x=8'}]},
+    {type:'mc',text:'Factor and solve: x² - 5x + 6 = 0',math:'x^2-5x+6=0',ch:['x=2 and x=3','x=-2 and x=-3','x=1 and x=6','x=5 and x=6'],ans:0,hints:['(x-?)(x-?)=0','product=6, sum=-5','-2×-3=6, -2+-3=-5'],wf:{1:'Signs: x=2,3.',2:'1+6=7≠5.',3:'Not factors of 6.'},steps:[{t:'Factor',b:'',m:'(x-2)(x-3)=0'},{t:'Solve',b:'',m:'x=2\\text{ or }x=3'}]},
+    {type:'mc',text:'Solve: \\frac{x}{3} = 4',math:'\\frac{x}{3}=4',ch:['x=1.33','x=7','x=12','x=4/3'],ans:2,hints:['Multiply both sides by 3','x=4×3'],wf:{0:'4/3 wrong direction.',1:'Added 3.',3:'3×4=12.'},steps:[{t:'Multiply by 3',b:'',m:'x=12'}]},
+    {type:'mc',text:'Solve: x² + 4x = 0',math:'x^2+4x=0',ch:['x=4 only','x=0 only','x=0 and x=-4','x=±2'],ans:2,hints:['Factor out x','x(x+4)=0','Set each factor to 0'],wf:{0:'x=0 also.',1:'x=-4 also.',3:'x²+4x≠(x±2)².'},steps:[{t:'Factor',b:'',m:'x(x+4)=0'},{t:'Solve',b:'',m:'x=0\\text{ or }x=-4'}]},
+    {type:'mc',text:'Solve for y: 2x + 4y = 12',math:'2x+4y=12',ch:['y=12-2x','y=3-\\frac{x}{2}','y=6-x','y=3+x'],ans:1,hints:['Subtract 2x','4y=12-2x','Divide by 4'],wf:{0:'Forgot to divide by 4.',2:'Divided by 2.',3:'Sign error.'},steps:[{t:'Subtract 2x',b:'',m:'4y=12-2x'},{t:'Divide by 4',b:'',m:'y=3-\\frac{x}{2}'}]},
+    {type:'mc',text:'Use quadratic formula: x²-4x+3=0',math:'x^2-4x+3=0',ch:['x=1 and x=3','x=-1 and x=-3','x=2 and x=2','x=4'],ans:0,hints:['a=1,b=-4,c=3','Discriminant: 16-12=4','x=(4±2)/2'],wf:{1:'Signs wrong.',2:'Two different roots.',3:'Incomplete.'},steps:[{t:'a=1,b=-4,c=3',b:'',m:'x=\\frac{4\\pm\\sqrt{4}}{2}'},{t:'Simplify',b:'',m:'x=3\\text{ or }x=1'}]},
+   ]},
+  // ─── PREREQ PREREQUISITES ───
+  {id:'factoring',name:'Factoring polynomials',icon:'ax²',pr:'prereq',mode:'prereq',tc:'var(--amber)',
+   cl:'Factoring is needed for limits — most 0/0 forms factor to cancel.',
+   qs:[
+    {type:'mc',text:'Factor: x² + 7x + 12',math:'x^2+7x+12',ch:['(x+3)(x+4)','(x+2)(x+6)','(x+1)(x+12)','(x+3)(x+3)'],ans:0,hints:['product=12, sum=7','Try: 3×4=12, 3+4=7 ✓'],wf:{1:'2+6=8≠7.',2:'1+12=13≠7.',3:'3+3=6≠7.'},steps:[{t:'Factor',b:'',m:'(x+3)(x+4)'}]},
+    {type:'mc',text:'Factor: x² - 9',math:'x^2-9',ch:['(x-3)²','(x+9)(x-1)','(x+3)(x-3)','(x-3)²'],ans:2,hints:['Difference of squares: a²-b²=(a+b)(a-b)','x²=(x)², 9=(3)²'],wf:{0:'(x-3)²=x²-6x+9.',1:'Check: gives x²+8x-9.',3:'Same as A.'},steps:[{t:'Difference of squares',b:'',m:'(x+3)(x-3)'}]},
+    {type:'mc',text:'Factor: x² - 5x + 6',math:'x^2-5x+6',ch:['(x-2)(x-3)','(x+2)(x+3)','(x-1)(x-6)','(x-2)(x+3)'],ans:0,hints:['Both negative: product=+6, sum=-5','(-2)(-3)=6, (-2)+(-3)=-5'],wf:{1:'Sum=+5.',2:'-1+-6=-7.',3:'(-2)(+3)=-6.'},steps:[{t:'',b:'',m:'(x-2)(x-3)'}]},
+    {type:'mc',text:'Factor out the GCF: 6x³ + 9x²',math:'6x^3+9x^2',ch:['x²(6x+9)','3x²(2x+3)','6x²(x+3/2)','3x(2x²+3x)'],ans:1,hints:['GCF of 6,9 is 3','GCF of x³,x² is x²','Factor out 3x²'],wf:{0:'Can factor 3 from 6 and 9.',2:'Avoid fractions.',3:'GCF includes x².'},steps:[{t:'GCF=3x²',b:'',m:'3x^2(2x+3)'}]},
+    {type:'mc',text:'Factor: 2x² + 5x + 3',math:'2x^2+5x+3',ch:['(2x+1)(x+3)','(2x+3)(x+1)','(x+3)(x+1)','(2x+3)(x-1)'],ans:1,hints:['a=2: try (2x+?)(x+?)','(2x+3)(x+1): outer=2x, inner=3x → 5x ✓'],wf:{0:'O+I=7x.',2:'Missing 2 coefficient.',3:'Last=-3.'},steps:[{t:'Try (2x+3)(x+1)',b:'',m:'2x^2+2x+3x+3=2x^2+5x+3\\;✓'}]},
+    {type:'mc',text:'Factor: x³ - x',math:'x^3-x',ch:['x(x+1)','x(x²-1)','x(x+1)(x-1)','x²(x-1)'],ans:2,hints:['Factor out x: x(x²-1)','Then factor x²-1 as difference of squares'],wf:{0:'Missing factor.',1:'x²-1 factors further.',3:'Check: x²(x-1)=x³-x²≠x³-x.'},steps:[{t:'Factor x',b:'',m:'x(x^2-1)'},{t:'Difference of squares',b:'',m:'x(x+1)(x-1)'}]},
+    {type:'mc',text:'Factor: 4x² - 25',math:'4x^2-25',ch:['(2x-5)²','(4x+5)(x-5)','(2x+5)(2x-5)','(2x-25)(2x+1)'],ans:2,hints:['4x²=(2x)², 25=(5)²','Difference of squares'],wf:{0:'(2x-5)²=4x²-20x+25.',1:'Wrong grouping.',3:'Not the formula.'},steps:[{t:'(2x)²-5²',b:'',m:'(2x+5)(2x-5)'}]},
+    {type:'mc',text:'Factor by grouping: x³ + x² + x + 1',math:'x^3+x^2+x+1',ch:['x²(x+1)','(x²+1)(x+1)','(x+1)³','x(x²+x+1)'],ans:1,hints:['Group: (x³+x²)+(x+1)','x²(x+1)+1(x+1)','Common factor: (x+1)'],wf:{0:'Missing (x+1) factor.',2:'Expand to check.',3:'Cannot factor that way.'},steps:[{t:'Group',b:'',m:'x^2(x+1)+1(x+1)'},{t:'Factor',b:'',m:'(x^2+1)(x+1)'}]},
+   ]},
+  {id:'funcnotation',name:'Function notation',icon:'f(x)',pr:'prereq',mode:'prereq',tc:'var(--amber)',
+   cl:'Evaluating f(x+h) is the first step in the limit definition of the derivative.',
+   qs:[
+    {type:'mc',text:'If f(x) = 2x + 3, find f(4)',math:'f(x)=2x+3',ch:['9','11','8','2'],ans:1,hints:['Replace x with 4','f(4)=2(4)+3=11'],wf:{0:'2(4)+3=11.',2:'Forgot +3.',3:'Forgot to multiply.'},steps:[{t:'Substitute x=4',b:'',m:'2(4)+3=11'}]},
+    {type:'mc',text:'If f(x) = x², find f(x+h)',math:'f(x)=x^2',ch:['x²+h','x²+h²','(x+h)²','2x+h'],ans:2,hints:['Replace x with (x+h)','f(x+h)=(x+h)²'],wf:{0:'f(x+h)=(x+h)².',1:'(x+h)²≠x²+h².',3:'That is the derivative.'},steps:[{t:'Replace x with (x+h)',b:'',m:'(x+h)^2=x^2+2xh+h^2'}]},
+    {type:'mc',text:'If g(x) = x² - 3, find g(-2)',math:'g(x)=x^2-3',ch:['1','7','-7','g²-3'],ans:0,hints:['Replace x with -2','(-2)²=4','4-3=1'],wf:{1:'(-2)²=+4.',2:'(-2)²=+4.',3:'Substitute the number.'},steps:[{t:'g(-2)=(-2)²-3=4-3',b:'',m:'1'}]},
+    {type:'mc',text:'What does (f∘g)(x) mean?',math:'(f\\circ g)(x)',ch:['f(x)·g(x)','f(x)+g(x)','f(g(x))','g(f(x))'],ans:2,hints:['∘ means composition','Apply g first, then f'],wf:{0:'That is (fg)(x).',1:'That is (f+g)(x).',3:'That is (g∘f)(x).'},steps:[{t:'Composition',b:'',m:'f(g(x))'}]},
+    {type:'mc',text:'f(x)=3x, g(x)=x+2. Find (f∘g)(4)',math:'f(x)=3x,\\;g(x)=x+2',ch:['18','14','24','6'],ans:0,hints:['g(4) first: 4+2=6','f(6)=3(6)=18'],wf:{1:'f(g(4))=f(6)=18.',2:'f(g(4))=18.',3:'That is g(4) only.'},steps:[{t:'g(4)=6',b:'',m:''},{t:'f(6)=18',b:'',m:''}]},
+    {type:'mc',text:'Find f(x+h) - f(x) for f(x) = 3x',math:'f(x)=3x',ch:['3h','3xh','6x+3h','h'],ans:0,hints:['f(x+h)=3(x+h)=3x+3h','Subtract 3x: 3h'],wf:{1:'3h.',2:'x terms cancel.',3:'Forgot coefficient 3.'},steps:[{t:'f(x+h)=3x+3h',b:'',m:''},{t:'Subtract f(x)',b:'',m:'3h'}]},
+    {type:'mc',text:'For f(x)=x²+1, find \\frac{f(x+h)-f(x)}{h}',math:'f(x)=x^2+1',ch:['2x+h²','2x+h','h+2x','2x'],ans:1,hints:['f(x+h)=(x+h)²+1=x²+2xh+h²+1','f(x+h)-f(x)=2xh+h²','Divide by h: 2x+h'],wf:{0:'Should be 2x+h.',2:'Same as B.',3:'Forgot +h.'},steps:[{t:'Difference',b:'',m:'2xh+h^2'},{t:'÷h',b:'',m:'2x+h'}]},
+    {type:'write',text:'If f(x) = x² and g(x) = x + 1, what is (f∘g)(2)?',math:'f(x)=x^2,\\;g(x)=x+1',ans:'9',altAns:['nine'],wh:'Type just the number',hints:['g(2) first','g(2) = 2+1 = 3','Then f(3) = 3² = ?'],steps:[{t:'g(2)=3',b:'',m:''},{t:'f(3)=9',b:'',m:''}]},
+   ]},
+  {id:'graphing',name:'Lines and slope',icon:'/',pr:'prereq',mode:'prereq',tc:'var(--amber)',
+   cl:'Derivatives ARE slopes. The derivative at a point is the slope of the tangent line.',
+   qs:[
+    {type:'mc',text:'Find the slope of y = 4x - 7',math:'y=4x-7',ch:['m=-7','m=4','m=4x','m=7'],ans:1,hints:['y=mx+b: m is the slope','Coefficient of x'],wf:{0:'-7 is y-intercept.',2:'m is a number.',3:'Slope=4.'},steps:[{t:'y=mx+b, m=4',b:'',m:''}]},
+    {type:'mc',text:'Find slope between (2,5) and (6,13)',math:'(2,5)\\text{ and }(6,13)',ch:['m=8','m=2','m=4','m=1/2'],ans:1,hints:['m=(y₂-y₁)/(x₂-x₁)','(13-5)/(6-2)=8/4'],wf:{0:'Rise=8, divide by run=4.',2:'8/4=2.',3:'Run/rise.'},steps:[{t:'Slope',b:'',m:'\\frac{13-5}{6-2}=\\frac{8}{4}=2'}]},
+    {type:'mc',text:'Equation: slope 3, y-intercept 5',math:'m=3,\\;b=5',ch:['y=5x+3','y=3x+5','y=3x-5','y=-3x+5'],ans:1,hints:['y=mx+b'],wf:{0:'Swapped m and b.',2:'b=+5.',3:'Slope=+3.'},steps:[{t:'y=3x+5',b:'',m:''}]},
+    {type:'mc',text:'What does a negative slope mean?',math:'m<0',ch:['Concave down','Decreasing','Increasing','x-intercept is negative'],ans:1,hints:['Negative slope → going downward','Decreasing function'],wf:{0:'Concavity=second derivative.',2:'Positive slope=increasing.',3:'Slope and x-intercept unrelated.'},steps:[{t:'Negative slope',b:'',m:'\\text{function is decreasing}'}]},
+    {type:'mc',text:'Slope of horizontal line y = 5',math:'y=5',ch:['m=5','m=1','m=0','undefined'],ans:2,hints:['Horizontal line has no rise','0/run=0'],wf:{0:'5 is y-value.',1:'Horizontal=0.',3:'Vertical=undefined.'},steps:[{t:'m=0',b:'no rise',m:''}]},
+    {type:'mc',text:'Slope perpendicular to y = 2x + 1',math:'y=2x+1',ch:['m=2','m=-2','m=1/2','m=-1/2'],ans:3,hints:['Perpendicular slopes: negative reciprocals','Reciprocal of 2 is 1/2','Negative: -1/2'],wf:{0:'Original slope.',1:'Reciprocal without negative.',2:'Forgot negative.'},steps:[{t:'Original slope: 2',b:'',m:''},{t:'Negative reciprocal',b:'',m:'-\\frac{1}{2}'}]},
+    {type:'mc',text:'Parallel lines have slopes m₁, m₂. Which is true?',math:'\\text{Parallel lines}',ch:['m₁+m₂=0','m₁·m₂=-1','m₁=m₂','m₁·m₂=1'],ans:2,hints:['Parallel = same direction','Same slope'],wf:{0:'Not a rule.',1:'Perpendicular lines.',3:'Not a rule.'},steps:[{t:'Parallel',b:'same slope',m:'m_1=m_2'}]},
+    {type:'mc',text:'Point-slope form through (3,2) with m=4',math:'\\text{through }(3,2),\\;m=4',ch:['y-2=4(x-3)','y+2=4(x+3)','y=4x+2','y-3=4(x-2)'],ans:0,hints:['y-y₁=m(x-x₁)','x₁=3, y₁=2, m=4'],wf:{1:'Signs wrong.',2:'Not in point-slope form.',3:'Swapped x₁ and y₁.'},steps:[{t:'y-y₁=m(x-x₁)',b:'',m:'y-2=4(x-3)'}]},
+   ]},
+  {id:'trig',name:'Trigonometry fundamentals',icon:'sin',pr:'prereq',mode:'prereq',tc:'var(--amber)',
+   cl:'Trig derivatives (sin→cos, cos→−sin) and trig identities appear constantly in Calc 1.',
+   qs:[
+    {type:'mc',text:'Convert 180° to radians',math:'180°',ch:['\\frac{\\pi}{2}','\\pi','2\\pi','3\\pi'],ans:1,hints:['180°=π radians','Multiply by π/180'],wf:{0:'π/2=90°.',2:'2π=360°.',3:'3π=540°.'},steps:[{t:'×(π/180)',b:'',m:'180\\cdot\\frac{\\pi}{180}=\\pi'}]},
+    {type:'mc',text:'What is sin(π/2)?',math:'\\sin(\\pi/2)',ch:['0','1','\\frac{\\sqrt{2}}{2}','\\frac{1}{2}'],ans:1,hints:['π/2=90°','Unit circle point (0,1)','sin=y-coordinate=1'],wf:{0:'sin(0)=0.',2:'sin(π/4).',3:'sin(π/6).'},steps:[{t:'π/2=90°, point (0,1)',b:'',m:'\\sin(\\pi/2)=1'}]},
+    {type:'mc',text:'Pythagorean identity: sin²x + cos²x = ?',math:'\\sin^2x+\\cos^2x',ch:['0','2','1','tan²x'],ans:2,hints:['Unit circle: x²+y²=1','cos²x+sin²x=1 always'],wf:{0:'Never 0.',1:'Never 2.',3:'Not tan²x.'},steps:[{t:'Pythagorean identity',b:'',m:'=1'}]},
+    {type:'mc',text:'What is cos(0)?',math:'\\cos(0)',ch:['0','1','-1','\\frac{\\sqrt{3}}{2}'],ans:1,hints:['0° → unit circle point (1,0)','cos=x-coordinate=1'],wf:{0:'sin(0)=0.',2:'cos(π)=-1.',3:'cos(π/6).'},steps:[{t:'0°→(1,0)',b:'',m:'\\cos(0)=1'}]},
+    {type:'mc',text:'sin(π/6) = ?',math:'\\sin(\\pi/6)',ch:['\\frac{\\sqrt{3}}{2}','\\frac{\\sqrt{2}}{2}','\\frac{1}{2}','1'],ans:2,hints:['π/6=30°','30-60-90 triangle: sin(30°)=1/2'],wf:{0:'sin(60°).',1:'sin(45°).',3:'sin(90°).'},steps:[{t:'π/6=30°',b:'',m:'\\sin(30°)=\\frac{1}{2}'}]},
+    {type:'mc',text:'sin(2θ) = ?',math:'\\sin(2\\theta)',ch:['2\\sin\\theta','\\cos^2\\theta-\\sin^2\\theta','2\\sin\\theta\\cos\\theta','\\sin^2\\theta+\\cos^2\\theta'],ans:2,hints:['Double angle formula for sin','Use sum formula with α=β=θ','2sinθcosθ'],wf:{0:'Missing cosθ factor.',1:'That is cos(2θ).',3:'That equals 1.'},steps:[{t:'Double angle',b:'',m:'\\sin(2\\theta)=2\\sin\\theta\\cos\\theta'}]},
+    {type:'mc',text:'cos(2θ) can be written as?',math:'\\cos(2\\theta)',ch:['2\\sin\\theta\\cos\\theta','\\cos^2\\theta-\\sin^2\\theta','\\sin^2\\theta-\\cos^2\\theta','2\\cos\\theta'],ans:1,hints:['Double angle formula','cos(α+α)=cosα cosα−sinα sinα','=cos²θ−sin²θ'],wf:{0:'That is sin(2θ).',2:'Signs reversed.',3:'Not a double angle formula.'},steps:[{t:'Double angle',b:'',m:'\\cos(2\\theta)=\\cos^2\\theta-\\sin^2\\theta'}]},
+    {type:'mc',text:'What is tan²x + 1?',math:'\\tan^2x+1',ch:['\\csc^2x','\\cos^2x','\\sec^2x','1'],ans:2,hints:['Divide sin²+cos²=1 by cos²x','tan²x+1=sec²x'],wf:{0:'Divide by sin²x gives cot²x+1=csc²x.',1:'cos²x is not right.',3:'That is sin²+cos²=1.'},steps:[{t:'tan²x+1=sec²x',b:'from Pythagorean identity',m:''}]},
+    {type:'mc',text:'sin(α+β) = ?',math:'\\sin(\\alpha+\\beta)',ch:['\\sin\\alpha+\\sin\\beta','\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta','\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta','\\sin\\alpha\\cos\\beta-\\cos\\alpha\\sin\\beta'],ans:2,hints:['Sum formula for sin','sinα cosβ + cosα sinβ'],wf:{0:'Cannot distribute over +.',1:'That is cos(α+β).',3:'That is sin(α-β).'},steps:[{t:'Sum formula',b:'',m:'\\sin(\\alpha+\\beta)=\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta'}]},
+    {type:'mc',text:'cos(α-β) = ?',math:'\\cos(\\alpha-\\beta)',ch:['\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta','\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta','\\sin\\alpha\\cos\\beta-\\cos\\alpha\\sin\\beta','\\cos\\alpha-\\cos\\beta'],ans:0,hints:['Difference formula for cos','Signs are REVERSED from sin formula','cosα cosβ + sinα sinβ'],wf:{1:'That is cos(α+β).',2:'That is sin(α-β).',3:'Cannot subtract directly.'},steps:[{t:'Difference formula',b:'',m:'\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta'}]},
+    {type:'mc',text:'sin(-θ) = ?',math:'\\sin(-\\theta)',ch:['\\sin\\theta','-\\sin\\theta','\\cos\\theta','-\\cos\\theta'],ans:1,hints:['sin is an ODD function','Odd: f(-x)=-f(x)'],wf:{0:'sin is odd, not even.',2:'cos(-θ)=cosθ.',3:'Not -cosθ.'},steps:[{t:'Odd function',b:'',m:'\\sin(-\\theta)=-\\sin\\theta'}]},
+    {type:'mc',text:'cos(-θ) = ?',math:'\\cos(-\\theta)',ch:['\\cos\\theta','-\\cos\\theta','\\sin\\theta','-\\sin\\theta'],ans:0,hints:['cos is an EVEN function','Even: f(-x)=f(x)'],wf:{1:'cos is even, not odd.',2:'sin(-θ)=-sinθ.',3:'Not negative.'},steps:[{t:'Even function',b:'',m:'\\cos(-\\theta)=\\cos\\theta'}]},
+    {type:'mc',text:'Which is the Law of Sines?',math:'\\text{Triangle ABC}',ch:['\\frac{a}{\\sin A}=\\frac{b}{\\sin B}','\\frac{\\sin A}{a}=\\frac{\\sin B}{b}=\\frac{\\sin C}{c}','a²=b²+c²-2bc\\cos A','\\sin^2A+\\cos^2A=1'],ans:1,hints:['Ratio of sine to opposite side is constant','All three ratios are equal'],wf:{0:'Inverted form.',2:'Law of Cosines.',3:'Pythagorean identity.'},steps:[{t:'Law of Sines',b:'',m:'\\frac{\\sin A}{a}=\\frac{\\sin B}{b}=\\frac{\\sin C}{c}'}]},
+    {type:'mc',text:'Cofunction: sin(π/2 - θ) = ?',math:'\\sin(\\pi/2-\\theta)',ch:['\\sin\\theta','-\\cos\\theta','\\cos\\theta','-\\sin\\theta'],ans:2,hints:['Cofunction identities','sin of complement = cos of angle','sin(90°−θ) = cosθ (no negative)'],wf:{0:'sin(π/2−θ)=cosθ, not sinθ.',1:'Close — but it is cosθ (positive), not −cosθ.',3:'It is cosθ not −sinθ.'},steps:[{t:'Cofunction identity',b:'',m:'\\sin(\\pi/2-\\theta)=\\cos\\theta'}]},
+   ]},
+  {id:'explog',name:'Exponential and log functions',icon:'eˣ',pr:'prereq',mode:'prereq',tc:'var(--amber)',
+   cl:'d/dx[eˣ]=eˣ and d/dx[ln x]=1/x appear on almost every Calc 1 exam.',
+   qs:[
+    {type:'mc',text:'log_b(a) = c means?',math:'\\log_b(a)=c',ch:['b+c=a','b×c=a','b^c=a','c^b=a'],ans:2,hints:['log asks: what exponent on b gives a?','b^c=a'],wf:{0:'Not addition.',1:'Not multiplication.',3:'b is the base, c is the exponent.'},steps:[{t:'Definition',b:'',m:'b^c=a'}]},
+    {type:'mc',text:'Simplify: log(x³)',math:'\\log(x^3)',ch:['3+\\log x','3x','3\\log x','\\log(3x)'],ans:2,hints:['Power rule: log(xⁿ)=n·log x'],wf:{0:'Multiplication, not addition.',1:'Not 3x.',3:'Different expression.'},steps:[{t:'Power rule',b:'',m:'3\\log x'}]},
+    {type:'mc',text:'Solve: eˣ = 5',math:'e^x=5',ch:['x=5e','x=\\ln 5','x=\\log 5','x=e/5'],ans:1,hints:['Apply ln to both sides','ln(eˣ)=x'],wf:{0:'Not how logs work.',2:'Use natural log.',3:'Wrong.'},steps:[{t:'ln both sides',b:'',m:'x=\\ln 5'}]},
+    {type:'mc',text:'Evaluate: ln(e³)',math:'\\ln(e^3)',ch:['e³','3e','3','1/3'],ans:2,hints:['ln and e are inverses','ln(eˣ)=x'],wf:{0:'ln(e³)=3.',1:'3e wrong.',3:'Inverted.'},steps:[{t:'Inverse property',b:'',m:'\\ln(e^3)=3'}]},
+    {type:'mc',text:'log(xy) = ?',math:'\\log(xy)',ch:['\\log x\\cdot\\log y','\\log x-\\log y','\\log x+\\log y','x\\log y'],ans:2,hints:['Product rule for logs','log(product)=sum of logs'],wf:{0:'Not a log property.',1:'That is log(x/y).',3:'Not correct.'},steps:[{t:'Product rule',b:'',m:'\\log x+\\log y'}]},
+    {type:'mc',text:'Solve: ln x = 4',math:'\\ln x=4',ch:['x=4e','x=4/e','x=e^4','x=1/e^4'],ans:2,hints:['Exponentiate both sides with e','e^(ln x)=x'],wf:{0:'e^4, not 4e.',1:'e^4.',3:'e^(-4).'},steps:[{t:'e to both sides',b:'',m:'x=e^4'}]},
+    {type:'mc',text:'Which graph has vertical asymptote at x=0?',math:'\\text{Which function?}',ch:['f(x)=e^x','f(x)=\\ln x','f(x)=x^2','f(x)=\\sin x'],ans:1,hints:['ln x undefined for x≤0','As x→0⁺, ln x→-∞'],wf:{0:'eˣ has no vertical asymptote.',2:'x² has none.',3:'sin x has none.'},steps:[{t:'ln x: vertical asymptote x=0',b:'',m:''}]},
+    {type:'write',text:'Simplify: log₂(8). What is the value?',math:'\\log_2(8)',ans:'3',altAns:['three'],wh:'Type just the number',hints:['log₂(8) asks: 2^? = 8','2¹=2, 2²=4, 2³=?'],steps:[{t:'2^? = 8',b:'',m:'2^3=8'},{t:'Answer',b:'log₂(8) = 3',m:''}]},
+   ]},
+  {id:'ratechg',name:'Rate of change and secant lines',icon:'Δ',pr:'prereq',mode:'prereq',tc:'var(--amber)',
+   cl:'The average rate of change is the bridge between algebra and the derivative.',
+   qs:[
+    {type:'mc',text:'Average ROC of f(x)=x² from x=1 to x=3',math:'f(x)=x^2,\\;[1,3]',ch:['4','8','6','2'],ans:0,hints:['[f(b)-f(a)]/(b-a)','f(3)=9, f(1)=1','(9-1)/(3-1)=4'],wf:{1:'8 is numerator, divide by 2.',2:'8/2=4.',3:'8/4=2 wrong denominator.'},steps:[{t:'',b:'',m:'\\frac{9-1}{3-1}=4'}]},
+    {type:'mc',text:'Limit of [f(a+h)-f(a)]/h as h→0 becomes…',math:'\\lim_{h\\to 0}\\frac{f(a+h)-f(a)}{h}',ch:['Average ROC','Area under f','f\'(a)','y-intercept'],ans:2,hints:['This is the limit definition','Becomes instantaneous rate'],wf:{0:'Average has h fixed.',1:'Area = integrals.',3:'y-intercept is f(0).'},steps:[{t:'Limit definition',b:'',m:"f'(a)"}]},
+    {type:'mc',text:'Average ROC of f(x)=2x+1 on [0,4]',math:'f(x)=2x+1,\\;[0,4]',ch:['2','9','4','1'],ans:0,hints:['f(4)=9, f(0)=1','(9-1)/(4-0)=8/4=2'],wf:{1:'f(4)=9 but need rate of change.',2:'8/4=2.',3:'Wrong.'},steps:[{t:'',b:'',m:'\\frac{9-1}{4-0}=2'}]},
+    {type:'mc',text:'Secant through (1,1) and (3,9) on y=x² has slope…',math:'y=x^2',ch:['3','4','6','2'],ans:1,hints:['Slope=(9-1)/(3-1)=8/2','=4'],wf:{0:'8/2=4.',2:'8/2=4.',3:'Wrong.'},steps:[{t:'',b:'',m:'\\frac{9-1}{3-1}=4'}]},
+    {type:'mc',text:'Instantaneous rate of change is…',math:'\\text{Instantaneous ROC}',ch:['Average over interval','Slope of secant','Slope of tangent','f(a)/a'],ans:2,hints:['At exactly one point','Tangent line touches at one point'],wf:{0:'Average uses interval.',1:'Secant connects two points.',3:'Not standard.'},steps:[{t:'',b:'',m:"\\text{slope of tangent}=f'(a)"}]},
+    {type:'mc',text:'If f(x)=5 (constant), average ROC on any interval?',math:'f(x)=5',ch:['5','0','1','undefined'],ans:1,hints:['f(b)=f(a)=5','f(b)-f(a)=0'],wf:{0:'5 is function value.',2:'0/(b-a)=0.',3:'0/something=0.'},steps:[{t:'',b:'',m:'\\frac{0}{b-a}=0'}]},
+   ]},
+  // ─── CALCULUS 1 ───
+  {id:'limits',name:'Evaluating limits',icon:'lim',pr:'prereq',mode:'calc',tc:'var(--indigo)',
+   cl:'Limits are the language of calculus — every derivative is defined as a limit.',
+   qs:[
+    {type:'mc',text:'\\lim_{x\\to 3}(x^2+2x-1)',math:'\\lim_{x\\to 3}(x^2+2x-1)',ch:['8','14','12','7'],ans:1,hints:['Polynomial — just substitute x=3','9+6-1=14'],wf:{0:'9+6-1=14.',2:'15-1=14.',3:'3²=9.'},steps:[{t:'Substitute x=3',b:'',m:'9+6-1=14'}]},
+    {type:'mc',text:'\\lim_{x\\to 2}\\frac{x^2-4}{x-2}',math:'\\lim_{x\\to 2}\\frac{x^2-4}{x-2}',ch:['DNE','0','4','2'],ans:2,hints:['0/0 — factor','x²-4=(x+2)(x-2)','Cancel, substitute'],wf:{0:'0/0 is indeterminate.',1:'0/0≠0.',3:'x+2=4 at x=2.'},steps:[{t:'Factor',b:'',m:'x+2'},{t:'Sub x=2',b:'',m:'4'}]},
+    {type:'mc',text:'\\lim_{x\\to 0}\\frac{\\sin x}{x}',math:'\\lim_{x\\to 0}\\frac{\\sin x}{x}',ch:['0','∞','1','undefined'],ans:2,hints:['Fundamental limit — memorize!','Equals exactly 1'],wf:{0:'Not 0.',1:'Not ∞.',3:'Defined=1.'},steps:[{t:'Key trig limit',b:'',m:'=1'}]},
+    {type:'mc',text:'\\lim_{x\\to\\infty}\\frac{1}{x}',math:'\\lim_{x\\to\\infty}\\frac{1}{x}',ch:['1','∞','0','DNE'],ans:2,hints:['1/x gets smaller as x grows','Approaches 0'],wf:{0:'1/x→0.',1:'x→∞ so 1/x→0.',3:'Exists=0.'},steps:[{t:'',b:'',m:'\\frac{1}{x}\\to 0'}]},
+    {type:'mc',text:'\\lim_{x\\to 4}\\frac{x^2-16}{x-4}',math:'\\lim_{x\\to 4}\\frac{x^2-16}{x-4}',ch:['0','4','8','DNE'],ans:2,hints:['0/0 — factor x²-16','Cancel (x-4)','x+4 at x=4'],wf:{0:'Indeterminate.',1:'x+4=8.',3:'Exists.'},steps:[{t:'Factor',b:'',m:'\\frac{(x+4)(x-4)}{x-4}=x+4'},{t:'Sub x=4',b:'',m:'8'}]},
+    {type:'mc',text:'\\lim_{x\\to 0}\\frac{\\sin(5x)}{x}',math:'\\lim_{x\\to 0}\\frac{\\sin(5x)}{x}',ch:['1','5','0','∞'],ans:1,hints:['Rewrite: 5·[sin(5x)/(5x)]','sin(5x)/(5x)→1'],wf:{0:'Factor of 5.',2:'0/0.',3:'Finite.'},steps:[{t:'Rewrite',b:'',m:'5\\cdot\\frac{\\sin(5x)}{5x}=5'}]},
+    {type:'mc',text:'\\lim_{x\\to 3}\\frac{x^2-x-6}{x-3}',math:'\\lim_{x\\to 3}\\frac{x^2-x-6}{x-3}',ch:['0','3','5','DNE'],ans:2,hints:['Factor: x²-x-6=(x-3)(x+2)','Cancel, x+2 at x=3'],wf:{0:'Indeterminate.',1:'x+2=5.',3:'Exists.'},steps:[{t:'Factor',b:'',m:'x+2'},{t:'Sub x=3',b:'',m:'5'}]},
+    {type:'mc',text:'Limit exists when left and right limits are…',math:'\\lim_{x\\to a}f(x)',ch:['Both 0','Both infinite','Equal','Positive'],ans:2,hints:['Left limit must equal right limit','f(a) does not need to exist'],wf:{0:'Can be any value.',1:'Not required.',3:'Can be negative.'},steps:[{t:'Limit exists when',b:'',m:'\\lim_{x\\to a^-}=\\lim_{x\\to a^+}'}]},
+   ]},
+  {id:'limitdef',name:'Limit definition of derivative',icon:'h→0',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'This IS the definition — understanding it separates strong students.',
+   qs:[
+    {type:'mc',text:"f'(x)=\\lim_{h→0}[f(x+h)-f(x)]/h is the definition of…",math:"f'(x)=\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}",ch:['Average ROC','Integral','Derivative','Secant slope'],ans:2,hints:['This is the formal definition','As h→0, secant→tangent'],wf:{0:'Average has h fixed.',1:'Integral is different.',3:'Secant has h≠0.'},steps:[{t:'Definition of derivative',b:'',m:"f'(x)"}]},
+    {type:'mc',text:"Use definition: f'(x) for f(x)=x²",math:'f(x)=x^2',ch:['2x+h','2x','x²','x'],ans:1,hints:['f(x+h)=(x+h)²=x²+2xh+h²','Subtract f(x): 2xh+h²','÷h: 2x+h, then h→0'],wf:{0:'Before limit.',2:'That is f(x).',3:'Missing factor of 2.'},steps:[{t:'Difference',b:'',m:'2xh+h^2'},{t:'÷h',b:'',m:'2x+h'},{t:'h→0',b:'',m:"f'=2x"}]},
+    {type:'mc',text:"f'(a) geometrically represents…",math:"f'(a)",ch:['Area under curve','y-value f(a)','Tangent slope at x=a','Secant slope'],ans:2,hints:['Derivative=slope','At a specific point'],wf:{0:'Area=integrals.',1:'f(a) is y-value.',3:'Secant needs two points.'},steps:[{t:'Geometric meaning',b:'',m:"f'(a)=\\text{tangent slope}"}]},
+    {type:'mc',text:"Definition for f(x)=3x: f'(x)=?",math:'f(x)=3x',ch:['3x','3','6x','1/3'],ans:1,hints:['f(x+h)=3(x+h)=3x+3h','(3x+3h-3x)/h=3'],wf:{0:'3 is the derivative.',2:'d/dx[3x]=3.',3:'1/3 wrong.'},steps:[{t:'3h/h=3',b:'',m:"f'=3"}]},
+    {type:'mc',text:"Tangent line at (a,f(a)): equation is…",math:'\\text{tangent at }(a,f(a))',ch:["y=f'(a)","y-f(a)=f'(a)(x-a)","y=f(a)(x-a)","y=f'(a)x"],ans:1,hints:['Point-slope: y-y₁=m(x-x₁)','Slope=f\'(a), point=(a,f(a))'],wf:{0:'Missing (x-a) and y.',2:'f(a) not slope.',3:'Missing translation.'},steps:[{t:'Point-slope',b:'',m:"y-f(a)=f'(a)(x-a)"}]},
+    {type:'mc',text:"For f(x)=c (constant), f'(x)=?",math:'f(x)=c',ch:['c','cx','1','0'],ans:3,hints:['f(x+h)=c and f(x)=c','c-c=0','0/h=0'],wf:{0:'Derivative=0.',1:'cx has derivative c.',2:'d/dx[x]=1.'},steps:[{t:'0/h=0',b:'',m:"f'=0"}]},
+   ]},
+  {id:'derivrules',name:'Derivative rules',icon:'d/dx',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'Power, product, quotient, and chain rules are the core tools of Calc 1.',
+   qs:[
+    {type:'mc',text:"Differentiate: x⁵",math:'\\frac{d}{dx}[x^5]',ch:['5x⁶','5x⁴','x⁴','4x⁵'],ans:1,hints:['Power rule: bring exponent down, reduce by 1','5x⁴'],wf:{0:'Exponent DECREASES.',2:'Multiply by 5.',3:'Coefficient is 5.'},steps:[{t:'Power rule',b:'',m:'5x^4'}]},
+    {type:'mc',text:"Differentiate: x²·sin x",math:'\\frac{d}{dx}[x^2\\sin x]',ch:['2x\\cos x','2x\\sin x+x^2\\cos x','x^2\\cos x','2x\\sin x'],ans:1,hints:["Product rule: (fg)'=f'g+fg'",'f=x², g=sin x','2x·sin x + x²·cos x'],wf:{0:'Missing second term.',2:'Missing first term.',3:'Missing second term.'},steps:[{t:'Product rule',b:'',m:'2x\\sin x+x^2\\cos x'}]},
+    {type:'mc',text:"Differentiate: (3x+1)⁴",math:'\\frac{d}{dx}[(3x+1)^4]',ch:['4(3x+1)³','12(3x+1)³','4·3x³','(3x+1)³'],ans:1,hints:['Chain rule: 4(3x+1)³ times derivative of inside','Inside derivative: 3'],wf:{0:'Forgot inside derivative.',2:'Wrong form.',3:'Forgot exponent.'},steps:[{t:'Chain rule',b:'',m:'4(3x+1)^3\\cdot 3=12(3x+1)^3'}]},
+    {type:'mc',text:"Differentiate: 5x³ - 2x + 7",math:'\\frac{d}{dx}[5x^3-2x+7]',ch:['15x²-2x','15x²-2','5x²-2','15x²'],ans:1,hints:['Term by term','d/dx[5x³]=15x², d/dx[-2x]=-2, d/dx[7]=0'],wf:{0:'-2x should be -2.',2:'d/dx[5x³]=15x².',3:'Forgot -2.'},steps:[{t:'Term by term',b:'',m:'15x^2-2'}]},
+    {type:'mc',text:"Differentiate: sin(x²)",math:'\\frac{d}{dx}[\\sin(x^2)]',ch:['\\cos(x^2)','2x\\cos(x^2)','2\\cos(2x)','\\cos(2x)'],ans:1,hints:['Chain rule','d/dx[sin(u)]=cos(u)·u\'','u=x², u\'=2x'],wf:{0:'Forgot inside derivative.',2:'cos(2x) different.',3:'Different.'},steps:[{t:'Chain rule',b:'',m:'2x\\cos(x^2)'}]},
+    {type:'mc',text:"What is d/dx[eˣ]?",math:'\\frac{d}{dx}[e^x]',ch:['xe^{x-1}','e^x','1/e^x','e'],ans:1,hints:['eˣ is its own derivative','Unique fact'],wf:{0:'Power rule not for eˣ.',2:'That is e^(-x).',3:'Whole function.'},steps:[{t:'',b:'',m:'e^x'}]},
+    {type:'mc',text:"Differentiate: ln(x³)",math:'\\frac{d}{dx}[\\ln(x^3)]',ch:['1/x³','3\\ln x','3/x','x³/3'],ans:2,hints:['Chain rule: d/dx[ln(u)]=u\'/u','u=x³, u\'=3x²','3x²/x³=3/x'],wf:{0:'Missing chain.',1:'Not differentiated.',3:'Integral.'},steps:[{t:'Chain rule',b:'',m:'\\frac{3x^2}{x^3}=\\frac{3}{x}'}]},
+    {type:'mc',text:"Differentiate: \\frac{x^2}{\\sin x}",math:'\\frac{d}{dx}\\left[\\frac{x^2}{\\sin x}\\right]',ch:['\\frac{2x}{\\cos x}','\\frac{2x\\sin x-x^2\\cos x}{\\sin^2 x}','\\frac{2x\\cos x}{\\sin^2x}','\\frac{x^2\\cos x}{\\sin^2x}'],ans:1,hints:["Quotient rule: (f'g-fg')/g²",'f=x², f\'=2x  |  g=sin x, g\'=cos x','Numerator: f\'g − fg\' = 2x·sinx − x²·cosx'],wf:{0:'Apply the quotient rule, not just differentiating top and bottom separately.',2:'The f\'g term should be 2x·sinx (not 2x·cosx). f\'=2x and g=sinx.',3:'Missing the f\'g term: numerator needs 2x·sinx − x²·cosx.'},steps:[{t:'f=x², g=sinx',b:"f'=2x, g'=cosx",m:''},{t:'Quotient rule numerator',b:'',m:'2x\\sin x - x^2\\cos x'},{t:'Answer',b:'',m:'\\frac{2x\\sin x-x^2\\cos x}{\\sin^2x}'}]},
+   ]},
+  {id:'trigderiv',name:'Trig derivatives',icon:'sin\'',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'Trig derivatives appear in physics, engineering, and throughout Calc 1.',
+   qs:[
+    {type:'mc',text:"d/dx[sin x] = ?",math:'\\frac{d}{dx}[\\sin x]',ch:['-\\sin x','\\cos x','-\\cos x','\\tan x'],ans:1,hints:['sin → cos (positive)'],wf:{0:'That is d/dx[cos x].',2:'cos → -sin. sin → +cos.',3:'d/dx[tan]=sec².'},steps:[{t:'',b:'',m:'\\cos x'}]},
+    {type:'mc',text:"d/dx[cos x] = ?",math:'\\frac{d}{dx}[\\cos x]',ch:['\\sin x','-\\sin x','\\cos x','-\\cos x'],ans:1,hints:['NEGATIVE — most common mistake!','cos → -sin'],wf:{0:'Missing negative.',2:'That is d/dx[sin x].',3:'cos→-sin.'},steps:[{t:'Note the NEGATIVE',b:'',m:'-\\sin x'}]},
+    {type:'mc',text:"Differentiate: sin(3x)",math:'\\frac{d}{dx}[\\sin(3x)]',ch:['\\cos(3x)','3\\cos(3x)','-3\\cos(3x)','3\\cos x'],ans:1,hints:['Chain rule: cos(3x)·3'],wf:{0:'Forgot 3.',2:'sin→+cos.',3:'Keep (3x).'},steps:[{t:'Chain rule',b:'',m:'3\\cos(3x)'}]},
+    {type:'mc',text:"d/dx[tan x] = ?",math:'\\frac{d}{dx}[\\tan x]',ch:['\\sec x','\\sec^2 x','\\csc^2 x','-\\sec^2 x'],ans:1,hints:['Memorize: tan → sec²x'],wf:{0:'sec alone wrong.',2:'csc²x for cot.',3:'Positive.'},steps:[{t:'',b:'',m:'\\sec^2 x'}]},
+    {type:'mc',text:"Differentiate: 3sin x - cos x",math:'\\frac{d}{dx}[3\\sin x-\\cos x]',ch:['3\\cos x+\\sin x','3\\cos x-\\sin x','3\\cos x+\\cos x','-3\\sin x+\\sin x'],ans:0,hints:['d/dx[3sin x]=3cos x','d/dx[-cos x]=+sin x'],wf:{1:'d/dx[-cos x]=+sin x.',2:'cos x not right.',3:'d/dx[3sin x]=3cos x.'},steps:[{t:'',b:'',m:'3\\cos x+\\sin x'}]},
+    {type:'mc',text:"Differentiate: cos(x²)",math:'\\frac{d}{dx}[\\cos(x^2)]',ch:['\\sin(x^2)','2x\\sin(x^2)','-2x\\sin(x^2)','-\\sin(x^2)'],ans:2,hints:['Chain rule','d/dx[cos(u)]=-sin(u)·u\'','u=x², u\'=2x'],wf:{0:'cos→-sin.',1:'Missing negative.',3:'Need 2x.'},steps:[{t:'Chain rule',b:'',m:'-\\sin(x^2)\\cdot 2x=-2x\\sin(x^2)'}]},
+   ]},
+  {id:'explogderiv',name:'Exp and log derivatives',icon:'eˣ\'',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'eˣ and ln x derivatives appear on every Calc 1 exam.',
+   qs:[
+    {type:'mc',text:"d/dx[eˣ] = ?",math:'\\frac{d}{dx}[e^x]',ch:['xe^{x-1}','e^x','\\ln x','1'],ans:1,hints:['eˣ is its own derivative'],wf:{0:'Power rule not for eˣ.',2:'ln x is inverse.',3:'1=d/dx[x].'},steps:[{t:'',b:'',m:'e^x'}]},
+    {type:'mc',text:"d/dx[ln x] = ?",math:'\\frac{d}{dx}[\\ln x]',ch:['\\ln x','x','\\frac{1}{x}','e^x'],ans:2,hints:['d/dx[ln x]=1/x'],wf:{0:'That is f(x).',1:'Inverted.',3:'Inverse function.'},steps:[{t:'',b:'',m:'\\frac{1}{x}'}]},
+    {type:'mc',text:"Differentiate: e^(3x)",math:'\\frac{d}{dx}[e^{3x}]',ch:['e^{3x}','3e^{3x}','3xe^{3x-1}','e^3'],ans:1,hints:['Chain rule: eᵘ·u\'','u=3x, u\'=3'],wf:{0:'Forgot chain factor.',2:'Power rule not for eˣ.',3:'Must keep x.'},steps:[{t:'Chain rule',b:'',m:'3e^{3x}'}]},
+    {type:'mc',text:"Differentiate: ln(x²+1)",math:'\\frac{d}{dx}[\\ln(x^2+1)]',ch:['\\frac{1}{x^2+1}','\\frac{2x}{x^2+1}','2\\ln x','\\frac{x}{x^2+1}'],ans:1,hints:['Chain rule: u\'/u','u=x²+1, u\'=2x'],wf:{0:'Missing 2x.',2:'Wrong form.',3:'Missing factor 2.'},steps:[{t:'Chain rule',b:'',m:'\\frac{2x}{x^2+1}'}]},
+    {type:'mc',text:"Differentiate: x·eˣ",math:'\\frac{d}{dx}[x\\cdot e^x]',ch:['e^x','xe^x','e^x+xe^x','xe^{x-1}'],ans:2,hints:["Product rule: f'g+fg'",'f=x, f\'=1, g=eˣ, g\'=eˣ'],wf:{0:'Missing xeˣ.',1:'Missing eˣ.',3:'Power rule wrong.'},steps:[{t:'Product rule',b:'',m:'e^x+xe^x'}]},
+    {type:'mc',text:"d/dx[ln(sin x)] = ?",math:'\\frac{d}{dx}[\\ln(\\sin x)]',ch:['\\frac{1}{\\sin x}','\\frac{\\cos x}{\\sin x}','\\cos x\\ln(\\sin x)','\\frac{-\\cos x}{\\sin x}'],ans:1,hints:['Chain rule: u\'/u','u=sin x, u\'=cos x'],wf:{0:'Missing chain.',2:'Wrong.',3:'cos x is positive derivative of sin x.'},steps:[{t:'Chain rule',b:'',m:'\\frac{\\cos x}{\\sin x}=\\cot x'}]},
+   ]},
+  {id:'implicit',name:'Implicit differentiation',icon:'dy/dx',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'Required for related rates, tangent lines on implicit curves, and second derivatives.',
+   qs:[
+    // Q1 — √u+√v=5, find du/dv (like screenshot 1)
+    {type:'mc',text:"Find du/dv if \\sqrt{u}+\\sqrt{v}=5",math:'\\sqrt{u}+\\sqrt{v}=5',
+     ch:['\\dfrac{\\sqrt{u}}{\\sqrt{v}}','-\\dfrac{\\sqrt{u}}{\\sqrt{v}}','\\dfrac{\\sqrt{v}}{\\sqrt{u}}','-\\dfrac{\\sqrt{v}}{\\sqrt{u}}'],ans:1,
+     hints:['Differentiate both sides w.r.t. v','d/dv[√u] = (1/(2√u))·(du/dv) by chain rule','d/dv[√v] = 1/(2√v)','Solve for du/dv'],
+     wf:{0:'Missing the negative sign. After solving: du/dv = −√u/√v.',1:'Ratio of u to v is inverted. Check: (1/2√u)(du/dv) + 1/(2√v) = 0 → du/dv = −√u/√v.',2:'Close but inverted AND missing negative. Result is −√u/√v.',3:'CORRECT'},
+     steps:[{t:'Differentiate both sides w.r.t. v',b:'',m:'\\frac{1}{2\\sqrt{u}}\\frac{du}{dv}+\\frac{1}{2\\sqrt{v}}=0'},{t:'Isolate du/dv',b:'',m:'\\frac{1}{2\\sqrt{u}}\\frac{du}{dv}=-\\frac{1}{2\\sqrt{v}}'},{t:'Multiply both sides by 2√u',b:'',m:'\\frac{du}{dv}=-\\frac{\\sqrt{u}}{\\sqrt{v}}'}]},
+
+    // Q2 — y+sin(y)=x, first derivative (screenshot 2)
+    {type:'mc',text:"y+sin(y)=x. Find dy/dx.",math:'y+\\sin(y)=x',
+     ch:['\\dfrac{1}{1+\\cos y}','\\dfrac{1}{1-\\cos y}','1+\\cos y','\\dfrac{\\cos y}{1+\\cos y}'],ans:0,
+     hints:['Differentiate both sides w.r.t. x','d/dx[y] = dy/dx, d/dx[sin(y)] = cos(y)·dy/dx','Factor out dy/dx on left','Divide both sides'],
+     wf:{1:'Sign error: cos(y)·dy/dx, not -cos(y)·dy/dx, so denominator is 1+cos y.',2:'That is the denominator before solving. You need 1/(1+cos y).',3:'cos y appears in d/dx[sin y], but the right-hand side derivative of x is 1.'},
+     steps:[{t:'Differentiate both sides w.r.t. x',b:'',m:'\\frac{dy}{dx}+\\cos(y)\\frac{dy}{dx}=1'},{t:'Factor dy/dx',b:'',m:'\\frac{dy}{dx}(1+\\cos y)=1'},{t:'Solve',b:'',m:'\\frac{dy}{dx}=\\frac{1}{1+\\cos y}'}]},
+
+    // Q3 — y+sin(y)=x, SECOND derivative (screenshot 2)
+    {type:'mc',text:"y+sin(y)=x. Find d²y/dx² in terms of x and y.",math:'y+\\sin(y)=x,\\quad\\frac{dy}{dx}=\\frac{1}{1+\\cos y}',
+     ch:['\\dfrac{\\sin y}{(1+\\cos y)^3}','-\\dfrac{\\sin y}{(1+\\cos y)^3}','\\dfrac{\\sin y}{(1+\\cos y)^2}','\\dfrac{\\cos y}{(1+\\cos y)^2}'],ans:0,
+     hints:['Differentiate dy/dx = 1/(1+cos y) w.r.t. x using quotient rule','d/dx[1/(1+cos y)] = -d/dx[1+cos y]/(1+cos y)²','d/dx[cos y] = -sin(y)·dy/dx','Substitute dy/dx = 1/(1+cos y)'],
+     wf:{1:'Sign error: d/dx[cos y]= -sin y · dy/dx. Two negatives make positive, so +sin y.',2:'Missing the full chain: must substitute dy/dx = 1/(1+cos y) back in.',3:'d/dx[cos y] = -sin(y)·dy/dx — note the negative.'},
+     steps:[{t:'Differentiate dy/dx = (1+cos y)⁻¹',b:'',m:'\\frac{d^2y}{dx^2}=-\\frac{-\\sin y\\cdot\\frac{dy}{dx}}{(1+\\cos y)^2}'},{t:'Simplify double negative',b:'',m:'=\\frac{\\sin y\\cdot\\frac{dy}{dx}}{(1+\\cos y)^2}'},{t:'Substitute dy/dx=1/(1+cos y)',b:'',m:'=\\frac{\\sin y}{(1+\\cos y)^3}'}]},
+
+    // Q4 — tangent line to x²+6xy+y²=17 at (1,2) (screenshot 3)
+    {type:'mc',text:"Tangent line to x²+6xy+y²=17 at (1,2). Find the equation.",math:'x^2+6xy+y^2=17,\\;(1,2)',
+     ch:['y=-\\dfrac{7}{5}x+\\dfrac{17}{5}','y=-2x+4','y=\\dfrac{7}{5}x-\\dfrac{3}{5}','y=-\\dfrac{5}{7}x+\\dfrac{19}{7}'],ans:0,
+     hints:['Differentiate implicitly: 2x+6(y+xy\')+2y·y\'=0','Collect y\' terms: (6x+2y)y\'=-(2x+6y)','At (1,2): y\'=-(2+12)/(6+4)=-14/10=-7/5','Point-slope: y-2=-7/5(x-1)'],
+     wf:{1:'Slope is -7/5, not -2. Check: -(2+12)/(6+4)=-14/10=-7/5.',2:'Sign error on slope.',3:'Slope inverted.'},
+     steps:[{t:'Differentiate both sides',b:'',m:'2x+6y+6x\\frac{dy}{dx}+2y\\frac{dy}{dx}=0'},{t:'Factor dy/dx',b:'',m:'(6x+2y)\\frac{dy}{dx}=-(2x+6y)'},{t:'At (1,2)',b:'-(2+12)/(6+4)=-14/10',m:'\\frac{dy}{dx}=-\\frac{7}{5}'},{t:'Point-slope form',b:'',m:'y-2=-\\frac{7}{5}(x-1)\\Rightarrow y=-\\frac{7}{5}x+\\frac{17}{5}'}]},
+
+    // Q5 — find dy/dx for x²=(4x+5y)/(4x-5y) (screenshot 4)
+    {type:'mc',text:"Find dy/dx when x² = \\dfrac{4x+5y}{4x-5y}",math:'x^2=\\dfrac{4x+5y}{4x-5y}',
+     ch:['\\dfrac{12x^2-10xy-4}{5(x^2+1)}','\\dfrac{12x^2-10xy-4}{5(x^2-1)}','\\dfrac{10xy-12x^2+4}{5(x^2+1)}','\\dfrac{4-12x^2+10xy}{5x^2+5}'],ans:0,
+     hints:['Cross-multiply first: x²(4x−5y)=4x+5y','Expand: 4x³−5x²y=4x+5y','Differentiate: 12x²−10xy−5x²(dy/dx)=4+5(dy/dx)','Collect dy/dx: (−5x²−5)dy/dx=4−12x²+10xy'],
+     wf:{1:'Denominator should be 5(x²+1), not 5(x²−1). Cross-multiplying gives 4x³−5x²y=4x+5y, collecting dy/dx gives denominator −5(x²+1).', 2:'Numerator signs are flipped — after cross-multiplying and rearranging: dy/dx=(12x²−10xy−4)/(5(x²+1)).',3:'Same as A — 4−12x²+10xy equals −(12x²−10xy−4), and 5x²+5=5(x²+1). Identical after sign flip of numerator and denominator.'},
+     steps:[{t:'Cross-multiply',b:'',m:'x^2(4x-5y)=4x+5y'},{t:'Expand',b:'',m:'4x^3-5x^2y=4x+5y'},{t:'Differentiate both sides',b:'',m:'12x^2-10xy-5x^2\\frac{dy}{dx}=4+5\\frac{dy}{dx}'},{t:'Collect dy/dx terms',b:'',m:'(12x^2-10xy-4)=5\\frac{dy}{dx}+5x^2\\frac{dy}{dx}'},{t:'Factor and solve',b:'',m:'\\frac{dy}{dx}=\\frac{12x^2-10xy-4}{5(x^2+1)}'}]},
+
+    // Q6 — second derivative 3xy-4y²=14 (screenshot 5)
+    {type:'mc',text:"Find d²y/dx² when 3xy-4y²=14",math:'3xy-4y^2=14',
+     ch:['\\dfrac{18y(3x-4y)}{(3x-8y)^3}','-\\dfrac{18y(3x-4y)}{(3x-8y)^3}','\\dfrac{-9y}{(3x-8y)^2}','\\dfrac{18y}{(3x-8y)^3}'],ans:0,
+     hints:['First: differentiate to get dy/dx=−3y/(3x−8y)','For d²y/dx²: use quotient rule on −3y/(3x−8y)','Numerator of quotient rule: (−3y\'·(3x−8y)) − (−3y)·(3−8y\')','Substitute dy/dx back, numerator simplifies to 18y(3x−4y)'],
+     wf:{1:'Sign error — the result is positive when evaluated at a valid point like (5,2).',2:'Stopped one step early — this is not fully simplified after substituting dy/dx.',3:'Missing the (3x−4y) factor from expanding the numerator.'},
+     steps:[{t:'Differentiate implicitly',b:'',m:'3y+3x\\frac{dy}{dx}-8y\\frac{dy}{dx}=0'},{t:'Solve for dy/dx',b:'',m:'\\frac{dy}{dx}=\\frac{-3y}{3x-8y}'},{t:'Apply quotient rule to dy/dx',b:'Substitute back; numerator simplifies',m:'\\frac{d^2y}{dx^2}=\\frac{18y(3x-4y)}{(3x-8y)^3}'}]},
+
+    // Q7 — product rule implicit
+    {type:'mc',text:"Find dy/dx: x³+3x²y+y³=8",math:'x^3+3x^2y+y^3=8',
+     ch:['\\dfrac{x^2+2xy}{x^2+y^2}','\\dfrac{-(3x^2+6xy)}{3x^2+3y^2}','\\dfrac{x^2+6xy}{x^2+y^2}','\\dfrac{3x^2+6xy}{3x^2+3y^2}'],ans:1,
+     hints:['Differentiate term by term','d/dx[3x²y] requires product rule: 6xy + 3x²(dy/dx)','d/dx[y³] = 3y²(dy/dx)','Collect dy/dx terms: (3x²+3y²)dy/dx = -3x²-6xy'],
+     wf:{0:'Missing the negative sign. Moving 3x²+6xy to the right gives negative.',2:'The term 3x² is missing from the numerator — check your differentiation of x³.',3:'Missing the negative sign — when you move all terms to one side, the numerator is negative.'},
+     steps:[{t:'Differentiate',b:'',m:'3x^2+6xy+3x^2\\frac{dy}{dx}+3y^2\\frac{dy}{dx}=0'},{t:'Factor dy/dx',b:'',m:'(3x^2+3y^2)\\frac{dy}{dx}=-3x^2-6xy'},{t:'Solve (factor 3 from both)',b:'',m:'\\frac{dy}{dx}=\\frac{-(x^2+2xy)}{x^2+y^2}'}]},
+
+    // Q8 — tangent line parallel on circle (corrected)
+    {type:'mc',text:"On x²+y²=25, where is the tangent line parallel to 3x+4y=0?",math:'x^2+y^2=25',
+     ch:['(3,4) only','(-3,-4) only','(3,4) and (-3,-4)','(3,-4) and (-3,4)'],ans:2,
+     hints:['Slope of 3x+4y=0 is -3/4','Implicit diff: dy/dx = -x/y','Set -x/y = -3/4 → x = 3y/4','Sub into x²+y²=25 → y=±4'],
+     wf:{0:'There is a second point. y=±4 gives two solutions.',1:'There is a second point.',3:'Check: at (3,-4), dy/dx=-3/(-4)=3/4≠-3/4. At (3,4): dy/dx=-3/4 ✓. At (-3,-4): dy/dx=-(-3)/(-4)=-3/4 ✓.'},
+     steps:[{t:'Slope of 3x+4y=0',b:'y=-3x/4',m:'m=-\\tfrac{3}{4}'},{t:'Circle dy/dx=-x/y=-3/4',b:'',m:'x=\\tfrac{3}{4}y'},{t:'Sub into circle',b:'',m:'\\tfrac{9y^2}{16}+y^2=25\\Rightarrow y^2=16'},{t:'y=4: x=3 → (3,4). y=-4: x=-3 → (-3,-4)',b:'',m:'\\text{Both points have slope }-\\tfrac{3}{4}'}]},
+   ]},
+  // ─── INVERSE TRIG DERIVATIVES (NEW TOPIC) ───
+  {id:'invtrigderiv',name:'Inverse trig derivatives',icon:'sin⁻¹',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'Inverse trig derivatives appear frequently in integration and Calc 1/2 problems.',
+   qs:[
+    {type:'mc',text:"d/dx[arcsin x] = ?",math:'\\frac{d}{dx}[\\arcsin x]',
+     ch:['\\dfrac{-1}{\\sqrt{1-x^2}}','\\dfrac{1}{\\sqrt{1-x^2}}','\\dfrac{1}{1+x^2}','\\dfrac{1}{x\\sqrt{x^2-1}}'],ans:1,
+     hints:['Let y=arcsin x, so sin y=x','Differentiate: cos y · dy/dx = 1','dy/dx = 1/cos y','cos y = √(1-sin²y) = √(1-x²)'],
+     wf:{0:'Missing the negative — arcsin is increasing, derivative is positive.',2:'That is d/dx[arctan x].',3:'That is d/dx[arcsec x].'},
+     steps:[{t:'Let y=arcsin x → sin y=x',b:'',m:''},{t:'Differentiate',b:'',m:'\\cos y\\frac{dy}{dx}=1'},{t:'Solve',b:'',m:'\\frac{dy}{dx}=\\frac{1}{\\cos y}=\\frac{1}{\\sqrt{1-x^2}}'}]},
+
+    {type:'mc',text:"d/dx[arctan x] = ?",math:'\\frac{d}{dx}[\\arctan x]',
+     ch:['\\dfrac{1}{\\sqrt{1-x^2}}','\\dfrac{-1}{1+x^2}','\\dfrac{1}{1+x^2}','\\dfrac{1}{x^2-1}'],ans:2,
+     hints:['Let y=arctan x, so tan y=x','Differentiate: sec²y · dy/dx = 1','dy/dx = 1/sec²y = cos²y','Use sec²y = 1+tan²y = 1+x²'],
+     wf:{0:'That is d/dx[arcsin x].',1:'Missing negative — arctan is increasing.',3:'Wrong denominator.'},
+     steps:[{t:'tan y=x, differentiate',b:'',m:'\\sec^2 y\\frac{dy}{dx}=1'},{t:'dy/dx = cos²y',b:'',m:''},{t:'sec²y = 1+tan²y = 1+x²',b:'',m:'\\frac{dy}{dx}=\\frac{1}{1+x^2}'}]},
+
+    {type:'mc',text:"d/dx[arctan(3x²)] = ?",math:'\\frac{d}{dx}[\\arctan(3x^2)]',
+     ch:['\\dfrac{1}{1+9x^4}','\\dfrac{6x}{1+9x^4}','\\dfrac{3x}{1+9x^4}','\\dfrac{6x}{1+(3x^2)^2}'],ans:1,
+     hints:['Chain rule: d/dx[arctan(u)] = u\'/(1+u²)','u=3x², u\'=6x','Answer: 6x/(1+(3x²)²)','Simplify (3x²)²=9x⁴'],
+     wf:{0:'Missing chain factor u\'=6x in numerator.',2:'Inner derivative is d/dx[3x²]=6x, not 3x.',3:'Same as B after simplification: (3x²)²=9x⁴.'},
+     steps:[{t:'u=3x², u\'=6x',b:'',m:''},{t:'Chain rule',b:'',m:'\\frac{6x}{1+(3x^2)^2}=\\frac{6x}{1+9x^4}'}]},
+
+    {type:'mc',text:"d/dx[arcsin(x/2)] = ?",math:'\\frac{d}{dx}\\left[\\arcsin\\!\\left(\\frac{x}{2}\\right)\\right]',
+     ch:['\\dfrac{1}{\\sqrt{4-x^2}}','\\dfrac{1}{2\\sqrt{1-x^2/4}}','\\dfrac{2}{\\sqrt{4-x^2}}','\\dfrac{-1}{\\sqrt{4-x^2}}'],ans:0,
+     hints:['Chain rule: d/dx[arcsin(u)]=u\'/√(1-u²)','u=x/2, u\'=1/2','Numerator: 1/2','Denominator: √(1-(x/2)²)=√((4-x²)/4)=√(4-x²)/2'],
+     wf:{1:'Unsimplified form — simplify the denominator: √(1-x²/4)=√(4-x²)/2, so ½÷(√(4-x²)/2)=1/√(4-x²).',2:'Numerator should be 1/2, giving 1/√(4-x²), not 2.',3:'Sign error — arcsin derivative is positive.'},
+     steps:[{t:'u=x/2, u\'=1/2',b:'',m:''},{t:'Chain rule',b:'',m:'\\frac{1/2}{\\sqrt{1-x^2/4}}'},{t:'Simplify denominator',b:'√(1-x²/4)=√(4-x²)/2',m:'\\frac{1/2}{\\sqrt{4-x^2}/2}=\\frac{1}{\\sqrt{4-x^2}}'}]},
+
+    {type:'mc',text:"d/dx[x·arctan x] = ?",math:'\\frac{d}{dx}[x\\cdot\\arctan x]',
+     ch:['\\arctan x+\\dfrac{x}{1+x^2}','\\dfrac{x}{1+x^2}','\\arctan x','\\dfrac{1}{1+x^2}'],ans:0,
+     hints:['Product rule: (fg)\'=f\'g+fg\'','f=x, f\'=1  |  g=arctan x, g\'=1/(1+x²)','f\'g = arctan x, fg\' = x/(1+x²)'],
+     wf:{1:'Only the fg\' term. Missing f\'g = arctan x.',2:'Only the f\'g term. Missing fg\' = x/(1+x²).',3:'That is just g\'.'},
+     steps:[{t:'Product rule',b:'f=x, g=arctan x',m:"f'g+fg'"},{t:'',b:'',m:'1\\cdot\\arctan x+x\\cdot\\frac{1}{1+x^2}'},{t:'Answer',b:'',m:'\\arctan x+\\frac{x}{1+x^2}'}]},
+
+    {type:'mc',text:"d/dx[arccos x] = ?",math:'\\frac{d}{dx}[\\arccos x]',
+     ch:['\\dfrac{1}{\\sqrt{1-x^2}}','-\\dfrac{1}{\\sqrt{1-x^2}}','\\dfrac{1}{1+x^2}','-\\dfrac{1}{1+x^2}'],ans:1,
+     hints:['arccos x = π/2 - arcsin x','So d/dx[arccos x] = -d/dx[arcsin x]','= -1/√(1-x²)'],
+     wf:{0:'That is d/dx[arcsin x]. arccos has the NEGATIVE.',2:'That is d/dx[arctan x].',3:'That is -d/dx[arctan x].'},
+     steps:[{t:'arccos x = π/2 − arcsin x',b:'',m:''},{t:'Differentiate',b:'',m:'-\\frac{1}{\\sqrt{1-x^2}}'}]},
+
+    {type:'mc',text:"d/dx[arcsin(eˣ)] = ?",math:'\\frac{d}{dx}[\\arcsin(e^x)]',
+     ch:['\\dfrac{e^x}{\\sqrt{1-e^{2x}}}','\\dfrac{1}{\\sqrt{1-e^{2x}}}','\\dfrac{e^x}{1+e^{2x}}','\\dfrac{1}{e^x\\sqrt{1-e^{2x}}}'],ans:0,
+     hints:['Chain rule: d/dx[arcsin(u)]=u\'/√(1-u²)','u=eˣ, u\'=eˣ','Denominator: √(1-(eˣ)²)=√(1-e²ˣ)'],
+     wf:{1:'Missing chain factor u\'=eˣ in numerator.',2:'Wrong formula — should be arcsin, giving √ in denominator.',3:'eˣ should be in numerator, not denominator.'},
+     steps:[{t:'u=eˣ, u\'=eˣ',b:'',m:''},{t:'Chain rule',b:'',m:'\\frac{e^x}{\\sqrt{1-(e^x)^2}}=\\frac{e^x}{\\sqrt{1-e^{2x}}}'}]},
+
+    {type:'mc',text:"Evaluate: d/dx[arctan(x/a)] where a is constant",math:'\\frac{d}{dx}\\left[\\arctan\\!\\left(\\frac{x}{a}\\right)\\right]',
+     ch:['\\dfrac{1}{a^2+x^2}','\\dfrac{a}{a^2+x^2}','\\dfrac{1}{a(1+x^2/a^2)}','\\dfrac{a}{a(a^2+x^2)}'],ans:1,
+     hints:['Chain rule: u=x/a, u\'=1/a','d/dx[arctan(u)] = u\'/(1+u²)','= (1/a)/(1+x²/a²)','Multiply top and bottom by a²'],
+     wf:{0:'Missing factor of a in numerator. Chain factor is 1/a.',2:'Same as A — simplify: a(1+x²/a²)=a+x²/a=(a²+x²)/a.',3:'Simplifies to a/(a(a²+x²))=1/(a²+x²) — same as A.'},
+     steps:[{t:'u=x/a, u\'=1/a',b:'',m:''},{t:'Chain rule',b:'',m:'\\frac{1/a}{1+x^2/a^2}'},{t:'Multiply by a²/a²',b:'',m:'\\frac{a}{a^2+x^2}'}]},
+   ]},
+  {id:'curveanalysis',name:'Curve sketching and analysis',icon:'f\'\'',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'The 1st and 2nd derivative tests are applied throughout Calculus 1.',
+   qs:[
+    {type:'mc',text:"Critical points: f'(x) is…",math:"f'(x)",ch:["=f(x)",">0","=0 or undefined","<0"],ans:2,hints:["f'(x)=0 or undefined","Candidates for max/min"],wf:{0:"Not equal to f(x).",1:">0 means increasing.",3:"<0 means decreasing."},steps:[{t:'',b:'',m:"f'(x)=0\\text{ or undefined}"}]},
+    {type:'mc',text:"f''(x)>0 means…",math:"f''(x)>0",ch:['Increasing','Decreasing','Concave up','Concave down'],ans:2,hints:["f'' measures slope changes","Positive f'' = slope increasing","Concave up like a bowl"],wf:{0:"f'>0 means increasing.",1:"f'<0 means decreasing.",3:"f''<0 is concave down."},steps:[{t:'',b:'',m:'\\text{concave up}'}]},
+    {type:'mc',text:"f'(c)=0 and f''(c)=-3. What is at x=c?",math:"f'(c)=0,\\;f''(c)=-3",ch:['Local min','Local max','Inflection','Cannot determine'],ans:1,hints:["f''(c)<0: concave down","Concave down at critical point = max"],wf:{0:"f''<0 → concave down → MAX.",2:"Inflection is where f'' changes sign.",3:"2nd derivative test conclusive."},steps:[{t:'',b:'',m:'\\text{local maximum}'}]},
+    {type:'mc',text:"Critical points of f(x)=x³-3x",math:"f(x)=x^3-3x",ch:['x=0 only','x=±1','x=±3','x=3 only'],ans:1,hints:["f'=3x²-3=0","x²=1"],wf:{0:"f'=3x²-3.",2:"x²=1.",3:"Both ±1."},steps:[{t:"f'=3x²-3=0",b:'',m:'x=\\pm 1'}]},
+    {type:'mc',text:"f'(x)<0 on an interval means…",math:"f'(x)<0",ch:['Concave down','Decreasing','Increasing','Constant'],ans:1,hints:["Negative slope = going down"],wf:{0:"f''<0 means concave down.",2:"f'>0 means increasing.",3:"f'=0 means constant."},steps:[{t:'',b:'',m:'\\text{decreasing}'}]},
+    {type:'mc',text:"Inflection point occurs when…",math:'\\text{inflection point}',ch:["f'(x)=0","f(x)=0","f''(x) changes sign","f''(x)=0 always"],ans:2,hints:["Concavity CHANGES","f'' changes sign"],wf:{0:"f'=0 is critical point.",1:"f=0 is x-intercept.",3:"f''=0 necessary but not sufficient."},steps:[{t:'',b:'',m:"f''\\text{ changes sign}"}]},
+   ]},
+  {id:'integration',name:'Integration basics',icon:'∫',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'Integration is the reverse of differentiation — the second pillar of Calculus 1.',
+   qs:[
+    {type:'mc',text:'\\int x^3\\,dx = ?',math:'\\int x^3\\,dx',ch:['3x²','\\frac{x^4}{4}+C','\\frac{x^4}{4}','4x^4+C'],ans:1,hints:['Raise exponent by 1, divide, add C','3+1=4, divide by 4'],wf:{0:'Derivative not integral.',2:'Must add +C.',3:'Divide by new exponent.'},steps:[{t:'Power rule',b:'',m:'\\frac{x^4}{4}+C'}]},
+    {type:'mc',text:'\\int e^x\\,dx = ?',math:'\\int e^x\\,dx',ch:['xe^{x-1}','e^x+C','e^x/x+C','\\ln x+C'],ans:1,hints:['eˣ is its own antiderivative'],wf:{0:'Power rule wrong.',2:'Wrong.',3:'That is ∫1/x.'},steps:[{t:'',b:'',m:'e^x+C'}]},
+    {type:'mc',text:'\\int_1^3 2x\\,dx = ?',math:'\\int_1^3 2x\\,dx',ch:['4','8','6','3'],ans:1,hints:['Antiderivative of 2x is x²','F(3)-F(1)=9-1'],wf:{0:'9-1=8.',2:'F(3)=9, F(1)=1.',3:'F(3)-F(1)=8.'},steps:[{t:'F(x)=x²',b:'',m:'9-1=8'}]},
+    {type:'mc',text:'∫ cos x dx = ?',math:'\\int\\cos x\\,dx',ch:['-\\sin x+C','\\sin x+C','-\\cos x+C','\\cos x+C'],ans:1,hints:['Reverse of d/dx[sin x]=cos x'],wf:{0:'That is ∫sin x.',2:'That is ∫sin x=-cos x.',3:'Not antiderivative.'},steps:[{t:'',b:'',m:'\\sin x+C'}]},
+    {type:'mc',text:'\\int \\frac{1}{x}\\,dx = ?',math:'\\int\\frac{1}{x}\\,dx',ch:['\\frac{1}{x^2}+C','0+C','\\ln|x|+C','x^{-2}+C'],ans:2,hints:['Cannot use power rule (n=-1)','Special: ∫1/x dx=ln|x|+C'],wf:{0:'Power rule fails.',1:'Not 0.',3:'Same fail.'},steps:[{t:'Special case',b:'',m:'\\ln|x|+C'}]},
+    {type:'mc',text:'Find: \\int 2x(x^2+1)^3\\,dx',math:'\\int 2x(x^2+1)^3\\,dx',ch:['(x^2+1)^4+C','\\frac{(x^2+1)^4}{4}+C','\\frac{(x^2+1)^4}{2}+C','2(x^2+1)^4+C'],ans:1,hints:['u=x²+1, du=2x dx','∫u³ du=u⁴/4+C'],wf:{0:'Divide by 4.',2:'Need to divide by 4.',3:'Same.'},steps:[{t:'u-sub',b:'',m:'\\frac{u^4}{4}+C=\\frac{(x^2+1)^4}{4}+C'}]},
+    {type:'mc',text:'+C represents…',math:'F(x)+C',ch:['A constant we ignore','Any constant (constants vanish on differentiation)','Derivative of F','Upper bound'],ans:1,hints:['d/dx[F(x)+5]=f(x) also','Accounts for all antiderivatives'],wf:{0:'Essential.',2:'C is not derivative.',3:'C is not a bound.'},steps:[{t:'+C = any constant',b:'',m:''}]},
+   ]},
+  {id:'ftc',name:'Fundamental Theorem of Calculus',icon:'FTC',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'FTC bridges derivatives and integrals — the central theorem of Calculus 1.',
+   qs:[
+    {type:'mc',text:'\\int_0^2 x^2\\,dx = ?',math:'\\int_0^2 x^2\\,dx',ch:['4','8','\\frac{8}{3}','\\frac{4}{3}'],ans:2,hints:['F(x)=x³/3','F(2)-F(0)=8/3'],wf:{0:'x³/3 at x=2 = 8/3.',1:'8/3 not 8.',3:'8/3-0=8/3.'},steps:[{t:'F(x)=x³/3',b:'',m:'\\frac{8}{3}-0=\\frac{8}{3}'}]},
+    {type:'mc',text:'FTC Part 1: \\frac{d}{dx}\\int_0^x \\cos t\\,dt = ?',math:'\\frac{d}{dx}\\int_0^x\\cos t\\,dt',ch:['\\sin x','\\cos x','\\sin t','-\\sin x'],ans:1,hints:['FTC Part 1: d/dx[∫ₐˣf(t)dt]=f(x)','Replace t with x'],wf:{0:'sin is antiderivative.',2:'Replace t with x.',3:'Positive.'},steps:[{t:'FTC Part 1',b:'',m:'\\cos x'}]},
+    {type:'mc',text:'FTC Part 2: ∫ₐᵇ f(x)dx = ?',math:'\\int_a^b f(x)\\,dx',ch:["F'(b)-F'(a)",'F(b)-F(a)','f(b)-f(a)','F(b)+F(a)'],ans:1,hints:['Find antiderivative F','Evaluate at b, subtract at a'],wf:{0:'F not F\'.',2:'f not F.',3:'Subtract.'},steps:[{t:'FTC Part 2',b:'',m:'F(b)-F(a)'}]},
+    {type:'mc',text:'\\int_1^4 \\frac{1}{x}\\,dx = ?',math:'\\int_1^4\\frac{1}{x}\\,dx',ch:['4','\\ln 4','\\ln 4-\\ln 1','\\ln 3'],ans:1,hints:['F(x)=ln|x|','ln(4)-ln(1)=ln 4-0=ln 4'],wf:{0:'Integral of 1/x is ln|x|.',2:'ln(4)-0=ln 4.',3:'ln 4-ln 1=ln 4.'},steps:[{t:'',b:'',m:'\\ln 4-0=\\ln 4'}]},
+    {type:'mc',text:'\\int_0^{\\pi} \\sin x\\,dx = ?',math:'\\int_0^{\\pi}\\sin x\\,dx',ch:['0','1','2','-2'],ans:2,hints:['F(x)=-cos x','F(π)-F(0)=(-(-1))-(-1)=1+1'],wf:{0:'1+1=2.',1:'2.',3:'Positive: 2.'},steps:[{t:'F(x)=-cos x',b:'',m:''},{t:'F(π)-F(0)',b:'',m:'1+1=2'}]},
+   ]},
+  {id:'mvt',name:'Mean Value Theorem',icon:'MVT',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'MVT is used to prove many key results and appears on Calc 1 exams.',
+   qs:[
+    {type:'mc',text:"MVT guarantees c where f'(c) = ?",math:"f'(c)=?",ch:["f(b)","f'(a)","\\frac{f(b)-f(a)}{b-a}","f(a)+f(b)"],ans:2,hints:['Instantaneous=average rate','Slope of secant'],wf:{0:'Not f(b).',1:"Not f'(a).",3:'Not sum.'},steps:[{t:'MVT',b:'',m:"f'(c)=\\frac{f(b)-f(a)}{b-a}"}]},
+    {type:'mc',text:"f(x)=x² on [1,3]: find c from MVT",math:'f(x)=x^2,\\;[1,3]',ch:['1','2','3','√2'],ans:1,hints:['Avg ROC=(9-1)/2=4',"f'(x)=2x, 2c=4"],wf:{0:'2(1)=2≠4.',2:'2(3)=6≠4.',3:'2√2≠4.'},steps:[{t:'Avg ROC=4',b:'',m:''},{t:'2c=4→c=2',b:'',m:''}]},
+    {type:'mc',text:"Which condition is NOT required for MVT?",math:'\\text{MVT conditions}',ch:['f continuous on [a,b]','f differentiable on (a,b)','f(a)=f(b)','All required'],ans:2,hints:["f(a)=f(b) is for Rolle's Theorem","MVT does NOT require equal endpoints"],wf:{0:'Continuity IS required.',1:'Differentiability IS required.',3:'f(a)=f(b) not needed.'},steps:[{t:'f(a)=f(b) NOT needed',b:"(that's Rolle's Theorem)",m:''}]},
+    {type:'mc',text:"Rolle's Theorem is MVT special case when…",math:"\\text{Rolle's}",ch:["f'(a)=0","f(a)=f(b)","f''(a)=0","a=b"],ans:1,hints:["Rolle's: f(a)=f(b) → avg ROC=0","f'(c)=0 guaranteed"],wf:{0:"Not the condition.",2:"Not related.",3:"Single point."},steps:[{t:'f(a)=f(b)→avg=0',b:'',m:"f'(c)=0"}]},
+   ]},
+  {id:'lhopital',name:"L'Hôpital's rule",icon:'0/0',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:"L'Hôpital's rule resolves indeterminate forms — most Calc 1 exams.",
+   qs:[
+    {type:'mc',text:"When can you apply L'Hôpital's?",math:"\\lim\\frac{f}{g}",ch:['Always','When limit=0','When 0/0 or ∞/∞','When denominator=0'],ans:2,hints:['Need indeterminate form','0/0 or ∞/∞ only'],wf:{0:'Only for indeterminate.',1:'The limit can be anything.',3:'Denominator=0 alone insufficient.'},steps:[{t:'Indeterminate forms',b:'',m:'\\frac{0}{0}\\text{ or }\\frac{\\infty}{\\infty}'}]},
+    {type:'mc',text:"L'Hôpital: \\lim_{x→0} sin x/x",math:"\\lim_{x\\to 0}\\frac{\\sin x}{x}",ch:['0','∞','1','undefined'],ans:2,hints:['0/0 form','d/dx[sin x]=cos x, d/dx[x]=1','cos(0)/1=1'],wf:{0:'=1.',1:'Not ∞.',3:'=1.'},steps:[{t:"L'Hôpital",b:'',m:'\\frac{\\cos x}{1}\\to 1'}]},
+    {type:'mc',text:"L'Hôpital's: lim f/g = 0/0, then equals?",math:"\\lim\\frac{f}{g}=\\frac{0}{0}",ch:["\\lim f'\\cdot g'","\\lim\\frac{f'}{g'}","\\lim\\frac{f}{g'}","0"],ans:1,hints:['Differentiate numerator and denominator SEPARATELY','f\'/g\''],wf:{0:"f'·g' no.",2:"Must differentiate both.",3:"0/0≠0."},steps:[{t:"L'Hôpital",b:'',m:"\\lim\\frac{f'}{g'}"}]},
+    {type:'mc',text:"L'Hôpital: \\lim_{x→0}(eˣ-1)/x",math:"\\lim_{x\\to 0}\\frac{e^x-1}{x}",ch:['0','∞','e','1'],ans:3,hints:['0/0 form','d/dx[eˣ-1]=eˣ, d/dx[x]=1','e⁰=1'],wf:{0:'Not 0.',2:'e requires x=1.',3:'e⁰=1.'},steps:[{t:"L'Hôpital",b:'',m:'\\frac{e^x}{1}\\to 1'}]},
+   ]},
+  {id:'appderiv',name:'Applications of derivatives',icon:'opt',pr:'calculus',mode:'calc',tc:'var(--indigo)',
+   cl:'Optimization and applied problems are core Calc 1.',
+   qs:[
+    {type:'mc',text:'Absolute max/min on closed [a,b]: check…',math:'[a,b]',ch:['Only endpoints','Only critical points','Critical points AND endpoints','Where f\'\'=0'],ans:2,hints:['Check ALL critical points and endpoints'],wf:{0:'Interior critical points too.',1:'Endpoints too.',3:'Those are inflection candidates.'},steps:[{t:'Check both',b:'',m:'\\text{critical points + endpoints}'}]},
+    {type:'mc',text:"Critical points of f(x)=x³-3x",math:'f(x)=x^3-3x',ch:['x=0 only','x=±1','x=±3','x=1 only'],ans:1,hints:["f'=3x²-3=0, x²=1"],wf:{0:'Not a critical point.',2:'x²=1.',3:'Both ±1.'},steps:[{t:"f'=3x²-3=0",b:'',m:'x=\\pm 1'}]},
+    {type:'mc',text:'First step in optimization problem?',math:'\\text{Optimization}',ch:["Differentiate immediately","Draw and label a diagram","Set derivative to zero","Find domain"],ans:1,hints:['Understand geometry first','Label all quantities'],wf:{0:'Set up first.',2:'Step 3-4.',3:'After drawing.'},steps:[{t:'Steps',b:'',m:'1.\\text{Diagram}\\to 2.\\text{Equation}\\to 3.\\text{Differentiate}'}]},
+   ]},
+];
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let S = {progress:{}, totalAnswered:0, totalCorrect:0};
+let cur=null, sessionQs=[], qIdx=0, answered=false, hintsRevealed=0, sesOk=0;
+let homeMode='prereq', homeFilter='all';
+let practiceMode='prereq', practiceFilter='all';
+let refTabIdx=0, refQuery='';
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function load(){try{const s=localStorage.getItem('cs_v3');if(s)S={...S,...JSON.parse(s)};}catch(e){}}
+function save(){try{localStorage.setItem('cs_v3',JSON.stringify(S));}catch(e){}}
+
+function renderMath(el){
+  if(!el||!window.renderMathInElement)return;
+  try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});}catch(e){}
+}
+function toggleTheme(){
+  const d=document.documentElement,dark=d.getAttribute('data-theme')==='dark';
+  d.setAttribute('data-theme',dark?'light':'dark');
+  document.querySelectorAll('#themeBtn').forEach(b=>b.textContent=dark?'🌙':'☀️');
+  try{localStorage.setItem('cs_theme',dark?'light':'dark');}catch(e){}
+  redrawAllCanvases();
+}
+function loadTheme(){
+  try{const t=localStorage.getItem('cs_theme');if(t){document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('#themeBtn').forEach(b=>b.textContent=t==='dark'?'☀️':'🌙');}}catch(e){}
+}
+function showTab(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+tab).classList.add('active');
+  if(tab==='home')renderHome();
+  if(tab==='practice')renderPractice();
+  if(tab==='ref'){renderRefTabs();renderRef();}
+  if(tab==='profile')renderProfile();
+  window.scrollTo(0,0);
+}
+function goHome(){renderHome();showTab('home');}
+function selectMode(m){
+  homeMode=m;
+  document.getElementById('modePrereq').classList.toggle('selected',m==='prereq');
+  document.getElementById('modeCalc').classList.toggle('selected',m==='calc');
+  const fr=document.getElementById('homeFilters');
+  if(m==='prereq'){fr.innerHTML='<button class="fpill active" onclick="setFilter(\'all\',this)">All</button><button class="fpill" onclick="setFilter(\'critical\',this)">Critical</button><button class="fpill" onclick="setFilter(\'prereq\',this)">Prerequisite</button>';}
+  else{fr.innerHTML='<button class="fpill active" onclick="setFilter(\'all\',this)">All</button>';}
+  homeFilter='all';
+  renderTopicSections(homeMode,homeFilter,'tCrit','tPrereq','tCalc','hSec1','hSec2','hSec3');
+}
+function setFilter(f,btn){
+  homeFilter=f;
+  document.querySelectorAll('#homeFilters .fpill').forEach(p=>p.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderTopicSections(homeMode,homeFilter,'tCrit','tPrereq','tCalc','hSec1','hSec2','hSec3');
+}
+function continueLast(){
+  const lastId=localStorage.getItem('cs_last');
+  if(lastId){const t=TOPICS.find(t=>t.id===lastId);if(t){startTopic(t.id);return;}}
+  const first=TOPICS.find(t=>!(S.progress[t.id]||{done:0}).done>=t.qs.length);
+  if(first)startTopic(first.id);
+}
+function renderHome(){
+  const total=TOPICS.length,done=TOPICS.filter(t=>(S.progress[t.id]||{done:0}).done>=t.qs.length).length;
+  document.getElementById('heroFill').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('heroProg').textContent=`${done} of ${total} topics completed`;
+  document.getElementById('sTopic').textContent=done;
+  document.getElementById('sAnswered').textContent=S.totalAnswered||0;
+  document.getElementById('sAcc').textContent=S.totalAnswered?Math.round((S.totalCorrect||0)/S.totalAnswered*100)+'%':'—';
+  renderTopicSections(homeMode,homeFilter,'tCrit','tPrereq','tCalc','hSec1','hSec2','hSec3');
+}
+function renderTopicSections(mode,filter,critId,prereqId,calcId,s1,s2,s3){
+  let crits=[],prereqs=[],calcs=[];
+  if(mode==='prereq'){
+    if(filter==='all'||filter==='critical')crits=TOPICS.filter(t=>t.mode==='prereq'&&t.pr==='critical');
+    if(filter==='all'||filter==='prereq')prereqs=TOPICS.filter(t=>t.mode==='prereq'&&t.pr==='prereq');
+  } else {
+    calcs=TOPICS.filter(t=>t.mode==='calc');
+  }
+  document.getElementById(critId).innerHTML=crits.map(topicRowHTML).join('');
+  document.getElementById(prereqId).innerHTML=prereqs.map(topicRowHTML).join('');
+  if(document.getElementById(calcId))document.getElementById(calcId).innerHTML=calcs.map(topicRowHTML).join('');
+  if(document.getElementById(s1))document.getElementById(s1).style.display=crits.length?'':'none';
+  if(document.getElementById(s2))document.getElementById(s2).style.display=prereqs.length?'':'none';
+  if(document.getElementById(s3))document.getElementById(s3).style.display=calcs.length?'':'none';
+}
+function topicRowHTML(t){
+  const p=S.progress[t.id]||{done:0},total=t.qs.length,pct=total?Math.round(p.done/total*100):0,done=p.done>=total;
+  const bc=t.pr==='critical'?'b-crit':t.pr==='prereq'?'b-prereq':'b-calc';
+  const bl=t.pr==='critical'?'Critical':t.pr==='prereq'?'Prerequisite':'Calculus 1';
+  return `<div class="trow" style="--tc:${t.tc}" onclick="startTopic('${t.id}')">
+    <div class="ticon">${t.icon}</div>
+    <div class="tinfo"><div class="tname">${t.name}</div>
+    <div class="tmeta"><span class="badge ${bc}">${bl}</span><span>${p.done}/${total}</span></div></div>
+    <div class="tright">${done?'<div class="done-check">✓</div>':`<div class="tprog">${pct}%</div><div class="tbar"><div class="tfill" style="width:${pct}%;background:${t.tc}"></div></div>`}</div>
+  </div>`;
+}
+function setPMode(m){
+  practiceMode=m;
+  document.getElementById('pmodePrereq').classList.toggle('selected',m==='prereq');
+  document.getElementById('pmodeCalc').classList.toggle('selected',m==='calc');
+  const fr=document.getElementById('practiceFilters');
+  if(m==='prereq'){fr.innerHTML='<button class="fpill active" onclick="setPFilter(\'all\',this)">All</button><button class="fpill" onclick="setPFilter(\'critical\',this)">Critical</button><button class="fpill" onclick="setPFilter(\'prereq\',this)">Prerequisite</button>';}
+  else{fr.innerHTML='<button class="fpill active" onclick="setPFilter(\'all\',this)">All</button>';}
+  practiceFilter='all';
+  renderTopicSections(practiceMode,practiceFilter,'ptCrit','ptPrereq','ptCalc','pSec1','pSec2','pSec3');
+}
+function setPFilter(f,btn){
+  practiceFilter=f;
+  document.querySelectorAll('#practiceFilters .fpill').forEach(p=>p.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderTopicSections(practiceMode,practiceFilter,'ptCrit','ptPrereq','ptCalc','pSec1','pSec2','pSec3');
+}
+function renderPractice(){setPMode(practiceMode);}
+function startTopic(id){
+  cur=TOPICS.find(t=>t.id===id);
+  const all=shuffle(cur.qs);
+  sessionQs=all.slice(0,Math.min(8,all.length));
+  qIdx=0;sesOk=0;
+  try{localStorage.setItem('cs_last',id);}catch(e){}
+  document.getElementById('gTit').textContent=cur.name;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-game').classList.add('active');
+  loadQ();
+}
+function loadQ(){
+  const q=sessionQs[qIdx];
+  answered=false;hintsRevealed=0;
+  document.getElementById('gPF').style.width=(qIdx/sessionQs.length*100)+'%';
+  document.getElementById('gQN').textContent=qIdx+1;
+  document.getElementById('gQT').textContent=sessionQs.length;
+  document.getElementById('gCon').innerHTML=`<strong>Calculus connection</strong>${cur.cl}`;
+  document.getElementById('gQTxt').textContent=q.text;
+  document.getElementById('qLbl').textContent=`Question ${qIdx+1} of ${sessionQs.length}`;
+  document.getElementById('hintBtn').disabled=false;
+  const fa=document.getElementById('fmlaArea');
+  fa.innerHTML=q.math?`<div class="card"><div class="card-hdr">expression</div><div class="fmla">\\[${q.math}\\]</div></div>`:'';
+  const aa=document.getElementById('ansArea');
+  if(q.type==='write'){
+    aa.innerHTML=`<input class="win" id="wIn" placeholder="${q.wh||'Type your answer…'}"><button class="check-btn" onclick="checkW()">Check answer</button>`;
+    document.getElementById('wIn').addEventListener('keydown',e=>{if(e.key==='Enter')checkW();});
+  } else {
+    const labs=['A','B','C','D'];
+    aa.innerHTML='<div class="choices">'+q.ch.map((c,i)=>`<button class="choice" onclick="pick(${i})" id="ch${i}"><span class="cl">${labs[i]}</span><span class="ct">\\(${c}\\)</span></button>`).join('')+'</div>';
+  }
+  ['fb','stCard'].forEach(id=>{const el=document.getElementById(id);if(el)el.className=el.className.replace(/\s*(show|ok|no)/g,'').trim();});
+  document.getElementById('nxtBtn').className='nxtbtn';
+  document.getElementById('gScroll').scrollTop=0;
+  setTimeout(()=>{renderMath(document.getElementById('s-game'));},80);
+}
+function pick(i){
+  if(answered)return;answered=true;
+  const q=sessionQs[qIdx];
+  document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+  document.getElementById('hintBtn').disabled=true;
+  S.totalAnswered=(S.totalAnswered||0)+1;
+  if(i===q.ans){
+    document.getElementById(`ch${i}`).classList.add('correct');
+    showFB(true,'Correct','');sesOk++;S.totalCorrect=(S.totalCorrect||0)+1;
+  } else {
+    document.getElementById(`ch${i}`).classList.add('wrong');
+    document.getElementById(`ch${q.ans}`).classList.add('correct');
+    showFB(false,'Not quite',(q.wf&&q.wf[i])||'Review the steps below.');
+    showSteps(q);
+  }
+  save();document.getElementById('nxtBtn').className='nxtbtn show';
+}
+function checkW(){
+  if(answered)return;answered=true;
+  const q=sessionQs[qIdx];
+  const inp=(document.getElementById('wIn').value||'').trim().toLowerCase().replace(/\s/g,'');
+  const ok=inp===q.ans.toLowerCase()||(q.altAns||[]).some(a=>inp===a.toLowerCase()||inp.includes(a.toLowerCase()));
+  document.querySelector('.check-btn').disabled=true;
+  document.getElementById('hintBtn').disabled=true;
+  S.totalAnswered=(S.totalAnswered||0)+1;
+  if(ok){
+    document.getElementById('wIn').style.borderColor='var(--green)';
+    showFB(true,'Correct! ✓','');
+    sesOk++;S.totalCorrect=(S.totalCorrect||0)+1;
+    showSteps(q);
+  } else {
+    document.getElementById('wIn').style.borderColor='var(--red)';
+    showFB(false,'Not quite','Check the step-by-step solution below for guidance.');
+    showSteps(q);
+  }
+  save();document.getElementById('nxtBtn').className='nxtbtn show';
+}
+function showFB(ok,title,body){
+  const el=document.getElementById('fb');
+  el.className=`fb show ${ok?'ok':'no'}`;
+  document.getElementById('fbT').textContent=title;
+  document.getElementById('fbB').textContent=body;
+}
+function showSteps(q){
+  const card=document.getElementById('stCard'),body=document.getElementById('stBody');
+  body.innerHTML='';
+  (q.steps||[]).forEach((s,i)=>{
+    const d=document.createElement('div');d.className='step';
+    d.innerHTML=`<div class="sn">${i+1}</div><div class="sc"><strong>${s.t}</strong>${s.b?`<div>${s.b}</div>`:''}${s.m?`<div class="sm">\\(${s.m}\\)</div>`:''}</div>`;
+    body.appendChild(d);
+  });
+  card.className='stcard show';
+  setTimeout(()=>renderMath(body),60);
+}
+function nextQ(){
+  if(!S.progress[cur.id])S.progress[cur.id]={done:0};
+  if(qIdx+1>S.progress[cur.id].done)S.progress[cur.id].done=qIdx+1;
+  save();qIdx++;
+  if(qIdx>=sessionQs.length)showComp();
+  else loadQ();
+}
+function showComp(){
+  const total=sessionQs.length,acc=total?Math.round(sesOk/total*100):0;
+  document.getElementById('compE').textContent=acc>=80?'🎉':acc>=50?'👍':'💪';
+  document.getElementById('compTit').textContent=cur.name;
+  document.getElementById('compSub').textContent=acc>=80?'Excellent work!':'Keep practicing — you\'re building the foundation.';
+  document.getElementById('cs1').textContent=`${sesOk}/${total}`;
+  document.getElementById('cs2').textContent=`${acc}%`;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-completion').classList.add('active');
+}
+function openHints(){
+  if(answered)return;
+  const q=sessionQs[qIdx];if(!q)return;
+  const hints=q.hints||[];
+  document.getElementById('hintSheetTitle').textContent=`Hints — ${q.text.substring(0,50)}…`;
+  renderHintItems(hints);
+  document.getElementById('hintOverlay').classList.add('show');
+  document.getElementById('hintSheet').classList.add('show');
+}
+function closeHints(){
+  document.getElementById('hintOverlay').classList.remove('show');
+  document.getElementById('hintSheet').classList.remove('show');
+}
+function renderHintItems(hints){
+  const container=document.getElementById('hintItems');
+  container.innerHTML='';
+  hints.forEach((h,i)=>{
+    const div=document.createElement('div');div.className='hint-item';
+    if(i<hintsRevealed){div.innerHTML=`<div class="hint-num">${i+1}</div><div class="hint-text on">${h}</div>`;}
+    else if(i===hintsRevealed){div.innerHTML=`<div class="hint-num">${i+1}</div><div class="hint-text"><em>Tap "Next hint" to reveal</em></div>`;}
+    else{div.innerHTML=`<div class="hint-num" style="opacity:.3">${i+1}</div><div class="hint-text" style="opacity:.3">Locked</div>`;}
+    container.appendChild(div);
+  });
+  const btn=document.getElementById('hintNext');
+  btn.disabled=hintsRevealed>=hints.length;
+  btn.textContent=hintsRevealed>=hints.length?'All hints shown':'Next hint';
+}
+function revealHint(){
+  const q=sessionQs[qIdx];if(!q)return;
+  const hints=q.hints||[];
+  if(hintsRevealed<hints.length)hintsRevealed++;
+  renderHintItems(hints);
+}
+function renderRefTabs(){
+  document.getElementById('refTabsEl').innerHTML=FORMULAS.map((f,i)=>`<button class="reftab${i===refTabIdx?' active':''}" onclick="switchRef(${i})">${f.label}</button>`).join('');
+}
+function switchRef(i){refTabIdx=i;renderRefTabs();renderRef();}
+function searchRef(v){refQuery=v;renderRef();}
+function renderRef(){
+  const q=refQuery.toLowerCase().trim();
+  const data=FORMULAS[refTabIdx];
+  const body=document.getElementById('refBody');body.innerHTML='';
+  data.items.forEach(section=>{
+    const filtered=section.entries.filter(e=>!q||e.name.toLowerCase().includes(q)||(e.note&&e.note.toLowerCase().includes(q)));
+    if(!filtered.length)return;
+    const sec=document.createElement('div');sec.className='rsec';
+    sec.innerHTML=`<div class="rsec-t">${section.section}</div>`;
+    filtered.forEach(item=>{
+      const blk=document.createElement('div');blk.className='fblk';
+      blk.innerHTML=`<div class="fbn">${item.name}<span class="fbn-arrow">›</span></div><div class="fbf">\\[${item.f}\\]</div>${item.note?`<div class="fbnote">${item.note}</div>`:''}`;
+      blk.addEventListener('click',()=>openFormulaModal(item));
+      sec.appendChild(blk);
+    });
+    body.appendChild(sec);
+  });
+  // Inject interactive graph widgets for specific tabs
+  if(data.label==='Trigonometry'){
+    const graphSec=document.createElement('div');graphSec.className='rsec';
+    graphSec.innerHTML=`<div class="rsec-t">Interactive Visuals</div>`;
+    graphSec.appendChild(buildUnitCircleWidget());
+    graphSec.appendChild(buildTrigGraphWidget());
+    body.appendChild(graphSec);
+  }
+  if(data.label==='Algebra'){
+    const graphSec=document.createElement('div');graphSec.className='rsec';
+    graphSec.innerHTML=`<div class="rsec-t">Interactive Graphs</div>`;
+    graphSec.appendChild(buildSlopeWidget());
+    graphSec.appendChild(buildDistanceWidget());
+    graphSec.appendChild(buildSpecialProductWidget());
+    body.appendChild(graphSec);
+  }
+  if(data.label==='Derivatives'){
+    const graphSec=document.createElement('div');graphSec.className='rsec';
+    graphSec.innerHTML=`<div class="rsec-t">Interactive Visual</div>`;
+    graphSec.appendChild(buildInvTrigWidget());
+    body.appendChild(graphSec);
+  }
+  setTimeout(()=>{renderMath(body);redrawAllCanvases();},80);
+}
+function openFormulaModal(item){
+  document.getElementById('modalTitle').textContent=item.name;
+  const body=document.getElementById('modalBody');
+  let html='';
+  html+=`<div class="modal-formula">\\[${item.f}\\]</div>`;
+  if(item.explanation){html+=`<div class="modal-section"><div class="modal-section-title">What it means</div><div class="modal-text">${item.explanation}</div></div>`;}
+  if(item.why){html+=`<div class="modal-section"><div class="modal-section-title">Why it works</div><div class="modal-text">${item.why}</div></div>`;}
+  if(item.steps&&item.steps.length){
+    html+=`<div class="modal-section"><div class="modal-section-title">Step by step</div>`;
+    item.steps.forEach((s,i)=>{html+=`<div class="modal-step"><div class="modal-step-n">${i+1}</div><div class="modal-step-body"><div class="modal-step-title">${s.t}</div>${s.d?`<div class="modal-step-desc">${s.d}</div>`:''} ${s.m?`<div class="modal-step-math">\\(${s.m}\\)</div>`:''}</div></div>`;});
+    html+='</div>';
+  }
+  if(item.example&&item.example.q){
+    html+=`<div class="modal-section"><div class="modal-section-title">Worked example</div><div class="modal-example"><div class="modal-example-q">${item.example.q}</div>`;
+    (item.example.steps||[]).forEach((s,i)=>{html+=`<div class="modal-step"><div class="modal-step-n">${i+1}</div><div class="modal-step-body"><div class="modal-step-title">${s.t}</div>${s.d?`<div class="modal-step-desc">${s.d}</div>`:''} ${s.m?`<div class="modal-step-math">\\(${s.m}\\)</div>`:''}</div></div>`;});
+    html+='</div></div>';
+  }
+  body.innerHTML=html;
+  const footer=document.getElementById('modalFooter');
+  if(item.topicId){footer.innerHTML=`<button class="practice-btn" onclick="closeFormulaModal();startTopic('${item.topicId}')">Practice this topic →</button>`;}
+  else{footer.innerHTML='';}
+  document.getElementById('formulaModal').classList.add('show');
+  setTimeout(()=>renderMath(body),80);
+}
+function closeFormulaModal(){document.getElementById('formulaModal').classList.remove('show');}
+function closeModal(e){if(e.target===document.getElementById('formulaModal'))closeFormulaModal();}
+function renderProfile(){
+  const grid=document.getElementById('profileGrid');
+  grid.innerHTML=TOPICS.map(t=>{
+    const p=S.progress[t.id]||{done:0},total=t.qs.length,pct=total?Math.round(p.done/total*100):0;
+    const done=(S.progress[t.id]||{done:0}).done>=total;
+    const partial=p.done>0&&!done;
+    return `<div class="pg-tile${done?' done':partial?' partial':''}"><div class="pg-icon">${t.icon}</div><div class="pg-name">${t.name}</div><div class="pg-pct">${pct}%</div></div>`;
+  }).join('');
+}
+function confirmReset(){document.getElementById('resetDialog').classList.add('show');}
+function closeDialog(){document.getElementById('resetDialog').classList.remove('show');}
+function doReset(){S={progress:{},totalAnswered:0,totalCorrect:0};save();closeDialog();renderProfile();renderHome();}
+
+// ══════════════════════════════════════════
+// INTERACTIVE WIDGET BUILDERS
+// ══════════════════════════════════════════
+
+const ALL_CANVASES = [];
+
+function redrawAllCanvases(){
+  ALL_CANVASES.forEach(fn=>{ try{fn();}catch(e){} });
+}
+
+function isDark(){return document.documentElement.getAttribute('data-theme')==='dark';}
+function themeColors(){
+  return isDark()
+    ? {bg:'#1e293b',grid:'#334155',axis:'#64748b',text:'#94a3b8',blue:'#3b82f6',red:'#ef4444',green:'#22c55e',orange:'#f97316',labelBg:'#1e40af',labelText:'#bfdbfe',line:'#3b82f6',point:'#3b82f6',circle:'#3b82f6',dash:'#475569'}
+    : {bg:'#f8fafc',grid:'#e2e8f0',axis:'#94a3b8',text:'#475569',blue:'#2563eb',red:'#ef4444',green:'#16a34a',orange:'#ea580c',labelBg:'#2563eb',labelText:'#ffffff',line:'#2563eb',point:'#2563eb',circle:'#2563eb',dash:'#cbd5e1'};
+}
+
+function drawGrid(ctx,W,H,scale,ox,oy){
+  const c=themeColors();
+  ctx.fillStyle=c.bg; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=c.grid; ctx.lineWidth=0.7;
+  for(let gx=-10;gx<=10;gx++){
+    const px=ox+gx*scale; if(px<0||px>W)continue;
+    ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,H);ctx.stroke();
+  }
+  for(let gy=-10;gy<=10;gy++){
+    const py=oy-gy*scale; if(py<0||py>H)continue;
+    ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(W,py);ctx.stroke();
+  }
+  ctx.strokeStyle=c.axis; ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(W,oy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(ox,0);ctx.lineTo(ox,H);ctx.stroke();
+  ctx.fillStyle=c.text; ctx.font='9px system-ui';ctx.textAlign='center';
+  for(let gx=-10;gx<=10;gx+=2){
+    if(gx===0)continue;
+    const px=ox+gx*scale;
+    ctx.fillText(gx,px,oy+12);
+  }
+  ctx.textAlign='right';
+  for(let gy=-10;gy<=10;gy+=2){
+    if(gy===0)continue;
+    const py=oy-gy*scale;
+    ctx.fillText(gy,ox-4,py+3);
+  }
+}
+
+function drawDraggablePoint(ctx,px,py,label,val,c){
+  ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);
+  ctx.fillStyle=c.point;ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  const txt=`(${val[0].toFixed(1)}, ${val[1].toFixed(1)})`;
+  ctx.font='bold 11px system-ui';
+  const tw=ctx.measureText(txt).width;
+  const bx=px+10, by=py-16;
+  ctx.fillStyle=c.labelBg; ctx.fillRect(bx-3,by-12,tw+10,17);
+  ctx.fillStyle=c.labelText; ctx.textAlign='left';
+  ctx.fillText(txt,bx+2,by-1);
+}
+
+// ── SLOPE WIDGET ──
+function buildSlopeWidget(){
+  const wrap=document.createElement('div');wrap.className='igraph-wrap';
+  wrap.innerHTML=`
+  <div class="igraph-header">
+    <span class="igraph-title">Lines & Slope — Drag points or type coordinates</span>
+  </div>
+  <div class="igraph-body">
+    <div class="igraph-left">
+      <div class="igraph-formula">\\[m = \\dfrac{y_2 - y_1}{x_2 - x_1}\\]</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Point 1 (x₁, y₁)</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <label style="font-size:11px;color:var(--text2);width:16px">x₁</label>
+          <input type="number" id="sw_x1" value="-4" step="0.5" style="width:60px;padding:4px 7px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+          <label style="font-size:11px;color:var(--text2);width:16px">y₁</label>
+          <input type="number" id="sw_y1" value="-4" step="0.5" style="width:60px;padding:4px 7px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+        </div>
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-top:4px">Point 2 (x₂, y₂)</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <label style="font-size:11px;color:var(--text2);width:16px">x₂</label>
+          <input type="number" id="sw_x2" value="4" step="0.5" style="width:60px;padding:4px 7px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+          <label style="font-size:11px;color:var(--text2);width:16px">y₂</label>
+          <input type="number" id="sw_y2" value="4" step="0.5" style="width:60px;padding:4px 7px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+        </div>
+      </div>
+      <div class="igraph-info" id="slopeInfo" style="margin-top:10px">Drag points or type values above</div>
+    </div>
+    <div class="igraph-canvas-wrap">
+      <canvas class="igraph-canvas" id="slopeCanvas" width="320" height="260"></canvas>
+    </div>
+  </div>`;
+
+  setTimeout(()=>{
+    const canvas=wrap.querySelector('#slopeCanvas');
+    if(!canvas)return;
+    const W=canvas.width,H=canvas.height;
+    const scale=22, ox=W/2, oy=H/2;
+    let p1={x:-4,y:-4}, p2={x:4,y:4};
+    let dragging=null;
+    const inX1=wrap.querySelector('#sw_x1'),inY1=wrap.querySelector('#sw_y1');
+    const inX2=wrap.querySelector('#sw_x2'),inY2=wrap.querySelector('#sw_y2');
+
+    function toCanvas(gx,gy){return{x:ox+gx*scale, y:oy-gy*scale};}
+    function toGrid(cx,cy){return{x:(cx-ox)/scale, y:(oy-cy)/scale};}
+    function clamp(v){return Math.max(-9.5,Math.min(9.5,v));}
+    function syncInputs(){inX1.value=p1.x;inY1.value=p1.y;inX2.value=p2.x;inY2.value=p2.y;}
+
+    function draw(){
+      const ctx=canvas.getContext('2d'),c=themeColors();
+      drawGrid(ctx,W,H,scale,ox,oy);
+      const cp1=toCanvas(p1.x,p1.y), cp2=toCanvas(p2.x,p2.y);
+      const dx=p2.x-p1.x, dy=p2.y-p1.y;
+      if(Math.abs(dx)>0.01||Math.abs(dy)>0.01){
+        const t1=(-10-p1.x)/dx, t2=(10-p1.x)/dx;
+        const ts1=(-10-p1.y)/dy, ts2=(10-p1.y)/dy;
+        const tmin=Math.min(t1>-Infinity?t1:Infinity,ts1>-Infinity?ts1:Infinity);
+        const tmax=Math.max(t2<Infinity?t2:-Infinity,ts2<Infinity?ts2:-Infinity);
+        const lp1=toCanvas(p1.x+Math.max(-50,tmin)*dx, p1.y+Math.max(-50,tmin)*dy);
+        const lp2=toCanvas(p1.x+Math.min(50,tmax)*dx, p1.y+Math.min(50,tmax)*dy);
+        ctx.beginPath();ctx.moveTo(lp1.x,lp1.y);ctx.lineTo(lp2.x,lp2.y);
+        ctx.strokeStyle=c.line;ctx.lineWidth=2.5;ctx.stroke();
+      }
+      const mx=(cp1.x+cp2.x)/2, my=(cp1.y+cp2.y)/2;
+      const slope=(p2.x-p1.x!==0)?((p2.y-p1.y)/(p2.x-p1.x)):Infinity;
+      const slopeStr=isFinite(slope)?`m = ${slope.toFixed(2)}`:'m = ∞';
+      ctx.save();ctx.translate(mx,my);
+      const angle=(p2.x-p1.x!==0)?Math.atan2(-(p2.y-p1.y)*scale,(p2.x-p1.x)*scale):Math.PI/2;
+      ctx.rotate(angle);ctx.font='bold 11px system-ui';ctx.textAlign='center';
+      ctx.fillStyle=c.labelBg;ctx.fillRect(-30,-22,60,16);
+      ctx.fillStyle=c.labelText;ctx.fillText(slopeStr,0,-11);
+      ctx.restore();
+      drawDraggablePoint(ctx,cp1.x,cp1.y,'P1',[p1.x,p1.y],c);
+      drawDraggablePoint(ctx,cp2.x,cp2.y,'P2',[p2.x,p2.y],c);
+      const info=wrap.querySelector('#slopeInfo');
+      if(info){const rise=(p2.y-p1.y).toFixed(2),run=(p2.x-p1.x).toFixed(2);info.textContent=`rise=${rise}, run=${run} → ${slopeStr}`;}
+    }
+    ALL_CANVASES.push(draw);draw();
+
+    // Input listeners
+    [inX1,inY1,inX2,inY2].forEach(inp=>inp.addEventListener('input',()=>{
+      p1={x:parseFloat(inX1.value)||0, y:parseFloat(inY1.value)||0};
+      p2={x:parseFloat(inX2.value)||0, y:parseFloat(inY2.value)||0};
+      draw();
+    }));
+
+    function getPointer(e){
+      const r=canvas.getBoundingClientRect();
+      const scaleX=canvas.width/r.width, scaleY=canvas.height/r.height;
+      const client=e.touches?e.touches[0]:e;
+      return{x:(client.clientX-r.left)*scaleX, y:(client.clientY-r.top)*scaleY};
+    }
+    function hitTest(pt,gpt){const cp=toCanvas(gpt.x,gpt.y);return Math.hypot(pt.x-cp.x,pt.y-cp.y)<14;}
+    function startDrag(e){e.preventDefault();const pt=getPointer(e);if(hitTest(pt,p1))dragging='p1';else if(hitTest(pt,p2))dragging='p2';}
+    function moveDrag(e){
+      if(!dragging)return;e.preventDefault();
+      const pt=getPointer(e),gp=toGrid(pt.x,pt.y);
+      const snapped={x:clamp(Math.round(gp.x*2)/2), y:clamp(Math.round(gp.y*2)/2)};
+      if(dragging==='p1')p1=snapped;else p2=snapped;
+      syncInputs();draw();
+    }
+    function endDrag(){dragging=null;}
+    canvas.addEventListener('mousedown',startDrag);canvas.addEventListener('mousemove',moveDrag);canvas.addEventListener('mouseup',endDrag);
+    canvas.addEventListener('touchstart',startDrag,{passive:false});canvas.addEventListener('touchmove',moveDrag,{passive:false});canvas.addEventListener('touchend',endDrag);
+    setTimeout(()=>renderMath(wrap),100);
+  },50);
+  return wrap;
+}
+
+
+// ── DISTANCE WIDGET ──
+function buildDistanceWidget(){
+  const wrap=document.createElement('div');wrap.className='igraph-wrap';
+  wrap.innerHTML=`
+  <div class="igraph-header">
+    <span class="igraph-title">Distance Formula — Drag points or type coordinates</span>
+  </div>
+  <div class="igraph-body">
+    <div class="igraph-left">
+      <div class="igraph-formula">\\[d = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}\\]</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600">Point 1</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <label style="font-size:11px;color:var(--text2);width:16px">x₁</label>
+          <input type="number" id="dw_x1" value="-5" step="0.5" style="width:60px;padding:4px 7px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+          <label style="font-size:11px;color:var(--text2);width:16px">y₁</label>
+          <input type="number" id="dw_y1" value="-5" step="0.5" style="width:60px;padding:4px 7px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+        </div>
+        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-top:4px">Point 2</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <label style="font-size:11px;color:var(--text2);width:16px">x₂</label>
+          <input type="number" id="dw_x2" value="5" step="0.5" style="width:60px;padding:4px 7px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+          <label style="font-size:11px;color:var(--text2);width:16px">y₂</label>
+          <input type="number" id="dw_y2" value="5" step="0.5" style="width:60px;padding:4px 7px;border-radius:7px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+        </div>
+      </div>
+      <div class="igraph-info" id="distInfo" style="margin-top:10px">Drag or type coordinates</div>
+    </div>
+    <div class="igraph-canvas-wrap">
+      <canvas class="igraph-canvas" id="distCanvas" width="320" height="260"></canvas>
+    </div>
+  </div>`;
+
+  setTimeout(()=>{
+    const canvas=wrap.querySelector('#distCanvas');
+    if(!canvas)return;
+    const W=canvas.width,H=canvas.height;
+    const scale=22, ox=W/2, oy=H/2;
+    let p1={x:-5,y:-5}, p2={x:5,y:5};
+    let dragging=null;
+    const inX1=wrap.querySelector('#dw_x1'),inY1=wrap.querySelector('#dw_y1');
+    const inX2=wrap.querySelector('#dw_x2'),inY2=wrap.querySelector('#dw_y2');
+
+    function toCanvas(gx,gy){return{x:ox+gx*scale, y:oy-gy*scale};}
+    function toGrid(cx,cy){return{x:(cx-ox)/scale, y:(oy-cy)/scale};}
+    function clamp(v){return Math.max(-9.5,Math.min(9.5,v));}
+    function syncInputs(){inX1.value=p1.x;inY1.value=p1.y;inX2.value=p2.x;inY2.value=p2.y;}
+
+    function draw(){
+      const ctx=canvas.getContext('2d'),c=themeColors();
+      drawGrid(ctx,W,H,scale,ox,oy);
+      const cp1=toCanvas(p1.x,p1.y), cp2=toCanvas(p2.x,p2.y);
+      ctx.setLineDash([5,4]);ctx.strokeStyle=c.dash;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(cp1.x,cp1.y);ctx.lineTo(cp2.x,cp1.y);ctx.lineTo(cp2.x,cp2.y);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();ctx.moveTo(cp1.x,cp1.y);ctx.lineTo(cp2.x,cp2.y);
+      ctx.strokeStyle=c.line;ctx.lineWidth=2.5;ctx.stroke();
+      const mx=(cp1.x+cp2.x)/2,my=(cp1.y+cp2.y)/2;
+      const dist=Math.sqrt((p2.x-p1.x)**2+(p2.y-p1.y)**2);
+      const dStr=`d = ${dist.toFixed(2)}`;
+      ctx.save();ctx.translate(mx,my);
+      const angle=Math.atan2(cp2.y-cp1.y,cp2.x-cp1.x);
+      ctx.rotate(angle);ctx.font='bold 11px system-ui';ctx.textAlign='center';
+      ctx.fillStyle=c.labelBg;ctx.fillRect(-28,-22,56,16);
+      ctx.fillStyle=c.labelText;ctx.fillText(dStr,0,-11);
+      ctx.restore();
+      drawDraggablePoint(ctx,cp1.x,cp1.y,'P1',[p1.x,p1.y],c);
+      drawDraggablePoint(ctx,cp2.x,cp2.y,'P2',[p2.x,p2.y],c);
+      const info=wrap.querySelector('#distInfo');
+      if(info){const dx=(p2.x-p1.x).toFixed(2),dy=(p2.y-p1.y).toFixed(2);info.textContent=`Δx=${dx}, Δy=${dy} → d=${dist.toFixed(2)}`;}
+    }
+    ALL_CANVASES.push(draw);draw();
+
+    [inX1,inY1,inX2,inY2].forEach(inp=>inp&&inp.addEventListener('input',()=>{
+      p1={x:parseFloat(inX1.value)||0,y:parseFloat(inY1.value)||0};
+      p2={x:parseFloat(inX2.value)||0,y:parseFloat(inY2.value)||0};
+      draw();
+    }));
+
+    function getPointer(e){
+      const r=canvas.getBoundingClientRect();
+      const scaleX=canvas.width/r.width,scaleY=canvas.height/r.height;
+      const client=e.touches?e.touches[0]:e;
+      return{x:(client.clientX-r.left)*scaleX,y:(client.clientY-r.top)*scaleY};
+    }
+    function hitTest(pt,gpt){const cp=toCanvas(gpt.x,gpt.y);return Math.hypot(pt.x-cp.x,pt.y-cp.y)<14;}
+    function startDrag(e){e.preventDefault();const pt=getPointer(e);if(hitTest(pt,p1))dragging='p1';else if(hitTest(pt,p2))dragging='p2';}
+    function moveDrag(e){
+      if(!dragging)return;e.preventDefault();
+      const pt=getPointer(e),gp=toGrid(pt.x,pt.y);
+      const snapped={x:clamp(Math.round(gp.x*2)/2),y:clamp(Math.round(gp.y*2)/2)};
+      if(dragging==='p1')p1=snapped;else p2=snapped;
+      syncInputs();draw();
+    }
+    function endDrag(){dragging=null;}
+    canvas.addEventListener('mousedown',startDrag);canvas.addEventListener('mousemove',moveDrag);canvas.addEventListener('mouseup',endDrag);
+    canvas.addEventListener('touchstart',startDrag,{passive:false});canvas.addEventListener('touchmove',moveDrag,{passive:false});canvas.addEventListener('touchend',endDrag);
+    setTimeout(()=>renderMath(wrap),100);
+  },50);
+  return wrap;
+}
+
+// ── SPECIAL PRODUCT WIDGET ──
+function buildSpecialProductWidget(){
+  const wrap=document.createElement('div');wrap.className='igraph-wrap';
+  wrap.innerHTML=`
+  <div class="igraph-header"><span class="igraph-title">Special Products — (a+b)²</span></div>
+  <div class="igraph-body">
+    <div class="igraph-left">
+      <div class="igraph-formula">\\[(a+b)^2 = a^2 + 2ab + b^2\\]</div>
+      <div class="igraph-slider-row"><label>a</label><input type="range" id="spA" min="1" max="10" value="6" step="0.5"><span class="igraph-slider-val" id="spAv">6.0</span></div>
+      <div class="igraph-slider-row"><label>b</label><input type="range" id="spB" min="1" max="10" value="4" step="0.5"><span class="igraph-slider-val" id="spBv">4.0</span></div>
+      <div class="igraph-info" id="spInfo">(6+4)²=36+48+16=100</div>
+    </div>
+    <div class="igraph-canvas-wrap"><canvas class="igraph-canvas" id="spCanvas" width="280" height="260"></canvas></div>
+  </div>`;
+
+  setTimeout(()=>{
+    const canvas=wrap.querySelector('#spCanvas');if(!canvas)return;
+    const sliderA=wrap.querySelector('#spA'), sliderB=wrap.querySelector('#spB');
+    const valA=wrap.querySelector('#spAv'), valB=wrap.querySelector('#spBv');
+    const info=wrap.querySelector('#spInfo');
+
+    function drawSP(){
+      let a=parseFloat(sliderA.value), b=parseFloat(sliderB.value);
+      valA.textContent=a.toFixed(1); valB.textContent=b.toFixed(1);
+      const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+      const c=themeColors();
+      ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,H);
+      const pad=20, total=a+b, size=Math.min(W,H)-2*pad;
+      const unit=size/total;
+      const ax=a*unit, bx=b*unit, ay=a*unit, by=b*unit;
+      const x0=pad, y0=pad;
+      const dark=isDark();
+      // a² block
+      ctx.fillStyle=dark?'#1e3a5f':'#bfdbfe';ctx.fillRect(x0,y0,ax,ay);
+      ctx.fillStyle=dark?'#60a5fa':'#2563eb';ctx.font=`bold ${Math.max(10,ax/3)}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('a²',x0+ax/2,y0+ay/2);
+      // ab block (top right)
+      ctx.fillStyle=dark?'#1e3a8a':'#93c5fd';ctx.fillRect(x0+ax,y0,bx,ay);
+      ctx.fillStyle=dark?'#93c5fd':'#1d4ed8';ctx.font=`bold ${Math.max(9,bx/3)}px system-ui`;
+      ctx.fillText('ab',x0+ax+bx/2,y0+ay/2);
+      // ab block (bottom left)
+      ctx.fillStyle=dark?'#1e3a8a':'#93c5fd';ctx.fillRect(x0,y0+ay,ax,by);
+      ctx.fillText('ab',x0+ax/2,y0+ay+by/2);
+      // b² block
+      ctx.fillStyle=dark?'#1e40af':'#60a5fa';ctx.fillRect(x0+ax,y0+ay,bx,by);
+      ctx.fillStyle=dark?'#bfdbfe':'#1e3a5f';ctx.font=`bold ${Math.max(9,bx/3)}px system-ui`;
+      ctx.fillText('b²',x0+ax+bx/2,y0+ay+by/2);
+      // borders
+      ctx.strokeStyle=dark?'#475569':'#94a3b8';ctx.lineWidth=1;
+      ctx.strokeRect(x0,y0,ax,ay);ctx.strokeRect(x0+ax,y0,bx,ay);
+      ctx.strokeRect(x0,y0+ay,ax,by);ctx.strokeRect(x0+ax,y0+ay,bx,by);
+      // dimension labels
+      ctx.fillStyle=c.text;ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+      ctx.fillText(`a=${a.toFixed(1)}`,x0+ax/2,y0-5);
+      ctx.fillText(`b=${b.toFixed(1)}`,x0+ax+bx/2,y0-5);
+      ctx.textAlign='right';ctx.textBaseline='middle';
+      ctx.fillText(`a`,x0-4,y0+ay/2);ctx.fillText(`b`,x0-4,y0+ay+by/2);
+      // Update info
+      if(info){const s=a+b;info.textContent=`(${a.toFixed(1)}+${b.toFixed(1)})²=${(s*s).toFixed(1)} = ${(a*a).toFixed(1)}+${(2*a*b).toFixed(1)}+${(b*b).toFixed(1)}`;}
+    }
+    ALL_CANVASES.push(drawSP);drawSP();
+    sliderA.addEventListener('input',drawSP);sliderB.addEventListener('input',drawSP);
+    setTimeout(()=>renderMath(wrap),100);
+  },50);
+  return wrap;
+}
+
+// ── UNIT CIRCLE WIDGET ──
+function buildUnitCircleWidget(){
+  const wrap=document.createElement('div');wrap.className='igraph-wrap';
+  wrap.innerHTML=`
+  <div class="igraph-header"><span class="igraph-title">Unit Circle — Drag the point</span></div>
+  <div class="igraph-body">
+    <div class="igraph-left">
+      <div class="igraph-formula">\\[x^2 + y^2 = 1\\]</div>
+      <div class="igraph-slider-row"><label>θ</label><input type="range" id="ucTheta" min="0" max="360" value="45" step="1"><span class="igraph-slider-val" id="ucThetaV">45°</span></div>
+      <div class="igraph-info" id="ucInfo">P(θ) = (cos θ, sin θ)</div>
+    </div>
+    <div class="igraph-canvas-wrap"><canvas class="igraph-canvas" id="ucCanvas" width="280" height="260"></canvas></div>
+  </div>`;
+
+  setTimeout(()=>{
+    const canvas=wrap.querySelector('#ucCanvas');if(!canvas)return;
+    const slider=wrap.querySelector('#ucTheta'), thetaV=wrap.querySelector('#ucThetaV'), info=wrap.querySelector('#ucInfo');
+    const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,R=100;
+    let theta=45, dragging=false;
+
+    function getPointPos(){const t=theta*Math.PI/180;return{x:cx+R*Math.cos(t), y:cy-R*Math.sin(t)};}
+
+    function drawUC(){
+      const ctx=canvas.getContext('2d'),c=themeColors();
+      ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,H);
+      // Grid lines
+      ctx.strokeStyle=c.grid;ctx.lineWidth=0.7;
+      for(let i=-3;i<=3;i++){
+        const px=cx+i*R/1; // skip partial
+        ctx.beginPath();ctx.moveTo(cx+i*(W/6),0);ctx.lineTo(cx+i*(W/6),H);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(0,cy+i*(H/6));ctx.lineTo(W,cy+i*(H/6));ctx.stroke();
+      }
+      // Axes
+      ctx.strokeStyle=c.axis;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+      // Circle
+      ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);
+      ctx.strokeStyle=c.circle;ctx.lineWidth=2.5;ctx.stroke();
+      // Point
+      const t=theta*Math.PI/180;
+      const px=cx+R*Math.cos(t), py=cy-R*Math.sin(t);
+      // Dashed lines to axes
+      ctx.setLineDash([5,4]);ctx.strokeStyle=c.dash;ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px,cy);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(cx,py);ctx.stroke();
+      ctx.setLineDash([]);
+      // Angle arc
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,28,0,-t,t<0);
+      ctx.strokeStyle=c.orange||'#f97316';ctx.lineWidth=2;ctx.stroke();
+      // θ label
+      const midT=t/2;
+      ctx.fillStyle=c.orange||'#f97316';ctx.font='bold 11px system-ui';ctx.textAlign='left';
+      ctx.fillText('θ',cx+35*Math.cos(midT)+2,cy-35*Math.sin(midT)+4);
+      // Radius line
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(px,py);
+      ctx.strokeStyle=c.blue;ctx.lineWidth=2;ctx.stroke();
+      // Cos/Sin labels on axes
+      ctx.fillStyle=c.green||'#16a34a';ctx.font='10px system-ui';ctx.textAlign='center';
+      ctx.fillText(`cos=${Math.cos(t).toFixed(2)}`,px,cy+14);
+      ctx.fillStyle=c.red;ctx.textAlign='right';
+      ctx.fillText(`sin=${Math.sin(t).toFixed(2)}`,cx-4,(py+cy)/2);
+      // Point
+      ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);
+      ctx.fillStyle=c.point;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+      // Label
+      const cosV=Math.cos(t).toFixed(2), sinV=Math.sin(t).toFixed(2);
+      const label=`(${cosV}, ${sinV})`;
+      ctx.font='bold 11px system-ui';const tw=ctx.measureText(label).width;
+      const lx=px+(Math.cos(t)>0?10:-tw-14), ly=Math.sin(t)>0?py-12:py+20;
+      ctx.fillStyle=c.labelBg;ctx.fillRect(lx-2,ly-12,tw+8,16);
+      ctx.fillStyle=c.labelText;ctx.textAlign='left';ctx.fillText(label,lx+2,ly);
+      // Update info
+      if(info){
+        const deg=theta, rad=(theta*Math.PI/180).toFixed(3);
+        info.textContent=`θ=${deg}° (${rad} rad) | cos=${cosV} | sin=${sinV}`;
+      }
+      if(thetaV)thetaV.textContent=`${theta}°`;
+    }
+
+    ALL_CANVASES.push(drawUC);drawUC();
+    slider.addEventListener('input',e=>{theta=parseInt(e.target.value);drawUC();});
+
+    function getPointer(e){
+      const r=canvas.getBoundingClientRect(),sx=canvas.width/r.width,sy=canvas.height/r.height;
+      const client=e.touches?e.touches[0]:e;
+      return{x:(client.clientX-r.left)*sx, y:(client.clientY-r.top)*sy};
+    }
+    canvas.addEventListener('mousedown',e=>{
+      const pt=getPointer(e),pp=getPointPos();
+      if(Math.hypot(pt.x-pp.x,pt.y-pp.y)<16){dragging=true;e.preventDefault();}
+    });
+    canvas.addEventListener('mousemove',e=>{
+      if(!dragging)return;e.preventDefault();
+      const pt=getPointer(e);
+      let ang=Math.atan2(-(pt.y-cy),pt.x-cx)*180/Math.PI;
+      if(ang<0)ang+=360;
+      theta=Math.round(ang);slider.value=theta;drawUC();
+    });
+    canvas.addEventListener('mouseup',()=>dragging=false);
+    canvas.addEventListener('touchstart',e=>{const pt=getPointer(e),pp=getPointPos();if(Math.hypot(pt.x-pp.x,pt.y-pp.y)<18){dragging=true;e.preventDefault();}},{passive:false});
+    canvas.addEventListener('touchmove',e=>{
+      if(!dragging)return;e.preventDefault();
+      const pt=getPointer(e);
+      let ang=Math.atan2(-(pt.y-cy),pt.x-cx)*180/Math.PI;
+      if(ang<0)ang+=360;
+      theta=Math.round(ang);slider.value=theta;drawUC();
+    },{passive:false});
+    canvas.addEventListener('touchend',()=>dragging=false);
+    setTimeout(()=>renderMath(wrap),100);
+  },50);
+  return wrap;
+}
+
+// ── TRIG GRAPH WIDGET ──
+function buildTrigGraphWidget(){
+  const wrap=document.createElement('div');wrap.className='igraph-wrap';
+  wrap.innerHTML=`
+  <div class="igraph-header"><span class="igraph-title">Trig Graphs: y = A·f(Bx + C) + D</span></div>
+  <div class="igraph-body" style="flex-direction:column">
+    <div style="display:flex;gap:8px;padding:10px 14px 0;flex-wrap:wrap;align-items:center">
+      <select id="tgFunc" style="padding:5px 8px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-size:13px;font-family:var(--font)">
+        <option value="sin">sin</option><option value="cos">cos</option><option value="tan">tan</option>
+      </select>
+      <span style="font-size:12px;color:var(--text2)">A:</span>
+      <input type="range" id="tgA" min="-3" max="3" value="1" step="0.25" style="width:80px;accent-color:var(--blue)">
+      <span id="tgAv" style="font-size:12px;font-weight:600;min-width:28px">1</span>
+      <span style="font-size:12px;color:var(--text2)">B:</span>
+      <input type="range" id="tgB" min="0.25" max="4" value="1" step="0.25" style="width:80px;accent-color:var(--blue)">
+      <span id="tgBv" style="font-size:12px;font-weight:600;min-width:28px">1</span>
+    </div>
+    <div style="display:flex;gap:8px;padding:6px 14px 10px;flex-wrap:wrap;align-items:center">
+      <span style="font-size:12px;color:var(--text2)">C (phase):</span>
+      <input type="range" id="tgC" min="-3.14" max="3.14" value="0" step="0.1" style="width:80px;accent-color:var(--blue)">
+      <span id="tgCv" style="font-size:12px;font-weight:600;min-width:36px">0</span>
+      <span style="font-size:12px;color:var(--text2)">D (shift):</span>
+      <input type="range" id="tgD" min="-3" max="3" value="0" step="0.25" style="width:80px;accent-color:var(--blue)">
+      <span id="tgDv" style="font-size:12px;font-weight:600;min-width:28px">0</span>
+    </div>
+    <div class="igraph-info" id="tgInfo" style="margin:0 14px 10px">y = sin(x)</div>
+    <div class="igraph-canvas-wrap" style="min-height:200px"><canvas class="igraph-canvas" id="tgCanvas" width="640" height="200"></canvas></div>
+  </div>`;
+
+  setTimeout(()=>{
+    const canvas=wrap.querySelector('#tgCanvas');if(!canvas)return;
+    const W=canvas.width,H=canvas.height;
+    const funcSel=wrap.querySelector('#tgFunc');
+    const slA=wrap.querySelector('#tgA'),slB=wrap.querySelector('#tgB');
+    const slC=wrap.querySelector('#tgC'),slD=wrap.querySelector('#tgD');
+    const vA=wrap.querySelector('#tgAv'),vB=wrap.querySelector('#tgBv');
+    const vC=wrap.querySelector('#tgCv'),vD=wrap.querySelector('#tgDv');
+    const info=wrap.querySelector('#tgInfo');
+
+    function drawTG(){
+      const A=parseFloat(slA.value),B=parseFloat(slB.value);
+      const C=parseFloat(slC.value),D=parseFloat(slD.value);
+      const fn=funcSel.value;
+      vA.textContent=A; vB.textContent=B;
+      vC.textContent=C.toFixed(1); vD.textContent=D;
+      if(info){
+        const cStr=C!==0?(C>0?` + ${C.toFixed(1)}`:(` - ${Math.abs(C).toFixed(1)}`)):'';
+        const dStr=D!==0?(D>0?` + ${D}`:(` - ${Math.abs(D)}`)):'';
+        info.textContent=`y = ${A}·${fn}(${B}x${cStr})${dStr}  |  Amplitude: |${A}|=${Math.abs(A)}  |  Period: ${fn==='tan'?'π':'2π'}/${B}=${(fn==='tan'?Math.PI:2*Math.PI)/B*1000/1000|0}`;
+      }
+      const ctx=canvas.getContext('2d'),c=themeColors();
+      ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,H);
+      const scaleX=W/(4*Math.PI), scaleY=H/6, oy=H/2;
+      // Grid
+      ctx.strokeStyle=c.grid;ctx.lineWidth=0.7;
+      // Horizontal grid lines at y=-3,-2,-1,0,1,2,3
+      for(let yg=-3;yg<=3;yg++){
+        const yp=oy-yg*scaleY;
+        ctx.beginPath();ctx.moveTo(0,yp);ctx.lineTo(W,yp);ctx.stroke();
+      }
+      // Vertical grid lines at multiples of π/2
+      for(let xi=-4;xi<=4;xi++){
+        const xp=(xi*Math.PI+2*Math.PI)*scaleX;
+        ctx.beginPath();ctx.moveTo(xp,0);ctx.lineTo(xp,H);ctx.stroke();
+      }
+      // Axis labels (x-axis: π marks)
+      ctx.fillStyle=c.text;ctx.font='10px system-ui';ctx.textAlign='center';
+      const piLabels=['-2π','-3π/2','-π','-π/2','0','π/2','π','3π/2','2π'];
+      for(let i=0;i<9;i++){
+        const xp=(i*Math.PI/2)*scaleX;
+        ctx.fillText(piLabels[i],xp,oy+14);
+      }
+      // y-axis labels
+      ctx.textAlign='right';
+      for(let yg=-3;yg<=3;yg++){if(yg===0)continue;ctx.fillText(yg,28,oy-yg*scaleY+3);}
+      // Axes
+      ctx.strokeStyle=c.axis;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(W,oy);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,H);ctx.stroke();
+      // Curve
+      ctx.beginPath();ctx.strokeStyle=c.blue;ctx.lineWidth=2.5;
+      let first=true;
+      for(let px=0;px<=W;px++){
+        const x=(px/scaleX)-2*Math.PI;
+        let y;
+        if(fn==='sin')y=A*Math.sin(B*x+C)+D;
+        else if(fn==='cos')y=A*Math.cos(B*x+C)+D;
+        else{y=A*Math.tan(B*x+C)+D;if(Math.abs(y)>4){first=true;continue;}}
+        const py=oy-y*scaleY;
+        if(first){ctx.moveTo(px,py);first=false;}else ctx.lineTo(px,py);
+      }
+      ctx.stroke();
+    }
+    ALL_CANVASES.push(drawTG);drawTG();
+    [funcSel,slA,slB,slC,slD].forEach(el=>el.addEventListener('input',drawTG));
+  },50);
+  return wrap;
+}
+
+// ── INVERSE TRIG WIDGET ──
+function buildInvTrigWidget(){
+  const wrap=document.createElement('div');wrap.className='igraph-wrap';
+  wrap.innerHTML=`
+  <div class="igraph-header"><span class="igraph-title">Inverse Trig Derivatives — Visual Summary</span></div>
+  <div class="igraph-body" style="flex-direction:column;padding:14px;gap:10px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      ${[
+        ['arcsin x','\\\\dfrac{1}{\\\\sqrt{1-x^2}}','positive','#2563eb'],
+        ['arccos x','\\\\dfrac{-1}{\\\\sqrt{1-x^2}}','negative','#dc2626'],
+        ['arctan x','\\\\dfrac{1}{1+x^2}}','positive','#16a34a'],
+        ['arccot x','\\\\dfrac{-1}{1+x^2}}','negative','#dc2626'],
+        ['arcsec x','\\\\dfrac{1}{|x|\\\\sqrt{x^2-1}}','positive','#2563eb'],
+        ['arccsc x','\\\\dfrac{-1}{|x|\\\\sqrt{x^2-1}}','negative','#dc2626']
+      ].map(([name,f,sign,color])=>`
+        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 8px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:${color};margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px">${name}</div>
+          <div style="font-size:12px;color:var(--text2)">\\(${f}\\)</div>
+          <div style="font-size:9px;color:${color};margin-top:4px;font-weight:600;text-transform:uppercase">${sign}</div>
+        </div>`).join('')}
+    </div>
+    <div style="background:var(--blue-light);border:1px solid var(--blue-border);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.7">
+      <strong style="color:var(--blue);display:block;margin-bottom:4px">Memory trick:</strong>
+      The co-functions (arccos, arccot, arccsc) always have NEGATIVE derivatives — same magnitude as their pair but negative. Domain: arcsin/arccos require |x|&lt;1; arcsec/arccsc require |x|&gt;1.
+    </div>
+  </div>`;
+  setTimeout(()=>renderMath(wrap),100);
+  return wrap;
+}
+
+// ── INIT ──
+window.onload=()=>{
+  load();loadTheme();
+  renderHome();
+  renderRefTabs();
+  setTimeout(()=>renderRef(),100);
+};
+</script>
+</body>
+</html>
